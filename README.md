@@ -38,6 +38,7 @@ The established enterprise Q1 review produces **$197.46M in net bookings, $189.4
 ## Architecture
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"background":"#10101D","primaryColor":"#2A2A3D","primaryTextColor":"#F0F0FF","primaryBorderColor":"#7C7CAF","lineColor":"#B8B8FF","textColor":"#F0F0FF","secondaryColor":"#181825","tertiaryColor":"#2E2E45","fontFamily":"IBM Plex Sans, Arial, sans-serif","fontSize":"15px","edgeLabelBackground":"#10101D"}}}%%
 flowchart LR
     F1[Exact hand-authored fixture] --> B[Raw tables]
     F2[Seeded enterprise sources - default] --> B
@@ -50,11 +51,11 @@ flowchart LR
     G --> H[Streamlit business review]
     G --> I[Analyst CSV export]
 
-    classDef input fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:2px;
-    classDef foundation fill:#bfdbfe,stroke:#1d4ed8,color:#0f172a,stroke-width:2px;
-    classDef process fill:#93c5fd,stroke:#1e40af,color:#0f172a,stroke-width:2px;
-    classDef control fill:#60a5fa,stroke:#1e3a8a,color:#ffffff,stroke-width:2px;
-    classDef output fill:#2563eb,stroke:#1e3a8a,color:#ffffff,stroke-width:2px;
+    classDef input fill:#181825,stroke:#7C7CAF,color:#F0F0FF,stroke-width:1.6px;
+    classDef foundation fill:#24243A,stroke:#7C7CAF,color:#F0F0FF,stroke-width:1.7px;
+    classDef process fill:#2A2A3D,stroke:#B8B8FF,color:#F0F0FF,stroke-width:1.7px;
+    classDef control fill:#2E2E45,stroke:#E3BC7F,color:#F0F0FF,stroke-width:2px;
+    classDef output fill:#2E2E45,stroke:#81C5B0,color:#F0F0FF,stroke-width:2px;
 
     class F1,F2,F3 input;
     class B foundation;
