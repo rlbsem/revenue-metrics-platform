@@ -1,0 +1,65 @@
+{
+  "active_jobs_remaining": 0,
+  "audited_at_utc": "2026-12-26T18:45:55+00:00",
+  "bucket_confirmed_absent": true,
+  "custom_role_confirmed_deleted": true,
+  "datasets_confirmed_absent": [
+    "build",
+    "consumer",
+    "full",
+    "opt",
+    "publish",
+    "raw"
+  ],
+  "jobs_terminated_by_principal": {
+    "builder": 0,
+    "exec_reader": 0,
+    "loader": 0,
+    "regional_reader": 0
+  },
+  "plan_sha256": "6c75f0958b43ecf4882c71068b99bc0a85abc73798d1dcbe65bdb0255cd2d408",
+  "project_hash": "97a58528776697b2",
+  "provider_observations": {
+    "bucket_http_status": 404,
+    "custom_role_status": "deleted",
+    "dataset_http_status": {
+      "build": 404,
+      "consumer": 404,
+      "full": 404,
+      "opt": 404,
+      "publish": 404,
+      "raw": 404
+    },
+    "job_termination": {
+      "active_campaign_jobs_observed": 0,
+      "all_users_active_scan_completed": true,
+      "non_terminal_recorded_jobs": [],
+      "probe_source": "provider_bigquery_api",
+      "recorded_jobs_checked_count": 524,
+      "recorded_jobs_terminal_count": 524
+    },
+    "service_account_http_status": {
+      "builder": 404,
+      "exec_reader": 404,
+      "loader": 404,
+      "regional_reader": 404
+    },
+    "service_account_poll_attempts": 1
+  },
+  "retention_and_soft_delete": {
+    "bq_failsafe_days": 7,
+    "bq_max_time_travel_hours": 48,
+    "gcs_soft_delete_retention_seconds": 0,
+    "note": "Confirmed 404 NotFound on all 6 datasets, 1 staging bucket, and 4 service accounts; confirmed custom telemetry role deleted and 0 active jobs independently via provider BigQuery API. GCS soft-delete is disabled (0s); BigQuery 48h time-travel + 7d fail-safe physical retention and delayed billing settlement remain distinct from active resource absence."
+  },
+  "run_id": "g4ent01",
+  "run_intent_sha256": "f1c85c6e3f66821a460f41cf101dfc09069fd05d4761b6f593b51f35d1409fd7",
+  "service_accounts_confirmed_absent": [
+    "builder",
+    "exec_reader",
+    "loader",
+    "regional_reader"
+  ],
+  "teardown_audit_sha256": "b4abe67668c6ebd0257f31ea346b3644555845b01a27bb220ca7da400184158d",
+  "zero_residual_confirmed": true
+}

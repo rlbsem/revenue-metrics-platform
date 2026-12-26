@@ -1,0 +1,788 @@
+{
+  "campaign_status": "all_three_tiers_passed_with_zero_residual_teardown",
+  "cumulative_campaign_ledger": {
+    "ambiguous_or_failed_held_bytes": 100000000,
+    "campaign_non_query_exposure_cad": "2.2500",
+    "confirmed_billed_query_bytes": 182733242368,
+    "confirmed_billed_query_cad": "1.506141",
+    "cumulative_ceiling_cad": "15.00",
+    "gate3_ceiling_cad": "1.00",
+    "gate3_total_exposed_cad": "0.4245",
+    "ledger_halted": false,
+    "passed_runs_count": 3,
+    "prior_failed_attempts_count": 3,
+    "remaining_campaign_headroom_cad": "10.8293",
+    "rls_redacted_reserved_bytes": 50200000000,
+    "rls_redacted_reserved_cad": "0.413763",
+    "total_exposed_cad": "4.1707",
+    "total_runs_recorded": 6,
+    "within_budget": true
+  },
+  "enterprise_vs_stress_scaling": {
+    "dbt_build_scaling": {
+      "arm_a_incremental": {
+        "bytes_scale_factor": 2.89,
+        "enterprise_bytes_billed": 4906287104,
+        "enterprise_seconds": 94.24,
+        "stress_bytes_billed": 14171504640,
+        "stress_seconds": 124.52,
+        "time_scale_factor": 1.32
+      },
+      "arm_a_initial": {
+        "bytes_scale_factor": 2.75,
+        "enterprise_bytes_billed": 2144337920,
+        "enterprise_seconds": 88.5,
+        "stress_bytes_billed": 5895094272,
+        "stress_seconds": 113.38,
+        "time_scale_factor": 1.28
+      },
+      "arm_b_incremental": {
+        "bytes_scale_factor": 2.86,
+        "enterprise_bytes_billed": 4618977280,
+        "enterprise_seconds": 106.2,
+        "stress_bytes_billed": 13218349056,
+        "stress_seconds": 141.52,
+        "time_scale_factor": 1.33
+      },
+      "arm_b_initial": {
+        "bytes_scale_factor": 2.65,
+        "enterprise_bytes_billed": 1777336320,
+        "enterprise_seconds": 93.19,
+        "stress_bytes_billed": 4706009088,
+        "stress_seconds": 114.15,
+        "time_scale_factor": 1.22
+      },
+      "arm_b_replay": {
+        "bytes_scale_factor": 2.83,
+        "enterprise_bytes_billed": 3653238784,
+        "enterprise_seconds": 96.57,
+        "stress_bytes_billed": 10323230720,
+        "stress_seconds": 127.82,
+        "time_scale_factor": 1.32
+      },
+      "independent_full": {
+        "bytes_scale_factor": 2.75,
+        "enterprise_bytes_billed": 2144337920,
+        "enterprise_seconds": 86.91,
+        "stress_bytes_billed": 5895094272,
+        "stress_seconds": 109.87,
+        "time_scale_factor": 1.26
+      }
+    },
+    "row_scale_factor": {
+      "fct_opportunity_daily": 3.0,
+      "mart_pipeline": 3.0
+    },
+    "shuffle_bytes_spilled": {
+      "enterprise": 0,
+      "stress": 0
+    },
+    "slot_ms_scale_factor": 2.22
+  },
+  "evidence_file_sha256": {
+    "enterprise/acceptance.json": "1757389fe605d3d5bfec23e7c04ff9faf28fdb06d2bfe7eb9cdb519fc8b2b86d",
+    "enterprise/artifact-sha256.json": "b089200a284875f007cc43e442fc638f075da81b834898e7fe218b91b9ae61f1",
+    "enterprise/expenditure-ledger.json": "954bb7b5fdc01c5365b60a680a4ba82afbcb028dfa5a49236341c280baa187b2",
+    "enterprise/jobs-telemetry.json": "62251fd1a378f8a557cf71d1556bbb1a67020e018d8eb64694dba8518e02e463",
+    "enterprise/teardown-audit.json": "ee4c76d16aa37d12c8eb32812f699c3d8a2b068f0e544e99c3be415aa56c4395",
+    "fixture/acceptance.json": "98466a9342f02ec1480f3aee68664b508fbea2c6a39c8b8fcfa5232fefb8d1e8",
+    "fixture/artifact-sha256.json": "42337274c4cfe2a2f995f73c7f89836caaf970fa7087d36a0963dd227a1d788e",
+    "fixture/expenditure-ledger.json": "e9d32381e38d24891f81ed58fad604dfa1ec346745821353fbdbf2d24cd7ab41",
+    "fixture/jobs-telemetry.json": "7d67dd70bc2966f6e1b139cebe12d1899c39005966772f1a6035beb8fa5f50db",
+    "fixture/teardown-audit.json": "cf2417e955667415b11167f313b0b23138fd17fb07ba62ab9144cebbc5dca511",
+    "prior-failed-attempts/g3fix01/run-intent.json": "c87ddc4712c802479c26a0bce27b9f9027f976a88626fdac5d7c9f6524d6bd12",
+    "prior-failed-attempts/g3fix01/teardown-audit.json": "a4a67697756bdbb6f9a9bfab6310a4ef38c449ffb1d72ce20d0bedbbfc0201d8",
+    "prior-failed-attempts/g3fix02/run-intent.json": "2420108d1656d748dc2235403592a1645b830197c7b6c99a23ccf788e866d2f8",
+    "prior-failed-attempts/g3fix02/teardown-audit.json": "a909b74e24a7d64b47a5aa0075e53a82be28c5542b979aa43d9243171a78af6a",
+    "prior-failed-attempts/g4ent01/run-intent.json": "d94619cfc759c5359b9f4929f2b791a8e7ef469c2e1bd4a0e1e0547a4ce8b027",
+    "prior-failed-attempts/g4ent01/teardown-audit.json": "0d93d6b1cac3cc6be83e09d90b9d86f909a15aaea9df554a7a41e22acaa903f3",
+    "stress/acceptance.json": "29b196d1d5179ebc013df2efe82c6f2dc83f5168279024a2bf2aa1196f192ebe",
+    "stress/artifact-sha256.json": "8b38f0339ac02438e9b6eac17049d0c0e2f3e0ca01eb2a70c8cfe546eb70bd00",
+    "stress/expenditure-ledger.json": "9ebeaa77158077f4549b41e8e26c01e279beaa8606f60fc19564ba0958edd259",
+    "stress/jobs-telemetry.json": "28a407efe2da041bcf058a8d37af654e2f8518c80536b3d40662f49c363cdd57",
+    "stress/teardown-audit.json": "830c5f4932282a8084f9983dc26c85c8fe9f783f2ee9ff9cd341999865b06a09"
+  },
+  "expenditure_accounting_disclaimer": "Four distinct expenditure concepts are separated throughout: (1) confirmed provider billed bytes from BigQuery INFORMATION_SCHEMA.JOBS_BY_USER; (2) estimated pre-Free-Tier list-price equivalents computed at US$6.25/TiB and 1.45 CAD/USD before Google Cloud Always Free allowances (1 TiB/mo query, 10 GiB BQ storage, 5 GiB GCS); (3) conservative expenditure reservations retained in the campaign ledger (BigQuery RLS billing-redacted reader reservations, the g3fix02 held Row-Access Policy DDL reservation, and non-query storage reserves); and (4) actual invoiced Google Cloud Billing charges, which are NOT reported here and settle asynchronously after Always Free allowances and real FX rates. Owner BigQuery jobs.get metadata inspection is explicitly distinct from Cloud Audit Logs.",
+  "free_trial_policy": "unupgraded_gcp_free_trial_welcome_credits_only",
+  "passed_acceptance_runs": {
+    "enterprise": {
+      "acceptance_verdict": "PASSED",
+      "artifact_sha256": {
+        "acceptance.json": "1757389fe605d3d5bfec23e7c04ff9faf28fdb06d2bfe7eb9cdb519fc8b2b86d",
+        "expenditure-ledger.json": "954bb7b5fdc01c5365b60a680a4ba82afbcb028dfa5a49236341c280baa187b2",
+        "jobs-telemetry.json": "62251fd1a378f8a557cf71d1556bbb1a67020e018d8eb64694dba8518e02e463",
+        "teardown-audit.json": "ee4c76d16aa37d12c8eb32812f699c3d8a2b068f0e544e99c3be415aa56c4395"
+      },
+      "audited_at_utc": "2026-12-26T20:43:06+00:00",
+      "cross_engine_oracle": {
+        "compared_metric_rows": 36,
+        "duckdb_published_double_conversion_discrepancies": [
+          {
+            "delta_published_minus_exact": "0.00000002",
+            "duckdb_deterministic_double_cast": "150734080.80000002",
+            "duckdb_division_type": "DOUBLE",
+            "duckdb_published_value": "150734080.80000002",
+            "exact_cents": "15073408080.00",
+            "exact_monetary_value": "150734080.80",
+            "matches_deterministic_double_conversion": true,
+            "metric_id": "period_end_arr",
+            "region": "APAC"
+          },
+          {
+            "delta_published_minus_exact": "0.00000002",
+            "duckdb_deterministic_double_cast": "150677137.80000002",
+            "duckdb_division_type": "DOUBLE",
+            "duckdb_published_value": "150677137.80000002",
+            "exact_cents": "15067713780.00",
+            "exact_monetary_value": "150677137.80",
+            "matches_deterministic_double_conversion": true,
+            "metric_id": "period_end_arr",
+            "region": "East"
+          },
+          {
+            "delta_published_minus_exact": "0.00000002",
+            "duckdb_deterministic_double_cast": "150907993.80000002",
+            "duckdb_division_type": "DOUBLE",
+            "duckdb_published_value": "150907993.80000002",
+            "exact_cents": "15090799380.00",
+            "exact_monetary_value": "150907993.80",
+            "matches_deterministic_double_conversion": true,
+            "metric_id": "period_end_arr",
+            "region": "North"
+          }
+        ],
+        "exact_decimal_parity": true,
+        "mismatches": 0,
+        "monetary_reference_source": "duckdb_authoritative_cent_grain_exact_decimal",
+        "oracle_engine": "duckdb_untouched_dbt",
+        "zero_tolerance_enforced": true
+      },
+      "dbt_builds": {
+        "arm_a_incremental": {
+          "elapsed_seconds": 94.24,
+          "models_passed": 15,
+          "provider_bytes_billed": 4906287104,
+          "provider_job_count": 47,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_a_initial": {
+          "elapsed_seconds": 88.5,
+          "models_passed": 15,
+          "provider_bytes_billed": 2144337920,
+          "provider_job_count": 46,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_b_incremental": {
+          "elapsed_seconds": 106.2,
+          "models_passed": 15,
+          "provider_bytes_billed": 4618977280,
+          "provider_job_count": 49,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_b_initial": {
+          "elapsed_seconds": 93.19,
+          "models_passed": 15,
+          "provider_bytes_billed": 1777336320,
+          "provider_job_count": 47,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_b_replay": {
+          "elapsed_seconds": 96.57,
+          "models_passed": 15,
+          "provider_bytes_billed": 3653238784,
+          "provider_job_count": 49,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "independent_full": {
+          "elapsed_seconds": 86.91,
+          "models_passed": 15,
+          "provider_bytes_billed": 2144337920,
+          "provider_job_count": 46,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        }
+      },
+      "expenditure": {
+        "approved_run_ceiling_cad": "1.50",
+        "confirmed_billed_query_bytes": 34939600896,
+        "confirmed_billed_query_cad": "0.287983",
+        "non_query_actual_estimated_cad": "0.0568",
+        "non_query_entries": [
+          {
+            "category": "gcs_staging",
+            "charge_cad": "0.0002",
+            "detail": "enterprise:170433661B",
+            "recorded_at_utc": "2026-12-26T20:27:27+00:00",
+            "run_id": "g4ent02"
+          },
+          {
+            "category": "bq_9d_storage_retention",
+            "charge_cad": "0.0566",
+            "detail": "enterprise:6.5GiB*9d",
+            "recorded_at_utc": "2026-12-26T20:41:12+00:00",
+            "run_id": "g4ent02"
+          }
+        ],
+        "non_query_reserve_cad": "0.45",
+        "rls_redacted_reserved_bytes": 10000000000,
+        "rls_redacted_reserved_cad": "0.082423",
+        "run_total_ledger_exposure_cad": "0.8204"
+      },
+      "gate": "gate_4a_enterprise",
+      "multiset_parity": {
+        "arm_a_exact_equal": true,
+        "arm_b_exact_equal": true,
+        "models_compared": 15
+      },
+      "plan_sha256": "a96d6be673873214ac2448c041b9f1a6e84d9dfca11bfb9b36179e3f9d662008",
+      "pruning_comparison": {
+        "optimized": {
+          "period_end_pipeline_snapshot": {
+            "job_id": "e955caeb-353d-40e4-97b7-144677070062",
+            "rows": 5,
+            "total_bytes_billed": 10485760,
+            "total_bytes_processed": 1332000,
+            "total_slot_ms": 46
+          },
+          "seven_day_window_pipeline": {
+            "job_id": "150e1d1a-a9ce-4dbc-a275-5a5484f911eb",
+            "rows": 35,
+            "total_bytes_billed": 10485760,
+            "total_bytes_processed": 9324000,
+            "total_slot_ms": 89
+          },
+          "single_account_opportunity_history": {
+            "job_id": "71fe47a1-1b2f-4cdf-b3fd-9df8b0612ad7",
+            "rows": 111,
+            "total_bytes_billed": 313524224,
+            "total_bytes_processed": 313258145,
+            "total_slot_ms": 2572
+          }
+        },
+        "unoptimized": {
+          "period_end_pipeline_snapshot": {
+            "job_id": "740645b6-f804-46dc-9c0d-3e4803af04cd",
+            "rows": 5,
+            "total_bytes_billed": 120586240,
+            "total_bytes_processed": 119788864,
+            "total_slot_ms": 246
+          },
+          "seven_day_window_pipeline": {
+            "job_id": "672e43ee-b75d-4d32-8d9b-7ddbae0fc141",
+            "rows": 35,
+            "total_bytes_billed": 120586240,
+            "total_bytes_processed": 119788864,
+            "total_slot_ms": 286
+          },
+          "single_account_opportunity_history": {
+            "job_id": "7832fb98-9311-4bdf-8153-3a79e8c67a0f",
+            "rows": 111,
+            "total_bytes_billed": 379584512,
+            "total_bytes_processed": 379565092,
+            "total_slot_ms": 618
+          }
+        }
+      },
+      "rbac_and_rls": {
+        "authorized_view_boundary_verified": true,
+        "exec_rows_observed": 36,
+        "negative_denials_verified": 14,
+        "positive_probes_verified": 4,
+        "rbac_and_rls_passed": true,
+        "regional_filter_value": "North",
+        "regional_rows_observed": 6
+      },
+      "row_counts": {
+        "fct_opportunity_daily": 12470664,
+        "mart_pipeline": 5395893,
+        "source_rows_initial": 2433653,
+        "source_rows_late": 901,
+        "source_rows_total": 2434554
+      },
+      "run_id": "g4ent02",
+      "teardown_audit_sha256": "0e485ce4ec9c4e0626e920010ef4eb2e9433b90c94eda3507ae0e56a471ef17e",
+      "telemetry_summary": {
+        "all_recorded_jobs_observed": true,
+        "confirmed_bytes_billed": 34939600896,
+        "denied_probe_job_count": 11,
+        "final_telemetry_poll_attempts": 1,
+        "metadata_ddl_job_count": 3,
+        "non_query_load_job_count": 13,
+        "query_job_count": 499,
+        "recorded_job_count": 528,
+        "rls_redacted_reader_job_count": 2,
+        "rls_redacted_reader_job_ids": [
+          "1f67a111-7995-4dc3-b1b7-b455a95af7dc",
+          "801f631b-dd53-40b6-bddd-51ab4444a340"
+        ],
+        "telemetry_job_count": 528,
+        "total_bytes_billed": 34939600896,
+        "total_bytes_processed": 33068377834,
+        "total_shuffle_bytes_spilled": 0,
+        "total_slot_ms": 4353653
+      },
+      "zero_residual_confirmed": true
+    },
+    "fixture": {
+      "acceptance_verdict": "PASSED",
+      "artifact_sha256": {
+        "acceptance.json": "98466a9342f02ec1480f3aee68664b508fbea2c6a39c8b8fcfa5232fefb8d1e8",
+        "expenditure-ledger.json": "e9d32381e38d24891f81ed58fad604dfa1ec346745821353fbdbf2d24cd7ab41",
+        "jobs-telemetry.json": "7d67dd70bc2966f6e1b139cebe12d1899c39005966772f1a6035beb8fa5f50db",
+        "teardown-audit.json": "cf2417e955667415b11167f313b0b23138fd17fb07ba62ab9144cebbc5dca511"
+      },
+      "audited_at_utc": "2026-12-26T10:23:57+00:00",
+      "cross_engine_oracle": {
+        "compared_metric_rows": 24,
+        "exact_decimal_parity": true,
+        "mismatches": 0,
+        "oracle_engine": "duckdb_untouched_dbt"
+      },
+      "dbt_builds": {
+        "arm_a_incremental": {
+          "elapsed_seconds": 73.79,
+          "models_passed": 15,
+          "provider_bytes_billed": 849346560,
+          "provider_job_count": 47,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_a_initial": {
+          "elapsed_seconds": 69.76,
+          "models_passed": 15,
+          "provider_bytes_billed": 775946240,
+          "provider_job_count": 46,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_b_incremental": {
+          "elapsed_seconds": 83.88,
+          "models_passed": 15,
+          "provider_bytes_billed": 933232640,
+          "provider_job_count": 49,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_b_initial": {
+          "elapsed_seconds": 73.91,
+          "models_passed": 15,
+          "provider_bytes_billed": 765460480,
+          "provider_job_count": 47,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_b_replay": {
+          "elapsed_seconds": 76.62,
+          "models_passed": 15,
+          "provider_bytes_billed": 933232640,
+          "provider_job_count": 49,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "independent_full": {
+          "elapsed_seconds": 64.62,
+          "models_passed": 15,
+          "provider_bytes_billed": 775946240,
+          "provider_job_count": 46,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        }
+      },
+      "expenditure": {
+        "approved_run_ceiling_cad": "0.73",
+        "confirmed_billed_query_bytes": 7077888000,
+        "confirmed_billed_query_cad": "0.058338",
+        "non_query_actual_estimated_cad": "0.0004",
+        "non_query_entries": [
+          {
+            "category": "gcs_staging",
+            "charge_cad": "0.0000",
+            "detail": "fixture:4599B",
+            "recorded_at_utc": "2026-12-26T10:10:58+00:00",
+            "run_id": "g3fix03"
+          },
+          {
+            "category": "bq_9d_storage_retention",
+            "charge_cad": "0.0004",
+            "detail": "fixture:0.05GiB*9d",
+            "recorded_at_utc": "2026-12-26T10:22:06+00:00",
+            "run_id": "g3fix03"
+          }
+        ],
+        "non_query_reserve_cad": "0.10",
+        "rls_redacted_reserved_bytes": 200000000,
+        "rls_redacted_reserved_cad": "0.001648",
+        "run_total_ledger_exposure_cad": "0.1600"
+      },
+      "gate": "gate_3_fixture_smoke",
+      "multiset_parity": {
+        "arm_a_exact_equal": true,
+        "arm_b_exact_equal": true,
+        "models_compared": 15
+      },
+      "plan_sha256": "915c5d1f6d37ccb168d85cfcb1cd3e68b3fc752c45ff8e5b61e7e6d4408eb4cd",
+      "pruning_comparison": {
+        "optimized": {
+          "period_end_pipeline_snapshot": {
+            "job_id": "6491613d-fc7a-4cba-97c8-29d18d9cd2c3",
+            "rows": 3,
+            "total_bytes_billed": 10485760,
+            "total_bytes_processed": 89,
+            "total_slot_ms": 18
+          },
+          "seven_day_window_pipeline": {
+            "job_id": "1ebbf05f-a30f-4869-9508-c5dc65d092bc",
+            "rows": 21,
+            "total_bytes_billed": 10485760,
+            "total_bytes_processed": 623,
+            "total_slot_ms": 71
+          },
+          "single_account_opportunity_history": {
+            "job_id": "ecf7d9d5-dee6-4e62-b8b8-372159e926c9",
+            "rows": 103,
+            "total_bytes_billed": 10485760,
+            "total_bytes_processed": 7770,
+            "total_slot_ms": 1011
+          }
+        },
+        "unoptimized": {
+          "period_end_pipeline_snapshot": {
+            "job_id": "8f7c463b-e4a3-4818-b217-a4c4f8c9d85b",
+            "rows": 3,
+            "total_bytes_billed": 10485760,
+            "total_bytes_processed": 6612,
+            "total_slot_ms": 5
+          },
+          "seven_day_window_pipeline": {
+            "job_id": "8e3d6078-ead7-4c87-9ac8-3e6e761b41c8",
+            "rows": 21,
+            "total_bytes_billed": 10485760,
+            "total_bytes_processed": 6612,
+            "total_slot_ms": 5
+          },
+          "single_account_opportunity_history": {
+            "job_id": "b0410351-9562-4f10-a4f3-7a257d51714d",
+            "rows": 103,
+            "total_bytes_billed": 10485760,
+            "total_bytes_processed": 9281,
+            "total_slot_ms": 17
+          }
+        }
+      },
+      "rbac_and_rls": {
+        "authorized_view_boundary_verified": true,
+        "exec_rows_observed": 24,
+        "negative_denials_verified": 14,
+        "positive_probes_verified": 4,
+        "rbac_and_rls_passed": true,
+        "regional_filter_value": "North",
+        "regional_rows_observed": 6
+      },
+      "row_counts": {
+        "fct_opportunity_daily": 362,
+        "mart_pipeline": 295
+      },
+      "run_id": "g3fix03",
+      "teardown_audit_sha256": "86c759e6469e039f5311bbba028312cea2958eba80afbc66e0d2aa79433111ba",
+      "telemetry_summary": {
+        "all_recorded_jobs_observed": true,
+        "confirmed_bytes_billed": 7077888000,
+        "denied_probe_job_count": 11,
+        "final_telemetry_poll_attempts": 1,
+        "metadata_ddl_job_count": 3,
+        "non_query_load_job_count": 9,
+        "query_job_count": 485,
+        "recorded_job_count": 510,
+        "rls_redacted_reader_job_count": 2,
+        "rls_redacted_reader_job_ids": [
+          "516e8acc-6f36-48bd-9cf6-6b4d447e85fc",
+          "c4484a4c-8b15-4b40-b6d1-0549dfbaa346"
+        ],
+        "telemetry_job_count": 510,
+        "total_bytes_billed": 7077888000,
+        "total_bytes_processed": 630621638,
+        "total_shuffle_bytes_spilled": 0,
+        "total_slot_ms": 637492
+      },
+      "zero_residual_confirmed": true
+    },
+    "stress": {
+      "acceptance_verdict": "PASSED",
+      "artifact_sha256": {
+        "acceptance.json": "29b196d1d5179ebc013df2efe82c6f2dc83f5168279024a2bf2aa1196f192ebe",
+        "expenditure-ledger.json": "9ebeaa77158077f4549b41e8e26c01e279beaa8606f60fc19564ba0958edd259",
+        "jobs-telemetry.json": "28a407efe2da041bcf058a8d37af654e2f8518c80536b3d40662f49c363cdd57",
+        "teardown-audit.json": "830c5f4932282a8084f9983dc26c85c8fe9f783f2ee9ff9cd341999865b06a09"
+      },
+      "audited_at_utc": "2026-12-26T21:29:12+00:00",
+      "cross_engine_oracle": {
+        "compared_metric_rows": 36,
+        "duckdb_published_double_conversion_discrepancies": [
+          {
+            "delta_published_minus_exact": "0.00000008",
+            "duckdb_deterministic_double_cast": "587172001.70000008",
+            "duckdb_division_type": "DOUBLE",
+            "duckdb_published_value": "587172001.70000008",
+            "exact_cents": "58717200170",
+            "exact_monetary_value": "587172001.7",
+            "matches_deterministic_double_conversion": true,
+            "metric_id": "net_bookings",
+            "region": "ALL"
+          },
+          {
+            "delta_published_minus_exact": "0.00000008",
+            "duckdb_deterministic_double_cast": "568221198.58000008",
+            "duckdb_division_type": "DOUBLE",
+            "duckdb_published_value": "568221198.58000008",
+            "exact_cents": "56822119858",
+            "exact_monetary_value": "568221198.58",
+            "matches_deterministic_double_conversion": true,
+            "metric_id": "net_invoiced",
+            "region": "ALL"
+          }
+        ],
+        "exact_decimal_parity": true,
+        "mismatches": 0,
+        "monetary_reference_source": "duckdb_authoritative_cent_grain_exact_decimal",
+        "oracle_engine": "duckdb_untouched_dbt",
+        "zero_tolerance_enforced": true
+      },
+      "dbt_builds": {
+        "arm_a_incremental": {
+          "elapsed_seconds": 124.52,
+          "models_passed": 15,
+          "provider_bytes_billed": 14171504640,
+          "provider_job_count": 47,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_a_initial": {
+          "elapsed_seconds": 113.38,
+          "models_passed": 15,
+          "provider_bytes_billed": 5895094272,
+          "provider_job_count": 46,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_b_incremental": {
+          "elapsed_seconds": 141.52,
+          "models_passed": 15,
+          "provider_bytes_billed": 13218349056,
+          "provider_job_count": 49,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_b_initial": {
+          "elapsed_seconds": 114.15,
+          "models_passed": 15,
+          "provider_bytes_billed": 4706009088,
+          "provider_job_count": 47,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_b_replay": {
+          "elapsed_seconds": 127.82,
+          "models_passed": 15,
+          "provider_bytes_billed": 10323230720,
+          "provider_job_count": 49,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "independent_full": {
+          "elapsed_seconds": 109.87,
+          "models_passed": 15,
+          "provider_bytes_billed": 5895094272,
+          "provider_job_count": 46,
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        }
+      },
+      "expenditure": {
+        "approved_run_ceiling_cad": "4.50",
+        "confirmed_billed_query_bytes": 98106867712,
+        "confirmed_billed_query_cad": "0.808626",
+        "non_query_actual_estimated_cad": "0.1745",
+        "non_query_entries": [
+          {
+            "category": "gcs_staging",
+            "charge_cad": "0.0005",
+            "detail": "stress:510590362B",
+            "recorded_at_utc": "2026-12-26T21:09:09+00:00",
+            "run_id": "g4str02"
+          },
+          {
+            "category": "bq_9d_storage_retention",
+            "charge_cad": "0.1740",
+            "detail": "stress:20.0GiB*9d",
+            "recorded_at_utc": "2026-12-26T21:27:09+00:00",
+            "run_id": "g4str02"
+          }
+        ],
+        "non_query_reserve_cad": "1.05",
+        "rls_redacted_reserved_bytes": 30000000000,
+        "rls_redacted_reserved_cad": "0.247269",
+        "run_total_ledger_exposure_cad": "2.1059"
+      },
+      "gate": "gate_4b_stress",
+      "multiset_parity": {
+        "arm_a_exact_equal": true,
+        "arm_b_exact_equal": true,
+        "models_compared": 15
+      },
+      "plan_sha256": "1da2e332d05e8b1556dbaa356a43193a0cdc51782a74c03c6d444e54d20b4faf",
+      "pruning_comparison": {
+        "optimized": {
+          "period_end_pipeline_snapshot": {
+            "job_id": "d8f16608-e219-4ccb-8ccc-5907512750fb",
+            "rows": 5,
+            "total_bytes_billed": 10485760,
+            "total_bytes_processed": 3996001,
+            "total_slot_ms": 28
+          },
+          "seven_day_window_pipeline": {
+            "job_id": "60bb6c1c-e154-41ce-8431-6714cbe38ec7",
+            "rows": 35,
+            "total_bytes_billed": 28311552,
+            "total_bytes_processed": 27972007,
+            "total_slot_ms": 148
+          },
+          "single_account_opportunity_history": {
+            "job_id": "7cec9400-dd80-400a-bed4-6fad5ca0bdfb",
+            "rows": 111,
+            "total_bytes_billed": 538968064,
+            "total_bytes_processed": 538570000,
+            "total_slot_ms": 2975
+          }
+        },
+        "unoptimized": {
+          "period_end_pipeline_snapshot": {
+            "job_id": "9ef02bb1-51a6-458c-ab6c-4c815ec62c55",
+            "rows": 5,
+            "total_bytes_billed": 359661568,
+            "total_bytes_processed": 359385711,
+            "total_slot_ms": 472
+          },
+          "seven_day_window_pipeline": {
+            "job_id": "a29c6d8a-12cb-4678-b274-12878698a281",
+            "rows": 35,
+            "total_bytes_billed": 359661568,
+            "total_bytes_processed": 359385711,
+            "total_slot_ms": 477
+          },
+          "single_account_opportunity_history": {
+            "job_id": "631d0eef-9bef-41a9-be49-cd01ca4cfa22",
+            "rows": 111,
+            "total_bytes_billed": 1137704960,
+            "total_bytes_processed": 1137575652,
+            "total_slot_ms": 5485
+          }
+        }
+      },
+      "rbac_and_rls": {
+        "authorized_view_boundary_verified": true,
+        "exec_rows_observed": 36,
+        "negative_denials_verified": 14,
+        "positive_probes_verified": 4,
+        "rbac_and_rls_passed": true,
+        "regional_filter_value": "North",
+        "regional_rows_observed": 6
+      },
+      "row_counts": {
+        "fct_opportunity_daily": 37375442,
+        "mart_pipeline": 16188545,
+        "source_rows_initial": 7287021,
+        "source_rows_late": 2713,
+        "source_rows_total": 7289734
+      },
+      "run_id": "g4str02",
+      "teardown_audit_sha256": "4eaed73fa42635eb63c8e642cef89d9998b189f5b5e52775cfb9134934957ae5",
+      "telemetry_summary": {
+        "all_recorded_jobs_observed": true,
+        "confirmed_bytes_billed": 98106867712,
+        "denied_probe_job_count": 11,
+        "final_telemetry_poll_attempts": 1,
+        "metadata_ddl_job_count": 3,
+        "non_query_load_job_count": 13,
+        "query_job_count": 499,
+        "recorded_job_count": 528,
+        "rls_redacted_reader_job_count": 2,
+        "rls_redacted_reader_job_ids": [
+          "1d8c0dd8-822e-413b-9eba-f15835023433",
+          "b3ef0b3f-8be6-4041-b402-04dfd8b8e6cf"
+        ],
+        "telemetry_job_count": 528,
+        "total_bytes_billed": 98106867712,
+        "total_bytes_processed": 97465091669,
+        "total_shuffle_bytes_spilled": 0,
+        "total_slot_ms": 9661744
+      },
+      "zero_residual_confirmed": true
+    }
+  },
+  "prior_failed_attempts": [
+    {
+      "acceptance_verdict": "FAILED_NOT_ACCEPTED",
+      "ambiguous_or_failed_held_bytes": 0,
+      "confirmed_billed_query_bytes": 775946240,
+      "failure_summary_and_remediation": "Fail-closed on BigQuery INFORMATION_SCHEMA.JOBS_BY_USER eventual-consistency propagation lag (~1s) during arm_a_initial telemetry check; resolved by adding bounded ledger-accounted polling in g3fix02.",
+      "gate": "gate_3_fixture_smoke",
+      "non_query_reserve_cad": "0.10",
+      "plan_sha256": "a8fbc9534fe74de44477919af0f8ececae414008ad60011a81ad099f57000b9f",
+      "profile": "fixture",
+      "recorded_jobs_terminal_count": 55,
+      "retained_in_cumulative_ledger": true,
+      "rls_redacted_reserved_bytes": 0,
+      "run_id": "g3fix01",
+      "run_intent_status": "failed",
+      "teardown_audit_sha256": "c49300bb90292c2b2862b97287fe0dd5bc043ded6c27b228bf17ecdf931b2e7b",
+      "zero_residual_confirmed": true
+    },
+    {
+      "acceptance_verdict": "FAILED_NOT_ACCEPTED",
+      "ambiguous_or_failed_held_bytes": 100000000,
+      "confirmed_billed_query_bytes": 6952058880,
+      "failure_summary_and_remediation": "Fail-closed when BigQuery metadata-only CREATE ROW ACCESS POLICY ... FILTER USING (TRUE) omitted totalBytesBilled (100 MB reservation retained untouched); resolved by adding verified metadata-only RLS DDL handling and RLS billing-redacted reader reservation retention in g3fix03.",
+      "gate": "gate_3_fixture_smoke",
+      "non_query_reserve_cad": "0.10",
+      "plan_sha256": "c4c121b30daf11f769417874037a581c59b64a3475c16a10cf5d886762aa36e2",
+      "profile": "fixture",
+      "recorded_jobs_terminal_count": 487,
+      "retained_in_cumulative_ledger": true,
+      "rls_redacted_reserved_bytes": 0,
+      "run_id": "g3fix02",
+      "run_intent_status": "halted_budget_breach",
+      "teardown_audit_sha256": "1eb03c42cc676b6f35fc274d03a540df5e6291fa2a55aa0ccce8a45ddf5711ac",
+      "zero_residual_confirmed": true
+    },
+    {
+      "acceptance_verdict": "FAILED_NOT_ACCEPTED",
+      "ambiguous_or_failed_held_bytes": 0,
+      "confirmed_billed_query_bytes": 34880880640,
+      "failure_summary_and_remediation": "Fail-closed at cross_engine_metric_parity on 0.00000002 USD drift in 3 regional period_end_arr rows caused by untouched DuckDB DECIMAL(38,2)/100.0 -> DOUBLE promotion while native BigQuery BIGNUMERIC matched exact cents; resolved by deriving exact-cent DuckDB oracle references with deterministic DOUBLE-conversion auditing in g4ent02.",
+      "gate": "gate_4a_enterprise",
+      "non_query_reserve_cad": "0.45",
+      "plan_sha256": "6c75f0958b43ecf4882c71068b99bc0a85abc73798d1dcbe65bdb0255cd2d408",
+      "profile": "enterprise",
+      "recorded_jobs_terminal_count": 524,
+      "retained_in_cumulative_ledger": true,
+      "rls_redacted_reserved_bytes": 10000000000,
+      "run_id": "g4ent01",
+      "run_intent_status": "failed",
+      "teardown_audit_sha256": "b4abe67668c6ebd0257f31ea346b3644555845b01a27bb220ca7da400184158d",
+      "zero_residual_confirmed": true
+    }
+  ],
+  "region": "us-central1",
+  "schema_version": 1,
+  "source_revision_provenance": {
+    "enterprise_g4ent02_and_stress_g4str02": "Executed on the subsequent exact-cent DuckDB oracle verifier revision (bigquery_acceptance.py + verify_bigquery.py; plan_sha256 a96d6be673873214ac2448c041b9f1a6e84d9dfca11bfb9b36179e3f9d662008 and 1da2e332d05e8b1556dbaa356a43193a0cdc51782a74c03c6d444e54d20b4faf), sharing identical execution-time source_sha256 hashes.",
+    "fixture_g3fix03": "Executed on the initial validated Gate 3 verifier snapshot (plan_sha256 915c5d1f6d37ccb168d85cfcb1cd3e68b3fc752c45ff8e5b61e7e6d4408eb4cd) prior to the g4ent01 DuckDB DOUBLE finding; all 24 Fixture metrics matched DuckDB directly.",
+    "post_execution_publication_updates": "Subsequent Ruff formatting, requirements-bigquery.lock dependency resolution, offline adapter-test fallback, and documentation/manifest updates did not modify model SQL or re-execute cloud benchmarks; each archived acceptance bundle retains its original execution-time plan_sha256 and source_sha256 untouched."
+  },
+  "synthetic_data_disclaimer": "All commercial metrics (including $754.39M Enterprise ARR and $2.26B Stress ARR) are synthetic US-dollar test magnitudes generated deterministically from seeded profiles, distinct from real cloud billing figures (expressed in conservative CAD)."
+}

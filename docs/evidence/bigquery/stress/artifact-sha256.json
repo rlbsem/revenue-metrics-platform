@@ -1,0 +1,11 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "acceptance.json": "29b196d1d5179ebc013df2efe82c6f2dc83f5168279024a2bf2aa1196f192ebe",
+    "expenditure-ledger.json": "9ebeaa77158077f4549b41e8e26c01e279beaa8606f60fc19564ba0958edd259",
+    "jobs-telemetry.json": "28a407efe2da041bcf058a8d37af654e2f8518c80536b3d40662f49c363cdd57",
+    "teardown-audit.json": "830c5f4932282a8084f9983dc26c85c8fe9f783f2ee9ff9cd341999865b06a09"
+  },
+  "plan_sha256": "1da2e332d05e8b1556dbaa356a43193a0cdc51782a74c03c6d444e54d20b4faf",
+  "run_id": "g4str02"
+}

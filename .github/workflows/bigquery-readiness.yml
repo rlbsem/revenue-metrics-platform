@@ -1,0 +1,65 @@
+name: BigQuery readiness and offline verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bigquery-offline:
+    runs-on: ubuntu-latest
+    env:
+      DBT_SEND_ANONYMOUS_USAGE_STATS: 'false'
+      RMP_DUCKDB_THREADS: '1'
+      RMP_REQUIRE_DBT_BIGQUERY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m venv .venv
+      - name: Install optional BigQuery lock
+        run: .venv/bin/python -m pip install -r requirements-bigquery.lock
+      - name: Install project without overriding lock
+        run: .venv/bin/python -m pip install --no-deps --no-build-isolation -e .
+      - name: Verify dependency integrity
+        run: .venv/bin/python -m pip check
+      - name: Verify preserved baseline, Snowflake, and performance files
+        run: .venv/bin/python scripts/check_bigquery_preservation.py
+      - name: Run BigQuery offline controls, acceptance, and cross-engine parity tests
+        run: .venv/bin/python -m pytest -q tests/test_bigquery_controls.py tests/test_bigquery_acceptance.py tests/test_bigquery_parity.py
+      - name: Parse bigquery_dbt for Arm A and Arm B
+        env:
+          RMP_BQ_RUN_ID: ci0001
+          RMP_BQ_PHASE: offline_parse
+        run: |
+          .venv/bin/python -m dbt.cli.main parse --project-dir bigquery_dbt --profiles-dir bigquery_dbt --target bigquery --no-partial-parse --vars '{"bq_keys_table": "`offline.rmp_bq_offline_build._rmp_opportunity_keys`"}'
+          .venv/bin/python -m dbt.cli.main parse --project-dir bigquery_dbt --profiles-dir bigquery_dbt --target bigquery --no-partial-parse --vars '{"bq_optimize_layout": true, "bq_selective_pipeline": true, "bq_prior_ingest_seq": 1, "bq_keys_table": "`offline.rmp_bq_offline_build._rmp_opportunity_keys`"}'
+
+  terraform-offline:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/bigquery-acceptance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.13.5
+          terraform_wrapper: false
+      - name: Format check
+        run: terraform fmt -check -recursive
+      - name: Init without backend and validate
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+      - name: Run mocked Terraform security assertions
+        run: terraform test
+      - name: Scan Terraform configuration with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: config
+          scan-ref: infra/bigquery-acceptance
+          severity: HIGH,CRITICAL
+          exit-code: '1'

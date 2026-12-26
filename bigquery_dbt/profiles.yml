@@ -1,0 +1,25 @@
+revenue_metrics_bigquery:
+  target: bigquery
+  outputs:
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('RMP_BQ_PROJECT', 'offline-parse-placeholder') }}"
+      dataset: "{{ env_var('RMP_BQ_TARGET_DATASET', 'rmp_bq_offline_build') }}"
+      location: "{{ env_var('RMP_BQ_LOCATION', 'us-central1') }}"
+      impersonate_service_account: "{{ env_var('RMP_BQ_IMPERSONATE_SA', '') }}"
+      threads: "{{ env_var('RMP_BQ_THREADS', '1') | int }}"
+      job_execution_timeout_seconds: 300
+      job_creation_timeout_seconds: 30
+      job_retries: 0
+      priority: interactive
+      maximum_bytes_billed: "{{ env_var('RMP_BQ_MAX_BYTES_BILLED', '100000000') | int }}"
+    local_check:
+      type: duckdb
+      path: "{{ env_var('REVENUE_DB', '../.local/bigquery-parity.duckdb') }}"
+      schema: analytics
+      threads: 1
+      settings:
+        threads: "{{ env_var('RMP_DUCKDB_THREADS', '1') | int }}"
+        memory_limit: 2GB
+        preserve_insertion_order: false

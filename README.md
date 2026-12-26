@@ -6,7 +6,7 @@
 
 The platform reconciles pipeline, bookings, invoicing, cash and ARR through dimensional models and six governed metrics. Its synthetic B2B SaaS scenario has approximately **USD $755M in period-end ARR**. All financial amounts are fictional US dollars, not currency conversions. A smaller hand-authored fixture supplies exact edge cases for independent testing.
 
-Local DuckDB/dbt builds and the Streamlit application run on synthetic data. **Historical native Snowflake acceptance** passed three fixture builds, each with 15 models and 30 tests, including incremental/full-refresh parity, restricted reads and safe publication. The [Snowflake evidence](docs/evidence/snowflake/fixture/README.md) contains 461 query IDs. The larger enterprise scenario was measured locally; cloud-scale benchmarks and final billed credits were not available.
+Local DuckDB/dbt builds and the Streamlit application run on synthetic data. **Historical native Snowflake acceptance** passed three fixture builds, each with 15 models and 30 tests, including incremental/full-refresh parity, restricted reads and safe publication; the [Snowflake evidence](docs/evidence/snowflake/fixture/README.md) contains 461 query IDs (Snowflake enterprise/stress workloads and final billed credits were not measured). **Additive native BigQuery scale acceptance** subsequently passed across all three synthetic profiles—**Fixture (`g3fix03`)**, **Enterprise (`g4ent02`, 12.47M fact rows)**, and **Stress (`g4str02`, 37.38M fact rows)**—with exact-cent financial parity, partition/clustering pruning measurements, Authorized View + Row-Level Security verification, complete provider job telemetry, and verified zero-residual teardown under **CA$4.17** cumulative conservative ledger exposure (`182.73 GB` confirmed provider billed bytes / **CA$1.51** pre-Free-Tier list-price equivalent; actual invoiced charges are not reported). See [consolidated BigQuery evidence](docs/evidence/bigquery/README.md).
 
 ![Enterprise-wide synthetic USD quarterly bookings, invoice and cash variance bridge](docs/images/enterprise-flow-bridge.svg)
 
@@ -64,7 +64,7 @@ flowchart LR
     class H,I output;
 ```
 
-The local target uses DuckDB. The Snowflake path loads the same sources, executes the same model graph and profile-appropriate validation, then verifies a read-only warehouse consumer and role denials. [Architecture and execution boundaries](docs/architecture.md).
+The local target uses DuckDB. The historical Snowflake path loads the same sources, executes the same model graph and profile-appropriate validation, then verifies a read-only warehouse consumer and role denials. The additive native BigQuery lane (`bigquery_dbt/`, `infra/bigquery-acceptance/`) executes the same 15-model graph and 30 dbt tests natively across Fixture, Enterprise, and Stress profiles with exact-cent cross-engine parity, Authorized View + Row-Level Security isolation, and verified zero-residual teardown. [Architecture and execution boundaries](docs/architecture.md) · [BigQuery controls](docs/bigquery.md).
 
 ## Fifteen models, explicit grains
 
@@ -120,7 +120,7 @@ revenue demo --profile fixture --workspace .local/fixture
 revenue generate --profile stress --output .local/stress-sources
 ```
 
-The optional stress profile uses 180,000 accounts and a multi-million-row source workload. It has not been executed in the delivered evidence; no stress timings or production capacity are claimed. [Source economics, profiles and measured local runs](docs/profiles.md).
+The optional stress profile uses 180,000 accounts and a multi-million-row source workload (37.38M `fct_opportunity_daily` rows). It was measured locally in the controlled selective rebuild study and executed natively on Google Cloud BigQuery (`g4str02`), while remaining outside the default local demo publication. No production capacity SLA is claimed. [Source economics, profiles and measured local runs](docs/profiles.md) · [Native BigQuery scale evidence](docs/evidence/bigquery/README.md).
 
 Separate analyst consumption:
 
@@ -133,6 +133,18 @@ Supply `--expected-release <identifier>` to reject a stale consumer request. Ent
 ## Controlled selective rebuilds
 
 Three paired repetitions at both the 60,000-account enterprise profile and 180,000-account stress profile compare the original build with an opt-in affected-account candidate, with exact content checks across all 15 models. The candidate reduced aggregation work but regressed total build time; the original default is retained. [Measured results, resource costs and failure acceptance](docs/evidence/performance/report.md) · [Contracts and reproduction](docs/performance.md). These are local synthetic measurements, separate from historical native Snowflake acceptance.
+
+## Native BigQuery scale acceptance
+
+An additive native BigQuery lane (`bigquery_dbt/`, `infra/bigquery-acceptance/`, `scripts/*bigquery*.py`) executed the same 15-model graph, 30 dbt tests, and synthetic USD metric contract natively on Google Cloud BigQuery (`us-central1`, Free Trial credits) across **Fixture (`g3fix03`)**, **Enterprise (`g4ent02`, 12.47M `fct_opportunity_daily` rows)**, and **Stress (`g4str02`, 37.38M `fct_opportunity_daily` rows)**:
+
+| Tier (Run ID) | Scale (`fct_opportunity_daily` / `mart_pipeline`) | 6 dbt Builds (90m / 180t) | Exact-Cent Parity | Pruning (1-Day / Cluster) | Confirmed Provider Billed Bytes (Pre-Free-Tier List-Price Equiv.) | Conservative Ledger Exposure |
+|---|---:|---:|---|---|---|---|
+| **Fixture (`g3fix03`)** | `362` / `295` | Passed (15/15 parity) | `24/24` (`0` drift) | `-98.7%` proc / `-16.3%` | `7.08 GB` (`CA$0.0583`) | `CA$0.1600` (`CA$0.4245` Gate 3 total) |
+| **Enterprise (`g4ent02`)** | `12,470,664` / `5,395,893` | `86.9–106.2s` (`15/15` parity) | `36/36` (`0` drift) | `-98.89%` proc (`-91.30%` billed) / `-17.40%` | `34.94 GB` (`CA$0.2880`) | `CA$0.8204` (incl. `10 GB` RLS reserve + `CA$0.45` storage reserve) |
+| **Stress (`g4str02`)** | `37,375,442` / `16,188,545` | `109.9–141.5s` (`15/15` parity) | `36/36` (`0` drift) | `-98.89%` proc (`-97.08%` billed) / `-52.63%` | `98.11 GB` (`CA$0.8086`) | `CA$2.1059` (incl. `30 GB` RLS reserve + `CA$1.05` storage reserve) |
+
+Across a **3.00×** data increase from Enterprise (`2,434,554` source rows) to Stress (`7,289,734` source rows), native BigQuery dbt execution scaled sub-linearly (**1.22×–1.33×** build latency, **2.22×** slot time, **0 B** shuffle spill), verified **4 positive** and **14 negative** Authorized View + Row-Level Security probes per tier, reconciled **100%** of submitted provider jobs (`510/510`, `528/528`, `528/528`), and completed independently verified zero-residual 404 teardowns. Cumulative conservative ledger exposure across all 6 campaign runs—including 3 transparently preserved prior failed attempts (`g3fix01`, `g3fix02`, `g4ent01`)—was **CA$4.1707** under the **CA$15.00** ceiling (`182.73 GB` confirmed provider billed bytes / **CA$1.5061** pre-Free-Tier list-price equivalent; actual invoiced Google Cloud Billing charges are not reported here). Gate 3 Fixture (`g3fix03`) ran on the initial verifier snapshot while Gate 4 Enterprise/Stress (`g4ent02`, `g4str02`) ran on the exact-cent DuckDB oracle verifier revision. [BigQuery architecture & controls](docs/bigquery.md) · [Consolidated BigQuery evidence](docs/evidence/bigquery/README.md) · [Campaign summary JSON](docs/evidence/bigquery/campaign-summary.json).
 
 ## Configure Snowflake
 
@@ -168,8 +180,9 @@ Tests cover fanout, SCD2 boundaries, amendments, credits, backdated corrections,
 - [Executed dbt results](docs/evidence/dbt-results.json) and [lineage](docs/evidence/dbt-lineage.json)
 - [Local verification](docs/evidence/verification.json) and [credential-free Snowflake availability check](docs/evidence/snowflake-status.json)
 - [Executed native Snowflake fixture acceptance](docs/evidence/snowflake/fixture/README.md), [model comparisons](docs/evidence/snowflake/fixture/model-comparisons.json), [RBAC/publication results](docs/evidence/snowflake/fixture/verification.json) and [resource measurements](docs/evidence/snowflake/fixture/resource-consumption.json)
+- [Executed native BigQuery scale acceptance (Fixture, Enterprise & Stress)](docs/evidence/bigquery/README.md), [campaign summary](docs/evidence/bigquery/campaign-summary.json), [Fixture (`g3fix03`)](docs/evidence/bigquery/fixture/artifact-sha256.json), [Enterprise (`g4ent02`)](docs/evidence/bigquery/enterprise/artifact-sha256.json) and [Stress (`g4str02`)](docs/evidence/bigquery/stress/artifact-sha256.json)
 
-[Hosted commercial analytics verification](https://github.com/rlbsem/revenue-metrics-platform/actions/workflows/verify.yml) runs on Windows and Ubuntu. It validates local behavior and the source binding of archived native evidence; it does not execute new Snowflake queries. The separately recorded cloud acceptance uses the exact fixture, while the approximately USD $754M ARR synthetic enterprise scenario remains locally verified. The prior native Snowflake acceptance predates this USD unit correction and does not establish a new USD-specific warehouse run.
+[Hosted commercial analytics verification](https://github.com/rlbsem/revenue-metrics-platform/actions/workflows/verify.yml) runs on Windows and Ubuntu. It validates local behavior and the source binding of archived native evidence; it does not execute new cloud warehouse queries. Historical native Snowflake acceptance uses the exact fixture on its prior unit version, while the additive native BigQuery campaign verified the current synthetic USD contract across Fixture, Enterprise ($754.39M ARR), and Stress ($2.26B ARR) scales.
 
 To create a clean upload ZIP after verification, run `python scripts/package.py`. The package manifest covers every delivered file except itself; the ZIP is reopened and every recorded hash is checked. Local databases, caches, virtual environments and credential files are excluded.
 
