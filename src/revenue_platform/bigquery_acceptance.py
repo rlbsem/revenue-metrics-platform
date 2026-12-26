@@ -165,6 +165,7 @@ def build_opportunity_keys_checkpoint_sql(
 
 def build_bigquery_scenario_checks(project: str, raw_dataset: str) -> dict[str, str]:
     """BigQuery GoogleSQL translations of src/revenue_platform/scenario_checks.py (10 checks + 4 key checks)."""
+
     def tbl(name: str) -> str:
         return _fqn(project, raw_dataset, name)
 
@@ -172,40 +173,40 @@ def build_bigquery_scenario_checks(project: str, raw_dataset: str) -> dict[str, 
         "booking_event_totals": f"""
             WITH b AS (
                 SELECT a.commercial_event_id, SUM(b.amount_cents) AS cents, COUNT(*) AS components
-                FROM {tbl('booking_events')} b
-                JOIN {tbl('booking_attributes')} a USING (booking_event_id)
+                FROM {tbl("booking_events")} b
+                JOIN {tbl("booking_attributes")} a USING (booking_event_id)
                 GROUP BY 1
             )
-            SELECT COUNT(*) FROM {tbl('commercial_events')} e
+            SELECT COUNT(*) FROM {tbl("commercial_events")} e
             LEFT JOIN b USING (commercial_event_id)
             WHERE b.cents IS NULL OR b.cents <> e.amount_cents OR b.components <> 12
         """,
         "booking_lineage": f"""
-            SELECT COUNT(*) FROM {tbl('booking_events')} b
-            LEFT JOIN {tbl('booking_attributes')} a USING (booking_event_id)
-            LEFT JOIN {tbl('commercial_events')} e USING (commercial_event_id)
+            SELECT COUNT(*) FROM {tbl("booking_events")} b
+            LEFT JOIN {tbl("booking_attributes")} a USING (booking_event_id)
+            LEFT JOIN {tbl("commercial_events")} e USING (commercial_event_id)
             WHERE e.commercial_event_id IS NULL OR b.contract_id <> e.contract_id
                OR b.event_type <> e.event_type OR b.event_date <> e.event_date
         """,
         "won_commercial_authority": f"""
-            SELECT COUNT(*) FROM {tbl('commercial_events')} e
-            JOIN {tbl('subscription_contracts')} c USING (contract_id)
+            SELECT COUNT(*) FROM {tbl("commercial_events")} e
+            JOIN {tbl("subscription_contracts")} c USING (contract_id)
             WHERE NOT EXISTS (
-                SELECT 1 FROM {tbl('opportunity_events')} o
+                SELECT 1 FROM {tbl("opportunity_events")} o
                 WHERE o.opportunity_id = e.opportunity_id AND o.account_id = c.account_id
                   AND o.stage = 'won' AND o.effective_date <= e.event_date
             ) OR EXISTS (
-                SELECT 1 FROM {tbl('opportunity_events')} o
+                SELECT 1 FROM {tbl("opportunity_events")} o
                 WHERE o.opportunity_id = e.opportunity_id AND o.stage = 'lost'
             )
         """,
         "quarterly_event_dates": f"""
-            SELECT COUNT(*) FROM {tbl('commercial_events')}
+            SELECT COUNT(*) FROM {tbl("commercial_events")}
             WHERE event_date < DATE '2026-01-01' OR event_date > DATE '2026-03-31'
                OR event_date < term_start OR event_date >= term_end
         """,
         "commitment_economics": f"""
-            SELECT COUNT(*) FROM {tbl('commercial_events')}
+            SELECT COUNT(*) FROM {tbl("commercial_events")}
             WHERE amount_cents <> CASE
                 WHEN event_type IN ('new_business', 'renewal') THEN new_monthly_cents * 12
                 ELSE CAST(FLOOR(
@@ -216,8 +217,8 @@ def build_bigquery_scenario_checks(project: str, raw_dataset: str) -> dict[str, 
             END
         """,
         "booked_fee_matches_contract": f"""
-            SELECT COUNT(*) FROM {tbl('commercial_events')} e
-            LEFT JOIN {tbl('subscription_contracts')} c USING (contract_id)
+            SELECT COUNT(*) FROM {tbl("commercial_events")} e
+            LEFT JOIN {tbl("subscription_contracts")} c USING (contract_id)
             WHERE c.contract_id IS NULL OR (
                 CASE WHEN e.event_type = 'cancellation' THEN e.prior_monthly_cents
                      ELSE e.new_monthly_cents END
@@ -226,31 +227,31 @@ def build_bigquery_scenario_checks(project: str, raw_dataset: str) -> dict[str, 
         "invoice_fee_and_service_dates": f"""
             WITH i AS (
                 SELECT invoice_id, contract_id, MIN(event_date) AS issued_on, SUM(amount_cents) AS cents
-                FROM {tbl('invoice_lines')} WHERE line_type = 'charge' GROUP BY 1, 2
+                FROM {tbl("invoice_lines")} WHERE line_type = 'charge' GROUP BY 1, 2
             )
             SELECT COUNT(*) FROM i
-            LEFT JOIN {tbl('subscription_contracts')} c USING (contract_id)
+            LEFT JOIN {tbl("subscription_contracts")} c USING (contract_id)
             WHERE c.contract_id IS NULL OR i.cents <> c.fee_cents
                OR i.issued_on < c.start_date OR i.issued_on >= c.end_date
         """,
         "descriptor_references": f"""
-            SELECT COUNT(*) FROM {tbl('contract_attributes')} a
-            LEFT JOIN {tbl('subscription_contracts')} c USING (contract_id)
+            SELECT COUNT(*) FROM {tbl("contract_attributes")} a
+            LEFT JOIN {tbl("subscription_contracts")} c USING (contract_id)
             WHERE c.contract_id IS NULL OR NOT EXISTS (
-                SELECT 1 FROM {tbl('opportunity_events')} o
+                SELECT 1 FROM {tbl("opportunity_events")} o
                 WHERE o.opportunity_id = a.opportunity_id
                   AND o.account_id = c.account_id AND o.stage = 'won'
             )
         """,
         "installed_wins_outside_current_cohort": f"""
-            SELECT COUNT(*) FROM {tbl('opportunity_events')}
+            SELECT COUNT(*) FROM {tbl("opportunity_events")}
             WHERE origin IN ('acquisition_history', 'renewal') AND created_date >= DATE '2026-01-01'
         """,
         "fee_segments_do_not_overlap": f"""
-            SELECT COUNT(*) FROM {tbl('subscription_contracts')} a
-            JOIN {tbl('contract_attributes')} aa ON a.contract_id = aa.contract_id
-            JOIN {tbl('contract_attributes')} bb ON aa.opportunity_id = bb.opportunity_id
-            JOIN {tbl('subscription_contracts')} b ON b.contract_id = bb.contract_id
+            SELECT COUNT(*) FROM {tbl("subscription_contracts")} a
+            JOIN {tbl("contract_attributes")} aa ON a.contract_id = aa.contract_id
+            JOIN {tbl("contract_attributes")} bb ON aa.opportunity_id = bb.opportunity_id
+            JOIN {tbl("subscription_contracts")} b ON b.contract_id = bb.contract_id
             WHERE a.contract_id < b.contract_id
               AND a.start_date < b.end_date AND b.start_date < a.end_date
         """,
@@ -418,7 +419,9 @@ def reconcile_provider_telemetry(
     - Verified denied negative-authorization probe jobs (`accessDenied`/`notFound`, 0 bytes processed)
     """
     if not telemetry_rows:
-        raise AssertionError("Provider telemetry is empty; cannot validate cloud execution or spend")
+        raise AssertionError(
+            "Provider telemetry is empty; cannot validate cloud execution or spend"
+        )
     normalized = [normalize_bigquery_row(r) for r in telemetry_rows]
     rls_set = {str(j) for j in (rls_redacted_job_ids or ()) if str(j).strip()}
     denied_set = {str(j) for j in (denied_probe_job_ids or ()) if str(j).strip()}
@@ -459,9 +462,13 @@ def reconcile_provider_telemetry(
             else:
                 query_job_count += 1
                 if row.get("total_bytes_billed") is None or int(row["total_bytes_billed"]) < 0:
-                    raise AssertionError(f"Incomplete provider billing metadata: total_bytes_billed is invalid for {jid}")
+                    raise AssertionError(
+                        f"Incomplete provider billing metadata: total_bytes_billed is invalid for {jid}"
+                    )
         else:
-            raise AssertionError(f"Unrecognized or missing job_type {row.get('job_type')!r} for telemetry job {jid}")
+            raise AssertionError(
+                f"Unrecognized or missing job_type {row.get('job_type')!r} for telemetry job {jid}"
+            )
     missing_ids = sorted(set(str(j) for j in recorded_job_ids) - observed_ids)
     if missing_ids:
         raise AssertionError(
@@ -696,12 +703,19 @@ def derive_exact_cent_duckdb_oracle_metrics(
 
         for (
             region,
-            pipeline, t_pipeline,
-            bookings, t_bookings,
-            invoiced, t_invoiced,
-            cash, t_cash,
-            arr, t_arr,
-            wins, mature, excluded,
+            pipeline,
+            t_pipeline,
+            bookings,
+            t_bookings,
+            invoiced,
+            t_invoiced,
+            cash,
+            t_cash,
+            arr,
+            t_arr,
+            wins,
+            mature,
+            excluded,
         ) in rows:
             reg = str(region)
             monetary_specs = (
@@ -714,7 +728,9 @@ def derive_exact_cent_duckdb_oracle_metrics(
             for metric_id, raw_cents, div_type, def_ver in monetary_specs:
                 key = (metric_id, reg)
                 if key not in published_by_key:
-                    raise AssertionError(f"Cent-grain metric {key} missing from DuckDB mart_metric_values")
+                    raise AssertionError(
+                        f"Cent-grain metric {key} missing from DuckDB mart_metric_values"
+                    )
                 seen_keys.add(key)
                 pub = published_by_key[key]
                 pub_val = None if pub["value"] is None else Decimal(str(pub["value"]))
@@ -755,7 +771,9 @@ def derive_exact_cent_duckdb_oracle_metrics(
 
             ratio_key = ("cohort_win_rate", reg)
             if ratio_key not in published_by_key:
-                raise AssertionError(f"Cohort metric {ratio_key} missing from DuckDB mart_metric_values")
+                raise AssertionError(
+                    f"Cohort metric {ratio_key} missing from DuckDB mart_metric_values"
+                )
             seen_keys.add(ratio_key)
             pub_r = published_by_key[ratio_key]
             wins_int = int(wins)
@@ -783,7 +801,9 @@ def derive_exact_cent_duckdb_oracle_metrics(
                 or str(pub_r.get("period_start", "")) != period_start
                 or str(pub_r.get("period_end", "")) != period_end
             ):
-                raise AssertionError(f"Published cohort_win_rate metadata mismatch on {ratio_key}: {pub_r}")
+                raise AssertionError(
+                    f"Published cohort_win_rate metadata mismatch on {ratio_key}: {pub_r}"
+                )
             exact_metrics.append(
                 normalize_bigquery_row(
                     {
@@ -869,10 +889,18 @@ def compare_model_multisets(
             raise AssertionError(
                 f"BigQuery schema disagreement for {model}: {left_cols} != {right_cols}"
             )
-        left_rows = int(_scalar(run_query, f"SELECT COUNT(*) FROM {_fqn(project, left_dataset, model)}"))
-        right_rows = int(_scalar(run_query, f"SELECT COUNT(*) FROM {_fqn(project, right_dataset, model)}"))
-        left_only = int(_scalar(run_query, multiset_difference_sql(project, left_dataset, right_dataset, model)))
-        right_only = int(_scalar(run_query, multiset_difference_sql(project, right_dataset, left_dataset, model)))
+        left_rows = int(
+            _scalar(run_query, f"SELECT COUNT(*) FROM {_fqn(project, left_dataset, model)}")
+        )
+        right_rows = int(
+            _scalar(run_query, f"SELECT COUNT(*) FROM {_fqn(project, right_dataset, model)}")
+        )
+        left_only = int(
+            _scalar(run_query, multiset_difference_sql(project, left_dataset, right_dataset, model))
+        )
+        right_only = int(
+            _scalar(run_query, multiset_difference_sql(project, right_dataset, left_dataset, model))
+        )
         if left_rows != right_rows or left_only or right_only:
             raise AssertionError(
                 f"BigQuery multiset disagreement for {model}: rows {left_rows}/{right_rows}, "
@@ -912,9 +940,13 @@ def cross_engine_metric_parity(
 ) -> dict[str, Any]:
     """Assert strict zero-tolerance Decimal parity between BigQuery mart_metric_values and independent DuckDB oracle."""
     if oracle_engine != "duckdb_untouched_dbt":
-        raise ValueError(f"Independent DuckDB oracle required; refused oracle_engine={oracle_engine!r}")
+        raise ValueError(
+            f"Independent DuckDB oracle required; refused oracle_engine={oracle_engine!r}"
+        )
     if bq_rows is oracle_rows:
-        raise ValueError("Self-comparison refused: BigQuery rows and oracle rows must be independent objects")
+        raise ValueError(
+            "Self-comparison refused: BigQuery rows and oracle rows must be independent objects"
+        )
 
     def project(rows: list[dict[str, Any]]) -> dict[tuple[str, str], dict[str, Any]]:
         out: dict[tuple[str, str], dict[str, Any]] = {}
@@ -926,7 +958,9 @@ def cross_engine_metric_parity(
             out[key] = {
                 "value": None if r["value"] is None else Decimal(str(r["value"])),
                 "numerator": None if r.get("numerator") is None else Decimal(str(r["numerator"])),
-                "denominator": None if r.get("denominator") is None else Decimal(str(r["denominator"])),
+                "denominator": None
+                if r.get("denominator") is None
+                else Decimal(str(r["denominator"])),
                 "excluded": int(r["excluded"]),
                 "unit": str(r["unit"]),
                 "definition_version": str(r["definition_version"]),
@@ -945,7 +979,10 @@ def cross_engine_metric_parity(
     mismatches = {}
     for key in sorted(bq_map):
         if bq_map[key] != oracle_map[key]:
-            mismatches[f"{key[0]}:{key[1]}"] = {"bigquery": str(bq_map[key]), "oracle": str(oracle_map[key])}
+            mismatches[f"{key[0]}:{key[1]}"] = {
+                "bigquery": str(bq_map[key]),
+                "oracle": str(oracle_map[key]),
+            }
     if mismatches:
         raise AssertionError(f"Cross-engine financial metric drift detected: {mismatches}")
     return {
@@ -973,9 +1010,13 @@ def evaluate_rbac_and_rls_outcomes(
 ) -> dict[str, Any]:
     """Validate Authorized View + Row-Access Policy filtering AND complete positive/negative probe matrices."""
     if oracle_engine != "duckdb_untouched_dbt" or exec_rows is oracle_rows:
-        raise AssertionError("RBAC/RLS evaluation requires an independent DuckDB oracle (no self-comparison)")
+        raise AssertionError(
+            "RBAC/RLS evaluation requires an independent DuckDB oracle (no self-comparison)"
+        )
     if not regional_rows:
-        raise AssertionError("Regional reader observed zero rows; expected non-empty filtered partition")
+        raise AssertionError(
+            "Regional reader observed zero rows; expected non-empty filtered partition"
+        )
     observed_regions = {str(r["region"]) for r in regional_rows}
     if observed_regions != {expected_region}:
         raise AssertionError(
@@ -1032,28 +1073,43 @@ def evaluate_teardown_audit(
         )
 
     if not isinstance(provider_observations, dict) or not provider_observations:
-        raise AssertionError("Teardown audit requires explicit provider_observations (caller assertions refused)")
+        raise AssertionError(
+            "Teardown audit requires explicit provider_observations (caller assertions refused)"
+        )
     ds_status = provider_observations.get("dataset_http_status") or {}
     sa_status = provider_observations.get("service_account_http_status") or {}
     job_obs = provider_observations.get("job_termination") or {}
-    if set(ds_status) != set(expected_dataset_keys) or any(int(v) != 404 for v in ds_status.values()):
-        raise AssertionError(f"Provider dataset observations did not confirm 404 on all 6 datasets: {ds_status}")
+    if set(ds_status) != set(expected_dataset_keys) or any(
+        int(v) != 404 for v in ds_status.values()
+    ):
+        raise AssertionError(
+            f"Provider dataset observations did not confirm 404 on all 6 datasets: {ds_status}"
+        )
     if int(provider_observations.get("bucket_http_status", -1)) != 404:
         raise AssertionError(
             f"Provider bucket observation did not confirm 404: {provider_observations.get('bucket_http_status')!r}"
         )
     if set(sa_status) != set(expected_sa_keys) or any(int(v) != 404 for v in sa_status.values()):
-        raise AssertionError(f"Provider SA observations did not confirm 404 on all 4 SAs: {sa_status}")
+        raise AssertionError(
+            f"Provider SA observations did not confirm 404 on all 4 SAs: {sa_status}"
+        )
     if provider_observations.get("custom_role_status") not in ("404", "deleted"):
         raise AssertionError(
             f"Provider custom role observation did not confirm deletion: {provider_observations.get('custom_role_status')!r}"
         )
-    if job_obs.get("probe_source") != "provider_bigquery_api" or job_obs.get("all_users_active_scan_completed") is not True:
-        raise AssertionError(f"Job termination not independently established via BigQuery provider API: {job_obs}")
+    if (
+        job_obs.get("probe_source") != "provider_bigquery_api"
+        or job_obs.get("all_users_active_scan_completed") is not True
+    ):
+        raise AssertionError(
+            f"Job termination not independently established via BigQuery provider API: {job_obs}"
+        )
     if int(job_obs.get("active_campaign_jobs_observed", -1)) != 0:
         raise AssertionError(f"Provider observed active campaign jobs remaining: {job_obs}")
     if job_obs.get("non_terminal_recorded_jobs"):
-        raise AssertionError(f"Provider observed non-terminal recorded jobs: {job_obs['non_terminal_recorded_jobs']}")
+        raise AssertionError(
+            f"Provider observed non-terminal recorded jobs: {job_obs['non_terminal_recorded_jobs']}"
+        )
     if int(job_obs.get("recorded_jobs_checked_count", -1)) < int(expected_recorded_job_count):
         raise AssertionError(
             f"Provider checked {job_obs.get('recorded_jobs_checked_count')} recorded jobs "

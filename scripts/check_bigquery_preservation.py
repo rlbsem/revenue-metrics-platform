@@ -43,7 +43,9 @@ class _DbtProxy:
         return "string"
 
 
-def render_bigquery_sql_offline(extra_vars: dict | None = None, *, incremental: bool = False) -> dict[str, str]:
+def render_bigquery_sql_offline(
+    extra_vars: dict | None = None, *, incremental: bool = False
+) -> dict[str, str]:
     """Render bigquery_dbt/ models with BigQuery Jinja context offline (zero credentials)."""
     vars_map = {
         "period_start": "2026-01-01",
@@ -81,7 +83,10 @@ def check_query_comment_job_labeling() -> dict[str, str]:
     assert qc.get("job-label") is True, "dbt_project.yml must enable query-comment.job-label: true"
     raw_comment = str(qc.get("comment", ""))
     env = Environment()
-    env.globals["env_var"] = lambda k, d="": {"RMP_BQ_RUN_ID": "ab12cd", "RMP_BQ_PHASE": "arm_a"}.get(k, d)
+    env.globals["env_var"] = lambda k, d="": {
+        "RMP_BQ_RUN_ID": "ab12cd",
+        "RMP_BQ_PHASE": "arm_a",
+    }.get(k, d)
     rendered_comment = env.from_string(raw_comment).render()
     parsed = json.loads(rendered_comment)
     assert parsed == {
@@ -135,7 +140,9 @@ def check_dbt_manifest(target_dir: Path, *, expect_optimized: bool) -> dict[str,
     assert len(rendered) == 15
     for name, text in rendered.items():
         assert not re.search(r"\bvarchar\b", text, re.IGNORECASE), f"VARCHAR leaked into {name}"
-        assert not re.search(r"\bdateadd\s*\(", text, re.IGNORECASE), f"Snowflake dateadd leaked into {name}"
+        assert not re.search(r"\bdateadd\s*\(", text, re.IGNORECASE), (
+            f"Snowflake dateadd leaked into {name}"
+        )
         assert not PARAMETERIZED_DECIMAL_CAST_RE.search(text), (
             f"Incompatible BigQuery parameterized decimal CAST found in {name}"
         )
@@ -220,7 +227,9 @@ def compile_bigquery_arms() -> dict[str, dict[str, int]]:
             ]
             proc = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8")
             if proc.returncode != 0:
-                raise RuntimeError(f"dbt parse failed for {arm_name}:\n{proc.stdout}\n{proc.stderr}")
+                raise RuntimeError(
+                    f"dbt parse failed for {arm_name}:\n{proc.stdout}\n{proc.stderr}"
+                )
             results[arm_name] = check_dbt_manifest(tdir, expect_optimized=expect_opt)
     return results
 

@@ -68,7 +68,9 @@ from verify_bigquery import (  # noqa: E402
 
 def _valid_provider_observations(recorded_jobs_checked: int = 1) -> dict:
     return {
-        "dataset_http_status": {k: 404 for k in ("raw", "build", "opt", "full", "publish", "consumer")},
+        "dataset_http_status": {
+            k: 404 for k in ("raw", "build", "opt", "full", "publish", "consumer")
+        },
         "bucket_http_status": 404,
         "service_account_http_status": {k: 404 for k in CAMPAIGN_PRINCIPAL_ROLES},
         "custom_role_status": "deleted",
@@ -84,11 +86,23 @@ def _valid_provider_observations(recorded_jobs_checked: int = 1) -> dict:
 
 
 def test_multiset_sql_and_keys_checkpoint_sql():
-    sql = multiset_difference_sql("rmp-trial-2026", "rmp_bq_a1_build", "rmp_bq_a1_full", "mart_pipeline")
+    sql = multiset_difference_sql(
+        "rmp-trial-2026", "rmp_bq_a1_build", "rmp_bq_a1_full", "mart_pipeline"
+    )
     assert "GROUP BY ALL EXCEPT DISTINCT" in sql
     keys_sql = build_opportunity_keys_checkpoint_sql("rmp-trial-2026", "rmp_bq_a1_opt")
     assert "_rmp_opportunity_keys" in keys_sql
-    for col in ("event_id", "opportunity_id", "account_id", "created_date", "effective_date", "stage", "amount_cents", "origin", "ingest_seq"):
+    for col in (
+        "event_id",
+        "opportunity_id",
+        "account_id",
+        "created_date",
+        "effective_date",
+        "stage",
+        "amount_cents",
+        "origin",
+        "ingest_seq",
+    ):
         assert col in keys_sql
 
 
@@ -125,7 +139,9 @@ def test_compare_model_multisets_pass_and_fail_modes():
         return [(0,)]
 
     with pytest.raises(AssertionError, match="schema disagreement"):
-        compare_model_multisets(fake_schema_mismatch, "rmp-trial-2026", "ds_a", "ds_b", ["mart_discrepancy_bridge"])
+        compare_model_multisets(
+            fake_schema_mismatch, "rmp-trial-2026", "ds_a", "ds_b", ["mart_discrepancy_bridge"]
+        )
 
     def fake_row_diff(sql: str):
         if "INFORMATION_SCHEMA.COLUMNS" in sql:
@@ -146,8 +162,14 @@ def test_dml_only_publish_authorized_view_and_jobs_by_user_telemetry():
         regional_sa="rmp-bq-a1-north@rmp-trial-2026.iam.gserviceaccount.com",
         exec_sa="rmp-bq-a1-exec@rmp-trial-2026.iam.gserviceaccount.com",
     )
-    assert "TRUNCATE TABLE `rmp-trial-2026.rmp_bq_a1_publish.published_metric_values`" in stmts["truncate_published"]
-    assert "INSERT INTO `rmp-trial-2026.rmp_bq_a1_publish.published_metric_values`" in stmts["insert_published"]
+    assert (
+        "TRUNCATE TABLE `rmp-trial-2026.rmp_bq_a1_publish.published_metric_values`"
+        in stmts["truncate_published"]
+    )
+    assert (
+        "INSERT INTO `rmp-trial-2026.rmp_bq_a1_publish.published_metric_values`"
+        in stmts["insert_published"]
+    )
     assert "CREATE OR REPLACE TABLE" not in " ".join(stmts.values())
     assert "CREATE ROW ACCESS POLICY rls_regional_only" in stmts["rls_regional_reader"]
     assert "FILTER USING (region = 'North')" in stmts["rls_regional_reader"]
@@ -155,7 +177,9 @@ def test_dml_only_publish_authorized_view_and_jobs_by_user_telemetry():
     probes = build_pruning_probes("rmp-trial-2026", "rmp_bq_a1_opt", "A000200")
     assert len(probes) == 3
 
-    tele_sql = build_jobs_by_user_telemetry_sql("us-central1", "ab12cd", phase="fixture_arm_a_initial")
+    tele_sql = build_jobs_by_user_telemetry_sql(
+        "us-central1", "ab12cd", phase="fixture_arm_a_initial"
+    )
     assert "`region-us-central1`.INFORMATION_SCHEMA.JOBS_BY_USER" in tele_sql
     assert "l.key = 'phase' AND l.value = 'fixture_arm_a_initial'" in tele_sql
     assert "AS label_run_id" in tele_sql and "AS label_phase" in tele_sql
@@ -187,11 +211,15 @@ def test_independent_duckdb_oracle_and_self_comparison_rejection(tmp_path):
     assert len(oracle["metrics"]) == 24
 
     bq_copy = [dict(r) for r in oracle["metrics"]]
-    res = cross_engine_metric_parity(bq_copy, oracle["metrics"], oracle_engine="duckdb_untouched_dbt")
+    res = cross_engine_metric_parity(
+        bq_copy, oracle["metrics"], oracle_engine="duckdb_untouched_dbt"
+    )
     assert res["exact_decimal_parity"] is True
 
     with pytest.raises(ValueError, match="Self-comparison refused"):
-        cross_engine_metric_parity(oracle["metrics"], oracle["metrics"], oracle_engine="duckdb_untouched_dbt")
+        cross_engine_metric_parity(
+            oracle["metrics"], oracle["metrics"], oracle_engine="duckdb_untouched_dbt"
+        )
     with pytest.raises(ValueError, match="Independent DuckDB oracle required"):
         cross_engine_metric_parity(bq_copy, oracle["metrics"], oracle_engine="bigquery_self")
 
@@ -238,19 +266,43 @@ def test_reconcile_telemetry_and_dbt_run_results_fail_closed(tmp_path):
         reconcile_provider_telemetry([], ["j1"])
     with pytest.raises(AssertionError, match="missing 1 submitted job IDs"):
         reconcile_provider_telemetry(
-            [{"job_id": "j1", "job_type": "QUERY", "label_run_id": "ab12cd", "label_phase": "p1", "total_bytes_billed": 100}],
+            [
+                {
+                    "job_id": "j1",
+                    "job_type": "QUERY",
+                    "label_run_id": "ab12cd",
+                    "label_phase": "p1",
+                    "total_bytes_billed": 100,
+                }
+            ],
             ["j1", "j2"],
             expected_run_id="ab12cd",
         )
     with pytest.raises(AssertionError, match="run_id label"):
         reconcile_provider_telemetry(
-            [{"job_id": "j1", "job_type": "QUERY", "label_run_id": "wrong99", "label_phase": "p1", "total_bytes_billed": 100}],
+            [
+                {
+                    "job_id": "j1",
+                    "job_type": "QUERY",
+                    "label_run_id": "wrong99",
+                    "label_phase": "p1",
+                    "total_bytes_billed": 100,
+                }
+            ],
             ["j1"],
             expected_run_id="ab12cd",
         )
     with pytest.raises(AssertionError, match="total_bytes_billed is invalid"):
         reconcile_provider_telemetry(
-            [{"job_id": "j1", "job_type": "QUERY", "label_run_id": "ab12cd", "label_phase": "p1", "total_bytes_billed": None}],
+            [
+                {
+                    "job_id": "j1",
+                    "job_type": "QUERY",
+                    "label_run_id": "ab12cd",
+                    "label_phase": "p1",
+                    "total_bytes_billed": None,
+                }
+            ],
             ["j1"],
             expected_run_id="ab12cd",
         )
@@ -275,14 +327,32 @@ def test_reconcile_telemetry_and_dbt_run_results_fail_closed(tmp_path):
     rr = {
         "elapsed_time": 4.2,
         "results": [
-            *[{"unique_id": f"model.pkg.m{i}", "status": "success", "adapter_response": {"job_id": f"jm{i}"}} for i in range(15)],
-            *[{"unique_id": f"test.pkg.t{i}", "status": "pass", "adapter_response": {"job_id": f"jt{i}"}} for i in range(30)],
+            *[
+                {
+                    "unique_id": f"model.pkg.m{i}",
+                    "status": "success",
+                    "adapter_response": {"job_id": f"jm{i}"},
+                }
+                for i in range(15)
+            ],
+            *[
+                {
+                    "unique_id": f"test.pkg.t{i}",
+                    "status": "pass",
+                    "adapter_response": {"job_id": f"jt{i}"},
+                }
+                for i in range(30)
+            ],
         ],
     }
     (tmp_path / "run_results.json").write_text(canonical(rr), encoding="utf-8")
     summary = extract_dbt_run_results_summary(tmp_path)
     assert summary["execution_outcome"] == "passed"
-    assert summary["models_passed"] == 15 and summary["tests_passed"] == 30 and len(summary["dbt_job_ids"]) == 45
+    assert (
+        summary["models_passed"] == 15
+        and summary["tests_passed"] == 30
+        and len(summary["dbt_job_ids"]) == 45
+    )
     assert len(summary["node_job_bindings"]) == 45
 
     rr["results"].pop()
@@ -296,8 +366,22 @@ def test_blocker2_rejects_missing_dbt_job_ids_and_distinguishes_legitimate_non_q
     rr = {
         "elapsed_time": 3.0,
         "results": [
-            *[{"unique_id": f"model.pkg.m{i}", "status": "success", "adapter_response": {"job_id": f"jm{i}"}} for i in range(15)],
-            *[{"unique_id": f"test.pkg.t{i}", "status": "pass", "adapter_response": {"job_id": f"jt{i}"}} for i in range(29)],
+            *[
+                {
+                    "unique_id": f"model.pkg.m{i}",
+                    "status": "success",
+                    "adapter_response": {"job_id": f"jm{i}"},
+                }
+                for i in range(15)
+            ],
+            *[
+                {
+                    "unique_id": f"test.pkg.t{i}",
+                    "status": "pass",
+                    "adapter_response": {"job_id": f"jt{i}"},
+                }
+                for i in range(29)
+            ],
             # 30th test node missing job_id MUST be rejected!
             {"unique_id": "test.pkg.t29", "status": "pass", "adapter_response": {}},
         ],
@@ -309,8 +393,20 @@ def test_blocker2_rejects_missing_dbt_job_ids_and_distinguishes_legitimate_non_q
     # Legitimate BigQuery LOAD job (`job_type == "LOAD"`) with total_bytes_billed=None is explicitly accepted & counted.
     ok = reconcile_provider_telemetry(
         [
-            {"job_id": "load-1", "job_type": "LOAD", "label_run_id": "ab12cd", "label_phase": "fixture_load", "total_bytes_billed": None},
-            {"job_id": "q-1", "job_type": "QUERY", "label_run_id": "ab12cd", "label_phase": "fixture_checks", "total_bytes_billed": 10_485_760},
+            {
+                "job_id": "load-1",
+                "job_type": "LOAD",
+                "label_run_id": "ab12cd",
+                "label_phase": "fixture_load",
+                "total_bytes_billed": None,
+            },
+            {
+                "job_id": "q-1",
+                "job_type": "QUERY",
+                "label_run_id": "ab12cd",
+                "label_phase": "fixture_checks",
+                "total_bytes_billed": 10_485_760,
+            },
         ],
         ["load-1", "q-1"],
         expected_run_id="ab12cd",
@@ -320,21 +416,49 @@ def test_blocker2_rejects_missing_dbt_job_ids_and_distinguishes_legitimate_non_q
     # Missing label_run_id (None) or missing label_phase or duplicate job_id MUST fail closed!
     with pytest.raises(AssertionError, match="run_id label"):
         reconcile_provider_telemetry(
-            [{"job_id": "q-1", "job_type": "QUERY", "label_run_id": None, "label_phase": "p1", "total_bytes_billed": 0}],
+            [
+                {
+                    "job_id": "q-1",
+                    "job_type": "QUERY",
+                    "label_run_id": None,
+                    "label_phase": "p1",
+                    "total_bytes_billed": 0,
+                }
+            ],
             ["q-1"],
             expected_run_id="ab12cd",
         )
     with pytest.raises(AssertionError, match="missing required label_phase"):
         reconcile_provider_telemetry(
-            [{"job_id": "q-1", "job_type": "QUERY", "label_run_id": "ab12cd", "label_phase": "", "total_bytes_billed": 0}],
+            [
+                {
+                    "job_id": "q-1",
+                    "job_type": "QUERY",
+                    "label_run_id": "ab12cd",
+                    "label_phase": "",
+                    "total_bytes_billed": 0,
+                }
+            ],
             ["q-1"],
             expected_run_id="ab12cd",
         )
     with pytest.raises(AssertionError, match="Duplicate telemetry row"):
         reconcile_provider_telemetry(
             [
-                {"job_id": "q-1", "job_type": "QUERY", "label_run_id": "ab12cd", "label_phase": "p1", "total_bytes_billed": 0},
-                {"job_id": "q-1", "job_type": "QUERY", "label_run_id": "ab12cd", "label_phase": "p1", "total_bytes_billed": 0},
+                {
+                    "job_id": "q-1",
+                    "job_type": "QUERY",
+                    "label_run_id": "ab12cd",
+                    "label_phase": "p1",
+                    "total_bytes_billed": 0,
+                },
+                {
+                    "job_id": "q-1",
+                    "job_type": "QUERY",
+                    "label_run_id": "ab12cd",
+                    "label_phase": "p1",
+                    "total_bytes_billed": 0,
+                },
             ],
             ["q-1"],
             expected_run_id="ab12cd",
@@ -343,41 +467,75 @@ def test_blocker2_rejects_missing_dbt_job_ids_and_distinguishes_legitimate_non_q
 
 def test_preflight_rejects_ambiguous_collisions_and_permission_denied_masquerading_as_absence():
     assert classify_collision_probe({"returncode": 0, "stdout": "exists", "stderr": ""}) == "EXISTS"
-    assert classify_collision_probe({"returncode": 1, "stdout": "", "stderr": "Not found: Dataset foo"}) == "ABSENT"
     assert (
         classify_collision_probe(
-            {"returncode": 1, "stdout": "", "stderr": "ERROR: (gcloud.iam.service-accounts.describe) NOT_FOUND: Unknown service account."}
+            {"returncode": 1, "stdout": "", "stderr": "Not found: Dataset foo"}
         )
         == "ABSENT"
     )
-    assert classify_collision_probe({"returncode": 1, "stdout": "", "stderr": "PERMISSION_DENIED"}) == "AMBIGUOUS"
     assert (
         classify_collision_probe(
-            {"returncode": 1, "stdout": "", "stderr": "Access denied: resource does not exist or you do not have permission"}
+            {
+                "returncode": 1,
+                "stdout": "",
+                "stderr": "ERROR: (gcloud.iam.service-accounts.describe) NOT_FOUND: Unknown service account.",
+            }
+        )
+        == "ABSENT"
+    )
+    assert (
+        classify_collision_probe({"returncode": 1, "stdout": "", "stderr": "PERMISSION_DENIED"})
+        == "AMBIGUOUS"
+    )
+    assert (
+        classify_collision_probe(
+            {
+                "returncode": 1,
+                "stdout": "",
+                "stderr": "Access denied: resource does not exist or you do not have permission",
+            }
         )
         == "AMBIGUOUS"
     )
     assert (
-        classify_collision_probe({"returncode": 1, "stdout": "", "stderr": "403 Forbidden: Dataset not found"})
+        classify_collision_probe(
+            {"returncode": 1, "stdout": "", "stderr": "403 Forbidden: Dataset not found"}
+        )
         == "AMBIGUOUS"
     )
     assert (
-        classify_collision_probe({"returncode": 1, "stdout": "", "stderr": "ERROR: Reauthentication failed; not found"})
+        classify_collision_probe(
+            {"returncode": 1, "stdout": "", "stderr": "ERROR: Reauthentication failed; not found"}
+        )
         == "AMBIGUOUS"
     )
-    assert classify_collision_probe({"returncode": 124, "stdout": "", "stderr": "command_timed_out"}) == "AMBIGUOUS"
-    assert classify_collision_probe({"returncode": 127, "stdout": "", "stderr": "executable_not_found"}) == "AMBIGUOUS"
+    assert (
+        classify_collision_probe({"returncode": 124, "stdout": "", "stderr": "command_timed_out"})
+        == "AMBIGUOUS"
+    )
+    assert (
+        classify_collision_probe(
+            {"returncode": 127, "stdout": "", "stderr": "executable_not_found"}
+        )
+        == "AMBIGUOUS"
+    )
 
     all_absent_ds = {k: "ABSENT" for k in ("raw", "build", "opt", "full", "publish", "consumer")}
     all_absent_sa = {k: "ABSENT" for k in CAMPAIGN_PRINCIPAL_ROLES}
-    clean = evaluate_collision_results(all_absent_ds, "ABSENT", all_absent_sa, custom_role_state="ABSENT")
+    clean = evaluate_collision_results(
+        all_absent_ds, "ABSENT", all_absent_sa, custom_role_state="ABSENT"
+    )
     assert clean["collision_free"] is True
 
     ambig_ds = {**all_absent_ds, "publish": "AMBIGUOUS"}
-    ambig = evaluate_collision_results(ambig_ds, "ABSENT", all_absent_sa, custom_role_state="ABSENT")
+    ambig = evaluate_collision_results(
+        ambig_ds, "ABSENT", all_absent_sa, custom_role_state="ABSENT"
+    )
     assert ambig["collision_free"] is False and ambig["ambiguous_count"] == 1
 
-    ambig_role = evaluate_collision_results(all_absent_ds, "ABSENT", all_absent_sa, custom_role_state="AMBIGUOUS")
+    ambig_role = evaluate_collision_results(
+        all_absent_ds, "ABSENT", all_absent_sa, custom_role_state="AMBIGUOUS"
+    )
     assert ambig_role["collision_free"] is False and ambig_role["ambiguous_count"] == 1
 
     ready = evaluate_preflight_readiness(
@@ -445,7 +603,12 @@ def test_p0_06_resource_ownership_and_per_principal_job_cancellation():
 
     clients = {
         "loader": _FakeBQClient([SimpleNamespace(job_id="jl1", labels={"run_id": "ab12cd"})]),
-        "builder": _FakeBQClient([SimpleNamespace(job_id="jb1", labels={"run_id": "ab12cd"}), SimpleNamespace(job_id="jb_other", labels={"run_id": "zz99"})]),
+        "builder": _FakeBQClient(
+            [
+                SimpleNamespace(job_id="jb1", labels={"run_id": "ab12cd"}),
+                SimpleNamespace(job_id="jb_other", labels={"run_id": "zz99"}),
+            ]
+        ),
         "regional_reader": _FakeBQClient([]),
         "exec_reader": _FakeBQClient([SimpleNamespace(job_id="je1", labels={"run_id": "ab12cd"})]),
     }
@@ -457,12 +620,17 @@ def test_p0_06_resource_ownership_and_per_principal_job_cancellation():
     assert len(clients["builder"].jobs) == 1
 
     incomplete = cancel_and_wait_all_principals(
-        {"loader": _FakeBQClient([]), "builder": _FakeBQClient([])}, "ab12cd", timeout_seconds=0.02, poll_interval=0.01
+        {"loader": _FakeBQClient([]), "builder": _FakeBQClient([])},
+        "ab12cd",
+        timeout_seconds=0.02,
+        poll_interval=0.01,
     )
     assert incomplete["regional_reader"] == -1 and incomplete["exec_reader"] == -1
     with pytest.raises(AssertionError, match="Incomplete teardown"):
         evaluate_teardown_audit(
-            dataset_checks={k: True for k in ("raw", "build", "opt", "full", "publish", "consumer")},
+            dataset_checks={
+                k: True for k in ("raw", "build", "opt", "full", "publish", "consumer")
+            },
             bucket_absent=True,
             service_account_checks={k: True for k in CAMPAIGN_PRINCIPAL_ROLES},
             custom_role_deleted=True,
@@ -499,13 +667,23 @@ def test_blocker3_independent_provider_job_termination_audit_and_no_caller_overr
         def list_jobs(self, all_users=False, state_filter=None):
             assert all_users is True
             # Unrelated job in project is ignored.
-            return [SimpleNamespace(job_id="other", labels={"run_id": "other99"}, user_email="other@p.iam.gserviceaccount.com")]
+            return [
+                SimpleNamespace(
+                    job_id="other",
+                    labels={"run_id": "other99"},
+                    user_email="other@p.iam.gserviceaccount.com",
+                )
+            ]
 
         def get_job(self, jid, location=None):
             return SimpleNamespace(job_id=jid, state="DONE")
 
     by_role, obs = audit_provider_job_termination(
-        _ProviderClean(), run_id="ab12cd", location="us-central1", sa_emails_by_role=sa_emails, recorded_job_ids=["j1", "j2"]
+        _ProviderClean(),
+        run_id="ab12cd",
+        location="us-central1",
+        sa_emails_by_role=sa_emails,
+        recorded_job_ids=["j1", "j2"],
     )
     assert by_role == {r: 0 for r in CAMPAIGN_PRINCIPAL_ROLES}
     assert obs["probe_source"] == "provider_bigquery_api"
@@ -515,20 +693,36 @@ def test_blocker3_independent_provider_job_termination_audit_and_no_caller_overr
     class _ProviderActiveJob:
         def list_jobs(self, all_users=False, state_filter=None):
             if state_filter == "RUNNING":
-                return [SimpleNamespace(job_id="still-running", labels={"run_id": "ab12cd"}, user_email=sa_emails["builder"])]
+                return [
+                    SimpleNamespace(
+                        job_id="still-running",
+                        labels={"run_id": "ab12cd"},
+                        user_email=sa_emails["builder"],
+                    )
+                ]
             return []
 
         def get_job(self, jid, location=None):
-            return SimpleNamespace(job_id=jid, state="RUNNING" if jid == "still-running" else "DONE")
+            return SimpleNamespace(
+                job_id=jid, state="RUNNING" if jid == "still-running" else "DONE"
+            )
 
     by_role_act, obs_act = audit_provider_job_termination(
-        _ProviderActiveJob(), run_id="ab12cd", location="us-central1", sa_emails_by_role=sa_emails, recorded_job_ids=["still-running"]
+        _ProviderActiveJob(),
+        run_id="ab12cd",
+        location="us-central1",
+        sa_emails_by_role=sa_emails,
+        recorded_job_ids=["still-running"],
     )
     assert by_role_act["builder"] == 1 and obs_act["active_campaign_jobs_observed"] == 1
-    assert obs_act["non_terminal_recorded_jobs"] == [{"job_id": "still-running", "state": "RUNNING"}]
+    assert obs_act["non_terminal_recorded_jobs"] == [
+        {"job_id": "still-running", "state": "RUNNING"}
+    ]
     with pytest.raises(AssertionError, match="active campaign jobs remaining"):
         evaluate_teardown_audit(
-            dataset_checks={k: True for k in ("raw", "build", "opt", "full", "publish", "consumer")},
+            dataset_checks={
+                k: True for k in ("raw", "build", "opt", "full", "publish", "consumer")
+            },
             bucket_absent=True,
             service_account_checks={k: True for k in CAMPAIGN_PRINCIPAL_ROLES},
             custom_role_deleted=True,
@@ -544,7 +738,11 @@ def test_blocker3_independent_provider_job_termination_audit_and_no_caller_overr
 
     with pytest.raises(PermissionError, match="Permission denied listing provider"):
         audit_provider_job_termination(
-            _ProviderDenied(), run_id="ab12cd", location="us-central1", sa_emails_by_role=sa_emails, recorded_job_ids=["j1"]
+            _ProviderDenied(),
+            run_id="ab12cd",
+            location="us-central1",
+            sa_emails_by_role=sa_emails,
+            recorded_job_ids=["j1"],
         )
 
 
@@ -588,8 +786,17 @@ def _build_valid_export_fixture(tmp_path: Path):
         jid = f"dbt-{bname}-job-{b_idx:02d}"
         billed = 10_485_760
         total_billed += billed
-        ledger.reserve(res_id, run_id="ab12cd", phase=phase_name, principal="builder", job_kind="dbt_query", reserved_bytes=50_000_000)
-        ledger.settle_succeeded(res_id, actual_bytes_billed=billed, job_ids=[jid], expected_job_ids=[jid])
+        ledger.reserve(
+            res_id,
+            run_id="ab12cd",
+            phase=phase_name,
+            principal="builder",
+            job_kind="dbt_query",
+            reserved_bytes=50_000_000,
+        )
+        ledger.settle_succeeded(
+            res_id, actual_bytes_billed=billed, job_ids=[jid], expected_job_ids=[jid]
+        )
         telemetry_rows.append(
             {
                 "job_id": jid,
@@ -602,8 +809,24 @@ def _build_valid_export_fixture(tmp_path: Path):
         )
         recorded_job_ids.append(jid)
         bindings = [
-            *[{"unique_id": f"model.pkg.m{i}", "resource_type": "model", "status": "success", "job_id": jid} for i in range(15)],
-            *[{"unique_id": f"test.pkg.t{i}", "resource_type": "test", "status": "pass", "job_id": jid} for i in range(30)],
+            *[
+                {
+                    "unique_id": f"model.pkg.m{i}",
+                    "resource_type": "model",
+                    "status": "success",
+                    "job_id": jid,
+                }
+                for i in range(15)
+            ],
+            *[
+                {
+                    "unique_id": f"test.pkg.t{i}",
+                    "resource_type": "test",
+                    "status": "pass",
+                    "job_id": jid,
+                }
+                for i in range(30)
+            ],
         ]
         builds[bname] = {
             "phase": phase_name,
@@ -628,8 +851,17 @@ def _build_valid_export_fixture(tmp_path: Path):
             prid = f"prune_fixture_{arm_name}_{p_seq:02d}"
             billed = 10_485_760
             total_billed += billed
-            ledger.reserve(prid, run_id="ab12cd", phase="fixture_pruning", principal="builder", job_kind="pruning_probe", reserved_bytes=50_000_000)
-            ledger.settle_succeeded(prid, actual_bytes_billed=billed, job_ids=[pjid], expected_job_ids=[pjid])
+            ledger.reserve(
+                prid,
+                run_id="ab12cd",
+                phase="fixture_pruning",
+                principal="builder",
+                job_kind="pruning_probe",
+                reserved_bytes=50_000_000,
+            )
+            ledger.settle_succeeded(
+                prid, actual_bytes_billed=billed, job_ids=[pjid], expected_job_ids=[pjid]
+            )
             telemetry_rows.append(
                 {
                     "job_id": pjid,
@@ -673,7 +905,9 @@ def _build_valid_export_fixture(tmp_path: Path):
     td_path = tmp_path / "teardown.json"
     td_path.write_text(canonical(td), encoding="utf-8")
 
-    parity = [{"model": m, "exact_multiset_equal": True, "column_contract_equal": True} for m in MODELS]
+    parity = [
+        {"model": m, "exact_multiset_equal": True, "column_contract_equal": True} for m in MODELS
+    ]
     valid_acceptance = {
         "status": "passed",
         "plan_sha256": plan_env["plan_sha256"],
@@ -681,24 +915,54 @@ def _build_valid_export_fixture(tmp_path: Path):
         "source_sha256": plan_env["plan"]["source_sha256"],
         "profiles_executed": ["fixture"],
         "recorded_job_ids": sorted(set(recorded_job_ids)),
-        "cost_summary": estimate_cost_summary(total_billed, approved_budget_cad=GATE3_MAX_EXPENDITURE_CAD),
+        "cost_summary": estimate_cost_summary(
+            total_billed, approved_budget_cad=GATE3_MAX_EXPENDITURE_CAD
+        ),
         "profiles": {
             "fixture": {
                 "dbt_builds": builds,
                 "non_query_operations": [
-                    {"operation_kind": "gcs_upload", "phase": "fixture_load", "principal": "loader", "blob": "fixture/accounts.csv", "bytes": 100, "outcome": "succeeded"},
-                    {"operation_kind": "bq_load_job", "phase": "fixture_load", "principal": "loader", "table": "accounts", "job_id": "load-fixture-01", "outcome": "succeeded"},
-                    {"operation_kind": "gcs_denied_probe", "phase": "fixture_neg_auth", "principal": "builder", "probe": "builder_gcs_staging_read", "error_type": "Forbidden", "outcome": "denied"},
+                    {
+                        "operation_kind": "gcs_upload",
+                        "phase": "fixture_load",
+                        "principal": "loader",
+                        "blob": "fixture/accounts.csv",
+                        "bytes": 100,
+                        "outcome": "succeeded",
+                    },
+                    {
+                        "operation_kind": "bq_load_job",
+                        "phase": "fixture_load",
+                        "principal": "loader",
+                        "table": "accounts",
+                        "job_id": "load-fixture-01",
+                        "outcome": "succeeded",
+                    },
+                    {
+                        "operation_kind": "gcs_denied_probe",
+                        "phase": "fixture_neg_auth",
+                        "principal": "builder",
+                        "probe": "builder_gcs_staging_read",
+                        "error_type": "Forbidden",
+                        "outcome": "denied",
+                    },
                 ],
                 "arm_a_parity": parity,
                 "arm_b_parity": parity,
                 "pruning_comparison": pruning,
-                "cross_engine_oracle": {"oracle_engine": "duckdb_untouched_dbt", "exact_decimal_parity": True},
+                "cross_engine_oracle": {
+                    "oracle_engine": "duckdb_untouched_dbt",
+                    "exact_decimal_parity": True,
+                },
                 "rbac_and_rls": {
                     "rbac_and_rls_passed": True,
                     "authorized_view_boundary_verified": True,
-                    "positive_probes": [{"probe": p, "allowed": True} for p in REQUIRED_POSITIVE_PROBES],
-                    "negative_probes": [{"probe": p, "denied": True} for p in REQUIRED_NEGATIVE_PROBES],
+                    "positive_probes": [
+                        {"probe": p, "allowed": True} for p in REQUIRED_POSITIVE_PROBES
+                    ],
+                    "negative_probes": [
+                        {"probe": p, "denied": True} for p in REQUIRED_NEGATIVE_PROBES
+                    ],
                 },
             }
         },
@@ -720,7 +984,9 @@ def test_exporter_rejects_incomplete_or_unbound_evidence_and_exports_valid(tmp_p
         )
     with pytest.raises(AssertionError, match="custom_role_deleted=False"):
         evaluate_teardown_audit(
-            dataset_checks={k: True for k in ("raw", "build", "opt", "full", "publish", "consumer")},
+            dataset_checks={
+                k: True for k in ("raw", "build", "opt", "full", "publish", "consumer")
+            },
             bucket_absent=True,
             service_account_checks={k: True for k in CAMPAIGN_PRINCIPAL_ROLES},
             custom_role_deleted=False,
@@ -739,7 +1005,9 @@ def test_exporter_rejects_incomplete_or_unbound_evidence_and_exports_valid(tmp_p
     summary = export_evidence(plan_path, private_dir, td_path, out_dir, project_id="rmp-secret-99")
     assert summary["status"] == "exported"
     assert "rmp-secret-99" not in (out_dir / "acceptance.json").read_text(encoding="utf-8")
-    assert set(json.loads((out_dir / "artifact-sha256.json").read_text(encoding="utf-8"))["files"]) == {
+    assert set(
+        json.loads((out_dir / "artifact-sha256.json").read_text(encoding="utf-8"))["files"]
+    ) == {
         "acceptance.json",
         "jobs-telemetry.json",
         "expenditure-ledger.json",
@@ -752,21 +1020,35 @@ def test_exporter_rejects_incomplete_or_unbound_evidence_and_exports_valid(tmp_p
 
 def test_p0_05_exporter_rejects_contradictory_evidence(tmp_path):
     """P0-05 + Blockers 2 & 3 regression: reject contradictions, job reuse, missing bindings, and unobserved teardown."""
-    plan_path, td_path, base_acc, base_tele, base_ledger, base_intent, base_td = _build_valid_export_fixture(tmp_path)
+    plan_path, td_path, base_acc, base_tele, base_ledger, base_intent, base_td = (
+        _build_valid_export_fixture(tmp_path)
+    )
 
-    def _run_case(name: str, *, acc=None, tele=None, ledger=None, intent=None, td=None, omit_intent=False):
+    def _run_case(
+        name: str, *, acc=None, tele=None, ledger=None, intent=None, td=None, omit_intent=False
+    ):
         pdir = tmp_path / f"priv_{name}"
         pdir.mkdir()
-        (pdir / "acceptance.json").write_text(canonical(acc if acc is not None else base_acc), encoding="utf-8")
-        (pdir / "jobs-telemetry.json").write_text(canonical(tele if tele is not None else base_tele), encoding="utf-8")
-        (pdir / "expenditure-ledger.json").write_text(canonical(ledger if ledger is not None else base_ledger), encoding="utf-8")
+        (pdir / "acceptance.json").write_text(
+            canonical(acc if acc is not None else base_acc), encoding="utf-8"
+        )
+        (pdir / "jobs-telemetry.json").write_text(
+            canonical(tele if tele is not None else base_tele), encoding="utf-8"
+        )
+        (pdir / "expenditure-ledger.json").write_text(
+            canonical(ledger if ledger is not None else base_ledger), encoding="utf-8"
+        )
         if not omit_intent:
-            (pdir / "run-intent.json").write_text(canonical(intent if intent is not None else base_intent), encoding="utf-8")
+            (pdir / "run-intent.json").write_text(
+                canonical(intent if intent is not None else base_intent), encoding="utf-8"
+            )
         tpath = td_path
         if td is not None:
             tpath = tmp_path / f"td_{name}.json"
             tpath.write_text(canonical(td), encoding="utf-8")
-        return export_evidence(plan_path, pdir, tpath, tmp_path / f"out_{name}", project_id="rmp-secret-99")
+        return export_evidence(
+            plan_path, pdir, tpath, tmp_path / f"out_{name}", project_id="rmp-secret-99"
+        )
 
     # 1. Empty telemetry rejected.
     with pytest.raises(AssertionError, match="empty"):
@@ -778,25 +1060,43 @@ def test_p0_05_exporter_rejects_contradictory_evidence(tmp_path):
 
     # 3. Unsettled active reservations rejected.
     with pytest.raises(ValueError, match="active_reservations"):
-        _run_case("unsettled", ledger={**base_ledger, "active_reservations": {"r1": {"effective_reserved_bytes": 100}}})
+        _run_case(
+            "unsettled",
+            ledger={
+                **base_ledger,
+                "active_reservations": {"r1": {"effective_reserved_bytes": 100}},
+            },
+        )
 
     # 4. Contradictory committed_query_bytes != sum(settled_entries) rejected.
     with pytest.raises(ValueError, match="committed_query_bytes"):
         _run_case("bad_sum", ledger={**base_ledger, "committed_query_bytes": 999})
 
     # 5. Telemetry billed > ledger settled bytes rejected.
-    inflated_tele = [{**base_tele[0]}, {**base_tele[1], "total_bytes_billed": 500_000_000}, *base_tele[2:]]
+    inflated_tele = [
+        {**base_tele[0]},
+        {**base_tele[1], "total_bytes_billed": 500_000_000},
+        *base_tele[2:],
+    ]
     with pytest.raises(ValueError, match="Contradictory spend"):
         _run_case("tele_gt_ledger", tele=inflated_tele)
 
     # 6. Falsely claiming within_budget=True when recomputed spend exceeds Gate 3 CA$1.00 rejected.
     over_bytes = 200 * 1024**3
-    fake_settled = [{**base_ledger["settled_entries"][0], "charged_bytes": over_bytes}, *base_ledger["settled_entries"][1:]]
+    fake_settled = [
+        {**base_ledger["settled_entries"][0], "charged_bytes": over_bytes},
+        *base_ledger["settled_entries"][1:],
+    ]
     total_over = sum(int(e["charged_bytes"]) for e in fake_settled)
     with pytest.raises(ValueError, match="exceeds approved budget"):
         _run_case(
             "over_g3_budget",
-            ledger={**base_ledger, "committed_query_bytes": total_over, "settled_entries": fake_settled, "within_budget": True},
+            ledger={
+                **base_ledger,
+                "committed_query_bytes": total_over,
+                "settled_entries": fake_settled,
+                "within_budget": True,
+            },
         )
 
     # 7. Contradictory ledger total_exposed_cad rejected.
@@ -804,10 +1104,15 @@ def test_p0_05_exporter_rejects_contradictory_evidence(tmp_path):
         _run_case("tampered_cad", ledger={**base_ledger, "total_exposed_cad": "0.0100"})
 
     # 8. Job ID present in run-intent missing from jobs-telemetry rejected.
-    bad_intent = {**base_intent, "recorded_job_ids": [*base_intent["recorded_job_ids"], "job-orphan"]}
+    bad_intent = {
+        **base_intent,
+        "recorded_job_ids": [*base_intent["recorded_job_ids"], "job-orphan"],
+    }
     td_rebound = {k: v for k, v in base_td.items() if k != "teardown_audit_sha256"}
     td_rebound["run_intent_sha256"] = digest(bad_intent)
-    td_rebound["provider_observations"] = _valid_provider_observations(len(bad_intent["recorded_job_ids"]))
+    td_rebound["provider_observations"] = _valid_provider_observations(
+        len(bad_intent["recorded_job_ids"])
+    )
     td_rebound = {"teardown_audit_sha256": digest(td_rebound), **td_rebound}
     with pytest.raises(AssertionError, match="missing 1 submitted job IDs"):
         _run_case("missing_intent_job", intent=bad_intent, td=td_rebound)
@@ -824,15 +1129,25 @@ def test_p0_05_exporter_rejects_contradictory_evidence(tmp_path):
 
     # 11. Contradictory acceptance cost_summary rejected.
     with pytest.raises(ValueError, match="cost_summary.total_bytes_billed"):
-        _run_case("bad_cost_summary", acc={**base_acc, "cost_summary": {**base_acc["cost_summary"], "total_bytes_billed": 1}})
+        _run_case(
+            "bad_cost_summary",
+            acc={**base_acc, "cost_summary": {**base_acc["cost_summary"], "total_bytes_billed": 1}},
+        )
 
     # 12. Blocker 2: Reusing the same provider job across unrelated dbt phases MUST be rejected!
     reused_acc = json.loads(canonical(base_acc))
-    arm_a_jid = reused_acc["profiles"]["fixture"]["dbt_builds"]["arm_a_initial"]["provider_job_ids"][0]
+    arm_a_jid = reused_acc["profiles"]["fixture"]["dbt_builds"]["arm_a_initial"][
+        "provider_job_ids"
+    ][0]
     reused_acc["profiles"]["fixture"]["dbt_builds"]["arm_b_initial"]["dbt_job_ids"] = [arm_a_jid]
-    reused_acc["profiles"]["fixture"]["dbt_builds"]["arm_b_initial"]["provider_job_ids"] = [arm_a_jid]
+    reused_acc["profiles"]["fixture"]["dbt_builds"]["arm_b_initial"]["provider_job_ids"] = [
+        arm_a_jid
+    ]
     reused_acc["profiles"]["fixture"]["dbt_builds"]["arm_b_initial"]["node_job_bindings"] = [
-        {**nb, "job_id": arm_a_jid} for nb in reused_acc["profiles"]["fixture"]["dbt_builds"]["arm_b_initial"]["node_job_bindings"]
+        {**nb, "job_id": arm_a_jid}
+        for nb in reused_acc["profiles"]["fixture"]["dbt_builds"]["arm_b_initial"][
+            "node_job_bindings"
+        ]
     ]
     reused_ledger = json.loads(canonical(base_ledger))
     for e in reused_ledger["settled_entries"]:
@@ -843,7 +1158,9 @@ def test_p0_05_exporter_rejects_contradictory_evidence(tmp_path):
 
     # 13. Blocker 2: Reusing a dbt build job ID inside pruning_comparison MUST be rejected!
     reused_prune_acc = json.loads(canonical(base_acc))
-    reused_prune_acc["profiles"]["fixture"]["pruning_comparison"]["unoptimized"]["period_end_pipeline_snapshot"]["job_id"] = arm_a_jid
+    reused_prune_acc["profiles"]["fixture"]["pruning_comparison"]["unoptimized"][
+        "period_end_pipeline_snapshot"
+    ]["job_id"] = arm_a_jid
     with pytest.raises(ValueError, match="reused across unrelated scopes"):
         _run_case("job_reuse_pruning", acc=reused_prune_acc)
 
@@ -860,7 +1177,9 @@ def test_p0_05_exporter_rejects_contradictory_evidence(tmp_path):
 
     # 15. Blocker 2: Unrecognized non_query_operation kind or LOAD pointing to QUERY rejected!
     bad_nq_acc = json.loads(canonical(base_acc))
-    bad_nq_acc["profiles"]["fixture"]["non_query_operations"].append({"operation_kind": "unverified_mystery_op"})
+    bad_nq_acc["profiles"]["fixture"]["non_query_operations"].append(
+        {"operation_kind": "unverified_mystery_op"}
+    )
     with pytest.raises(ValueError, match="Unrecognized non_query_operation"):
         _run_case("bad_nq_op", acc=bad_nq_acc)
 
@@ -877,14 +1196,19 @@ def test_p0_05_exporter_rejects_contradictory_evidence(tmp_path):
     td_caller_claim = {k: v for k, v in base_td.items() if k != "teardown_audit_sha256"}
     td_caller_claim["provider_observations"] = {
         **base_td["provider_observations"],
-        "job_termination": {**base_td["provider_observations"]["job_termination"], "probe_source": "caller_supplied_json"},
+        "job_termination": {
+            **base_td["provider_observations"]["job_termination"],
+            "probe_source": "caller_supplied_json",
+        },
     }
     td_caller_claim = {"teardown_audit_sha256": digest(td_caller_claim), **td_caller_claim}
     with pytest.raises(AssertionError, match="BigQuery provider API"):
         _run_case("caller_supplied_td", td=td_caller_claim)
 
 
-def test_eventual_consistency_telemetry_polling_delayed_missing_contradictory_and_budget_exhaustion(tmp_path):
+def test_eventual_consistency_telemetry_polling_delayed_missing_contradictory_and_budget_exhaustion(
+    tmp_path,
+):
     """Targeted regression tests for bounded JOBS_BY_USER telemetry polling and budget enforcement."""
     from revenue_platform.bigquery_controls import BudgetExceededError, derive_budget_envelope
 
@@ -908,15 +1232,49 @@ def test_eventual_consistency_telemetry_polling_delayed_missing_contradictory_an
 
     def _fetch_delayed(attempt: int):
         res_id = f"tele_a{attempt}"
-        l_delay.reserve(res_id, run_id="g3fix02", phase="telemetry_p1", principal="builder", job_kind="telemetry_query", reserved_bytes=10_000_000, halt_on_breach=True)
-        l_delay.settle_succeeded(res_id, actual_bytes_billed=0, job_ids=[f"tj-{attempt}"], expected_job_ids=[f"tj-{attempt}"])
+        l_delay.reserve(
+            res_id,
+            run_id="g3fix02",
+            phase="telemetry_p1",
+            principal="builder",
+            job_kind="telemetry_query",
+            reserved_bytes=10_000_000,
+            halt_on_breach=True,
+        )
+        l_delay.settle_succeeded(
+            res_id,
+            actual_bytes_billed=0,
+            job_ids=[f"tj-{attempt}"],
+            expected_job_ids=[f"tj-{attempt}"],
+        )
         if attempt == 1:
             return [
-                {"job_id": "j1", "job_type": "QUERY", "state": "DONE", "label_run_id": "g3fix02", "label_phase": "p1", "total_bytes_billed": None}
+                {
+                    "job_id": "j1",
+                    "job_type": "QUERY",
+                    "state": "DONE",
+                    "label_run_id": "g3fix02",
+                    "label_phase": "p1",
+                    "total_bytes_billed": None,
+                }
             ]
         return [
-            {"job_id": "j1", "job_type": "QUERY", "state": "DONE", "label_run_id": "g3fix02", "label_phase": "p1", "total_bytes_billed": 10_485_760},
-            {"job_id": "j2", "job_type": "QUERY", "state": "DONE", "label_run_id": "g3fix02", "label_phase": "p1", "total_bytes_billed": 20_971_520},
+            {
+                "job_id": "j1",
+                "job_type": "QUERY",
+                "state": "DONE",
+                "label_run_id": "g3fix02",
+                "label_phase": "p1",
+                "total_bytes_billed": 10_485_760,
+            },
+            {
+                "job_id": "j2",
+                "job_type": "QUERY",
+                "state": "DONE",
+                "label_run_id": "g3fix02",
+                "label_phase": "p1",
+                "total_bytes_billed": 20_971_520,
+            },
         ]
 
     rows, attempts = poll_provider_telemetry(
@@ -944,10 +1302,19 @@ def test_eventual_consistency_telemetry_polling_delayed_missing_contradictory_an
     def _fetch_missing(attempt: int):
         miss_calls["n"] += 1
         return [
-            {"job_id": "j1", "job_type": "QUERY", "state": "DONE", "label_run_id": "g3fix02", "label_phase": "p1", "total_bytes_billed": 10_485_760}
+            {
+                "job_id": "j1",
+                "job_type": "QUERY",
+                "state": "DONE",
+                "label_run_id": "g3fix02",
+                "label_phase": "p1",
+                "total_bytes_billed": 10_485_760,
+            }
         ]
 
-    with pytest.raises(RuntimeError, match="Incomplete JOBS_BY_USER telemetry after bounded polling"):
+    with pytest.raises(
+        RuntimeError, match="Incomplete JOBS_BY_USER telemetry after bounded polling"
+    ):
         poll_provider_telemetry(
             _fetch_missing,
             expected_run_id="g3fix02",
@@ -970,7 +1337,14 @@ def test_eventual_consistency_telemetry_polling_delayed_missing_contradictory_an
     def _fetch_contradictory(attempt: int):
         contra_calls["n"] += 1
         return [
-            {"job_id": "j1", "job_type": "QUERY", "state": "DONE", "label_run_id": "g3fix02", "label_phase": "p1", "total_bytes_billed": 99_999_999}
+            {
+                "job_id": "j1",
+                "job_type": "QUERY",
+                "state": "DONE",
+                "label_run_id": "g3fix02",
+                "label_phase": "p1",
+                "total_bytes_billed": 99_999_999,
+            }
         ]
 
     with pytest.raises(RuntimeError, match="Contradictory JOBS_BY_USER telemetry"):
@@ -994,9 +1368,22 @@ def test_eventual_consistency_telemetry_polling_delayed_missing_contradictory_an
 
     def _fetch_budgeted(attempt: int):
         res_id = f"tele_budget_{attempt}"
-        l_budget.reserve(res_id, run_id="g3fix02", phase="telemetry_p1", principal="builder", job_kind="telemetry_query", reserved_bytes=100_000_000, halt_on_breach=True)
+        l_budget.reserve(
+            res_id,
+            run_id="g3fix02",
+            phase="telemetry_p1",
+            principal="builder",
+            job_kind="telemetry_query",
+            reserved_bytes=100_000_000,
+            halt_on_breach=True,
+        )
         budget_submits["n"] += 1
-        l_budget.settle_succeeded(res_id, actual_bytes_billed=100_000_000, job_ids=[f"tb-{attempt}"], expected_job_ids=[f"tb-{attempt}"])
+        l_budget.settle_succeeded(
+            res_id,
+            actual_bytes_billed=100_000_000,
+            job_ids=[f"tb-{attempt}"],
+            expected_job_ids=[f"tb-{attempt}"],
+        )
         return []  # incomplete -> triggers Attempt 2
 
     with pytest.raises(BudgetExceededError, match="Run budget exceeded"):
@@ -1073,12 +1460,17 @@ def test_eventual_consistency_sa_deletion_polling_delayed_timeout_and_permission
     assert checks2["builder"] is False and statuses2["builder"] == 200
     with pytest.raises(AssertionError, match="did not confirm 404 on all 4 SAs"):
         evaluate_teardown_audit(
-            dataset_checks={k: True for k in ("raw", "build", "opt", "full", "publish", "consumer")},
+            dataset_checks={
+                k: True for k in ("raw", "build", "opt", "full", "publish", "consumer")
+            },
             bucket_absent=True,
             service_account_checks=checks2,
             custom_role_deleted=True,
             jobs_terminated_by_principal={k: 0 for k in CAMPAIGN_PRINCIPAL_ROLES},
-            provider_observations={**_valid_provider_observations(0), "service_account_http_status": statuses2},
+            provider_observations={
+                **_valid_provider_observations(0),
+                "service_account_http_status": statuses2,
+            },
         )
 
     # 3. Permission denied (HTTP 403) fails IMMEDIATELY without retrying!
@@ -1123,7 +1515,10 @@ def test_provider_billing_compatibility_rls_ddl_rls_redacted_readers_and_denied_
                     "billingTier": 0,
                     "statementType": "CREATE_ROW_ACCESS_POLICY",
                     "ddlOperationPerformed": "CREATE",
-                    "ddlTargetRowAccessPolicy": {"tableId": "published_metric_values", "policyId": "rls_exec_all"},
+                    "ddlTargetRowAccessPolicy": {
+                        "tableId": "published_metric_values",
+                        "policyId": "rls_exec_all",
+                    },
                 }
             }
         },
@@ -1145,7 +1540,9 @@ def test_provider_billing_compatibility_rls_ddl_rls_redacted_readers_and_denied_
     assert extract_verified_rls_ddl_evidence(fake_select) is None
 
     # Wrong target table or non-null error_result MUST return None.
-    wrong_table_ddl = SimpleNamespace(**{**rls_ddl_job.__dict__, "error_result": {"reason": "invalid"}})
+    wrong_table_ddl = SimpleNamespace(
+        **{**rls_ddl_job.__dict__, "error_result": {"reason": "invalid"}}
+    )
     assert extract_verified_rls_ddl_evidence(wrong_table_ddl) is None
 
     # 2. settle_authorized_reader_query: owner-observed billing vs RLS-redacted full reservation vs unverified fail-closed.
@@ -1168,22 +1565,76 @@ def test_provider_billing_compatibility_rls_ddl_rls_redacted_readers_and_denied_
             return self.jobs_map[jid]
 
     # Case A: Reader sees None, owner sees 10_485_760 -> settles as confirmed 10_485_760.
-    led.reserve("r_exec", run_id="g3fix03", phase="fixture_rbac", principal="exec_reader", job_kind="reader_query", reserved_bytes=100_000_000, halt_on_breach=True)
-    reader_j1 = SimpleNamespace(job_id="j-exec-1", total_bytes_billed=None, statement_type="SELECT", state="DONE", error_result=None)
-    owner_j1 = SimpleNamespace(job_id="j-exec-1", total_bytes_billed=10_485_760, statement_type="SELECT", state="DONE", error_result=None, labels={"run_id": "g3fix03", "phase": "fixture_rbac"})
+    led.reserve(
+        "r_exec",
+        run_id="g3fix03",
+        phase="fixture_rbac",
+        principal="exec_reader",
+        job_kind="reader_query",
+        reserved_bytes=100_000_000,
+        halt_on_breach=True,
+    )
+    reader_j1 = SimpleNamespace(
+        job_id="j-exec-1",
+        total_bytes_billed=None,
+        statement_type="SELECT",
+        state="DONE",
+        error_result=None,
+    )
+    owner_j1 = SimpleNamespace(
+        job_id="j-exec-1",
+        total_bytes_billed=10_485_760,
+        statement_type="SELECT",
+        state="DONE",
+        error_result=None,
+        labels={"run_id": "g3fix03", "phase": "fixture_rbac"},
+    )
     out1 = settle_authorized_reader_query(
-        ledger=led, reservation_id="r_exec", reader_job=reader_j1, owner_bq_client=_FakeOwnerBQ({"j-exec-1": owner_j1}),
-        location="us-central1", expected_run_id="g3fix03", expected_phase="fixture_rbac", row_count=24,
+        ledger=led,
+        reservation_id="r_exec",
+        reader_job=reader_j1,
+        owner_bq_client=_FakeOwnerBQ({"j-exec-1": owner_j1}),
+        location="us-central1",
+        expected_run_id="g3fix03",
+        expected_phase="fixture_rbac",
+        row_count=24,
     )
     assert out1["rls_redacted"] is False and out1["owner_attributed"] is True
 
     # Case B: Both reader & owner see None (documented BigQuery RLS redaction) -> retains FULL 100 MB reservation!
-    led.reserve("r_north", run_id="g3fix03", phase="fixture_rbac", principal="regional_reader", job_kind="reader_query", reserved_bytes=100_000_000, halt_on_breach=True)
-    reader_j2 = SimpleNamespace(job_id="j-north-1", total_bytes_billed=None, statement_type="SELECT", state="DONE", error_result=None)
-    owner_j2 = SimpleNamespace(job_id="j-north-1", total_bytes_billed=None, statement_type="SELECT", state="DONE", error_result=None, labels={"run_id": "g3fix03", "phase": "fixture_rbac"})
+    led.reserve(
+        "r_north",
+        run_id="g3fix03",
+        phase="fixture_rbac",
+        principal="regional_reader",
+        job_kind="reader_query",
+        reserved_bytes=100_000_000,
+        halt_on_breach=True,
+    )
+    reader_j2 = SimpleNamespace(
+        job_id="j-north-1",
+        total_bytes_billed=None,
+        statement_type="SELECT",
+        state="DONE",
+        error_result=None,
+    )
+    owner_j2 = SimpleNamespace(
+        job_id="j-north-1",
+        total_bytes_billed=None,
+        statement_type="SELECT",
+        state="DONE",
+        error_result=None,
+        labels={"run_id": "g3fix03", "phase": "fixture_rbac"},
+    )
     out2 = settle_authorized_reader_query(
-        ledger=led, reservation_id="r_north", reader_job=reader_j2, owner_bq_client=_FakeOwnerBQ({"j-north-1": owner_j2}),
-        location="us-central1", expected_run_id="g3fix03", expected_phase="fixture_rbac", row_count=6,
+        ledger=led,
+        reservation_id="r_north",
+        reader_job=reader_j2,
+        owner_bq_client=_FakeOwnerBQ({"j-north-1": owner_j2}),
+        location="us-central1",
+        expected_run_id="g3fix03",
+        expected_phase="fixture_rbac",
+        row_count=6,
     )
     assert out2["rls_redacted"] is True and out2["retained_reservation_bytes"] == 100_000_000
     assert led.snapshot()["ledger_halted"] is False
@@ -1191,28 +1642,106 @@ def test_provider_billing_compatibility_rls_ddl_rls_redacted_readers_and_denied_
     assert led.snapshot()["confirmed_billed_query_bytes"] == 10_485_760
 
     # Case C: Unverified missing billing (wrong phase label) fails closed and halts ledger!
-    led.reserve("r_bad", run_id="g3fix03", phase="fixture_rbac", principal="regional_reader", job_kind="reader_query", reserved_bytes=100_000_000, halt_on_breach=True)
-    reader_j3 = SimpleNamespace(job_id="j-bad-1", total_bytes_billed=None, statement_type="SELECT", state="DONE", error_result=None)
-    owner_j3 = SimpleNamespace(job_id="j-bad-1", total_bytes_billed=None, statement_type="SELECT", state="DONE", error_result=None, labels={"run_id": "g3fix03", "phase": "wrong_phase"})
+    led.reserve(
+        "r_bad",
+        run_id="g3fix03",
+        phase="fixture_rbac",
+        principal="regional_reader",
+        job_kind="reader_query",
+        reserved_bytes=100_000_000,
+        halt_on_breach=True,
+    )
+    reader_j3 = SimpleNamespace(
+        job_id="j-bad-1",
+        total_bytes_billed=None,
+        statement_type="SELECT",
+        state="DONE",
+        error_result=None,
+    )
+    owner_j3 = SimpleNamespace(
+        job_id="j-bad-1",
+        total_bytes_billed=None,
+        statement_type="SELECT",
+        state="DONE",
+        error_result=None,
+        labels={"run_id": "g3fix03", "phase": "wrong_phase"},
+    )
     with pytest.raises(RuntimeError, match="Refused unverified missing billing"):
         settle_authorized_reader_query(
-            ledger=led, reservation_id="r_bad", reader_job=reader_j3, owner_bq_client=_FakeOwnerBQ({"j-bad-1": owner_j3}),
-            location="us-central1", expected_run_id="g3fix03", expected_phase="fixture_rbac", row_count=6,
+            ledger=led,
+            reservation_id="r_bad",
+            reader_job=reader_j3,
+            owner_bq_client=_FakeOwnerBQ({"j-bad-1": owner_j3}),
+            location="us-central1",
+            expected_run_id="g3fix03",
+            expected_phase="fixture_rbac",
+            row_count=6,
         )
     assert led.snapshot()["ledger_halted"] is True
 
     # 3. Telemetry poller + reconciler accept verified RLS DDL, verified RLS-redacted reader, and verified denied probe;
     #    still reject unexplained missing billing on ordinary SELECT!
     mixed_rows = [
-        {"job_id": "j-ddl", "job_type": "QUERY", "statement_type": "CREATE_ROW_ACCESS_POLICY", "state": "DONE", "error_reason": None, "label_run_id": "g3fix03", "label_phase": "fixture_checks", "total_bytes_processed": None, "total_bytes_billed": None, "total_slot_ms": 0, "principal_role": "builder"},
-        {"job_id": "j-north-1", "job_type": "QUERY", "statement_type": "SELECT", "state": "DONE", "error_reason": None, "label_run_id": "g3fix03", "label_phase": "fixture_rbac", "total_bytes_processed": None, "total_bytes_billed": None, "total_slot_ms": 15, "principal_role": "regional_reader"},
-        {"job_id": "j-neg-1", "job_type": "QUERY", "statement_type": "SELECT", "state": "DONE", "error_reason": "accessDenied", "label_run_id": "g3fix03", "label_phase": "fixture_neg_auth", "total_bytes_processed": None, "total_bytes_billed": None, "total_slot_ms": 0, "principal_role": "regional_reader"},
-        {"job_id": "j-normal", "job_type": "QUERY", "statement_type": "SELECT", "state": "DONE", "error_reason": None, "label_run_id": "g3fix03", "label_phase": "fixture_checks", "total_bytes_processed": 1000, "total_bytes_billed": 10_485_760, "total_slot_ms": 20, "principal_role": "builder"},
+        {
+            "job_id": "j-ddl",
+            "job_type": "QUERY",
+            "statement_type": "CREATE_ROW_ACCESS_POLICY",
+            "state": "DONE",
+            "error_reason": None,
+            "label_run_id": "g3fix03",
+            "label_phase": "fixture_checks",
+            "total_bytes_processed": None,
+            "total_bytes_billed": None,
+            "total_slot_ms": 0,
+            "principal_role": "builder",
+        },
+        {
+            "job_id": "j-north-1",
+            "job_type": "QUERY",
+            "statement_type": "SELECT",
+            "state": "DONE",
+            "error_reason": None,
+            "label_run_id": "g3fix03",
+            "label_phase": "fixture_rbac",
+            "total_bytes_processed": None,
+            "total_bytes_billed": None,
+            "total_slot_ms": 15,
+            "principal_role": "regional_reader",
+        },
+        {
+            "job_id": "j-neg-1",
+            "job_type": "QUERY",
+            "statement_type": "SELECT",
+            "state": "DONE",
+            "error_reason": "accessDenied",
+            "label_run_id": "g3fix03",
+            "label_phase": "fixture_neg_auth",
+            "total_bytes_processed": None,
+            "total_bytes_billed": None,
+            "total_slot_ms": 0,
+            "principal_role": "regional_reader",
+        },
+        {
+            "job_id": "j-normal",
+            "job_type": "QUERY",
+            "statement_type": "SELECT",
+            "state": "DONE",
+            "error_reason": None,
+            "label_run_id": "g3fix03",
+            "label_phase": "fixture_checks",
+            "total_bytes_processed": 1000,
+            "total_bytes_billed": 10_485_760,
+            "total_slot_ms": 20,
+            "principal_role": "builder",
+        },
     ]
     led_poll = ExpenditureLedger(tmp_path / "poll-ledger.json", project_id="rmp-trial-2026")
     led_poll.register_run(
-        run_id="g3fix03", plan_sha256="a" * 64, gate="gate_3_fixture_smoke",
-        approved_budget_cad=GATE3_MAX_EXPENDITURE_CAD, non_query_reserve_cad=Decimal("0.10"),
+        run_id="g3fix03",
+        plan_sha256="a" * 64,
+        gate="gate_3_fixture_smoke",
+        approved_budget_cad=GATE3_MAX_EXPENDITURE_CAD,
+        non_query_reserve_cad=Decimal("0.10"),
         derived_query_bytes_allowance=int(env["derived_query_bytes_allowance"]),
     )
     polled, attempts = poll_provider_telemetry(
@@ -1254,11 +1783,30 @@ def test_provider_billing_compatibility_rls_ddl_rls_redacted_readers_and_denied_
     # 4. Exporter accepts full-reservation RLS-redacted reader evidence and rejects unbacked/zero-charged RLS claim!
     exp_root = tmp_path / "exp_rls"
     exp_root.mkdir()
-    plan_path, td_path, acc, tele, ledger_snap, intent, td_doc = _build_valid_export_fixture(exp_root)
+    plan_path, td_path, acc, tele, ledger_snap, intent, td_doc = _build_valid_export_fixture(
+        exp_root
+    )
     # Add an RLS-redacted regional_reader job with full 100 MB retained reservation.
-    exp_led = ExpenditureLedger(tmp_path / "exp_rls" / "shared-ledger.json", project_id="rmp-secret-99")
-    exp_led.reserve("read_north_1", run_id="ab12cd", phase="fixture_rbac", principal="regional_reader", job_kind="reader_query", reserved_bytes=100_000_000, halt_on_breach=True)
-    exp_led.settle_rls_redacted("read_north_1", job_id="job-rls-north-exp", statement_type="SELECT", terminal_state="DONE", owner_audit_checked=True, owner_observed_bytes_billed=None)
+    exp_led = ExpenditureLedger(
+        tmp_path / "exp_rls" / "shared-ledger.json", project_id="rmp-secret-99"
+    )
+    exp_led.reserve(
+        "read_north_1",
+        run_id="ab12cd",
+        phase="fixture_rbac",
+        principal="regional_reader",
+        job_kind="reader_query",
+        reserved_bytes=100_000_000,
+        halt_on_breach=True,
+    )
+    exp_led.settle_rls_redacted(
+        "read_north_1",
+        job_id="job-rls-north-exp",
+        statement_type="SELECT",
+        terminal_state="DONE",
+        owner_audit_checked=True,
+        owner_observed_bytes_billed=None,
+    )
     new_ledger_snap = exp_led.snapshot()
     tele.append(
         {
@@ -1298,17 +1846,26 @@ def test_provider_billing_compatibility_rls_ddl_rls_redacted_readers_and_denied_
     (pdir / "jobs-telemetry.json").write_text(canonical(tele), encoding="utf-8")
     (pdir / "expenditure-ledger.json").write_text(canonical(new_ledger_snap), encoding="utf-8")
     (pdir / "run-intent.json").write_text(canonical(intent), encoding="utf-8")
-    assert export_evidence(plan_path, pdir, td_path, tmp_path / "exp_rls" / "out_ok", project_id="rmp-secret-99")["status"] == "exported"
+    assert (
+        export_evidence(
+            plan_path, pdir, td_path, tmp_path / "exp_rls" / "out_ok", project_id="rmp-secret-99"
+        )["status"]
+        == "exported"
+    )
 
     # Tampering ledger to charge 0 bytes instead of full reservation MUST be rejected by exporter!
     tampered_led = json.loads(canonical(new_ledger_snap))
     for e in tampered_led["settled_entries"]:
         if e["reservation_id"] == "read_north_1":
             e["charged_bytes"] = 0
-    tampered_led["committed_query_bytes"] = sum(int(e["charged_bytes"]) for e in tampered_led["settled_entries"])
+    tampered_led["committed_query_bytes"] = sum(
+        int(e["charged_bytes"]) for e in tampered_led["settled_entries"]
+    )
     (pdir / "expenditure-ledger.json").write_text(canonical(tampered_led), encoding="utf-8")
     with pytest.raises(ValueError, match="not backed by full retained reservation"):
-        export_evidence(plan_path, pdir, td_path, tmp_path / "exp_rls" / "out_bad", project_id="rmp-secret-99")
+        export_evidence(
+            plan_path, pdir, td_path, tmp_path / "exp_rls" / "out_bad", project_id="rmp-secret-99"
+        )
 
 
 def _build_synthetic_duckdb_mart_schema(
@@ -1319,12 +1876,16 @@ def _build_synthetic_duckdb_mart_schema(
     """Populate minimal DuckDB analytics.* cent-grain & mart_metric_values tables mirroring untouched dbt/ SQL."""
     conn.execute("CREATE SCHEMA analytics")
     conn.execute("CREATE TABLE analytics.dim_account (region VARCHAR)")
-    conn.execute("CREATE TABLE analytics.mart_pipeline (date_day DATE, region VARCHAR, pipeline_cents BIGINT)")
+    conn.execute(
+        "CREATE TABLE analytics.mart_pipeline (date_day DATE, region VARCHAR, pipeline_cents BIGINT)"
+    )
     conn.execute(
         "CREATE TABLE analytics.mart_flows ("
         "event_date DATE, region VARCHAR, bookings_cents BIGINT, invoiced_cents BIGINT, cash_cents BIGINT)"
     )
-    conn.execute("CREATE TABLE analytics.mart_arr (date_day DATE, region VARCHAR, arr_cents DECIMAL(18,2))")
+    conn.execute(
+        "CREATE TABLE analytics.mart_arr (date_day DATE, region VARCHAR, arr_cents DECIMAL(18,2))"
+    )
     conn.execute(
         "CREATE TABLE analytics.mart_cohorts ("
         "cohort_month DATE, region VARCHAR, wins BIGINT, mature_opportunities BIGINT, opportunities BIGINT)"
@@ -1332,12 +1893,18 @@ def _build_synthetic_duckdb_mart_schema(
     for row in region_rows:
         reg = row["region"]
         conn.execute("INSERT INTO analytics.dim_account VALUES (?)", [reg])
-        conn.execute("INSERT INTO analytics.mart_pipeline VALUES (DATE '2026-03-31', ?, ?)", [reg, row["pipeline_cents"]])
+        conn.execute(
+            "INSERT INTO analytics.mart_pipeline VALUES (DATE '2026-03-31', ?, ?)",
+            [reg, row["pipeline_cents"]],
+        )
         conn.execute(
             "INSERT INTO analytics.mart_flows VALUES (DATE '2026-02-15', ?, ?, ?, ?)",
             [reg, row["bookings_cents"], row["invoiced_cents"], row["cash_cents"]],
         )
-        conn.execute("INSERT INTO analytics.mart_arr VALUES (DATE '2026-03-31', ?, ?)", [reg, row["arr_cents"]])
+        conn.execute(
+            "INSERT INTO analytics.mart_arr VALUES (DATE '2026-03-31', ?, ?)",
+            [reg, row["arr_cents"]],
+        )
         conn.execute(
             "INSERT INTO analytics.mart_cohorts VALUES (DATE '2026-01-01', ?, ?, ?, ?)",
             [reg, row["wins"], row["mature"], row["mature"] + row["excluded"]],
@@ -1394,16 +1961,70 @@ def test_g4ent01_reproduced_enterprise_arr_exact_cent_oracle_and_zero_tolerance(
         published = _build_synthetic_duckdb_mart_schema(
             conn,
             region_rows=[
-                {"region": "APAC", "pipeline_cents": 4415166069, "bookings_cents": 3971093171, "invoiced_cents": 3942136762, "cash_cents": 3589688287, "arr_cents": Decimal("15073408080.00"), "wins": 3075, "mature": 16776, "excluded": 7297},
-                {"region": "EMEA", "pipeline_cents": 4457213694, "bookings_cents": 3935924898, "invoiced_cents": 3809435482, "cash_cents": 3599875556, "arr_cents": Decimal("15115266600.00"), "wins": 3147, "mature": 16860, "excluded": 7214},
-                {"region": "East", "pipeline_cents": 4469983548, "bookings_cents": 3957405841, "invoiced_cents": 3725156710, "cash_cents": 3404284224, "arr_cents": Decimal("15067713780.00"), "wins": 3162, "mature": 16746, "excluded": 7255},
-                {"region": "North", "pipeline_cents": 4461417776, "bookings_cents": 3847362656, "invoiced_cents": 3609741278, "cash_cents": 3442032599, "arr_cents": Decimal("15090799380.00"), "wins": 3169, "mature": 16761, "excluded": 7338},
-                {"region": "West", "pipeline_cents": 4429894215, "bookings_cents": 4034072293, "invoiced_cents": 3855809223, "cash_cents": 3425314772, "arr_cents": Decimal("15091807500.00"), "wins": 3147, "mature": 16950, "excluded": 7123},
+                {
+                    "region": "APAC",
+                    "pipeline_cents": 4415166069,
+                    "bookings_cents": 3971093171,
+                    "invoiced_cents": 3942136762,
+                    "cash_cents": 3589688287,
+                    "arr_cents": Decimal("15073408080.00"),
+                    "wins": 3075,
+                    "mature": 16776,
+                    "excluded": 7297,
+                },
+                {
+                    "region": "EMEA",
+                    "pipeline_cents": 4457213694,
+                    "bookings_cents": 3935924898,
+                    "invoiced_cents": 3809435482,
+                    "cash_cents": 3599875556,
+                    "arr_cents": Decimal("15115266600.00"),
+                    "wins": 3147,
+                    "mature": 16860,
+                    "excluded": 7214,
+                },
+                {
+                    "region": "East",
+                    "pipeline_cents": 4469983548,
+                    "bookings_cents": 3957405841,
+                    "invoiced_cents": 3725156710,
+                    "cash_cents": 3404284224,
+                    "arr_cents": Decimal("15067713780.00"),
+                    "wins": 3162,
+                    "mature": 16746,
+                    "excluded": 7255,
+                },
+                {
+                    "region": "North",
+                    "pipeline_cents": 4461417776,
+                    "bookings_cents": 3847362656,
+                    "invoiced_cents": 3609741278,
+                    "cash_cents": 3442032599,
+                    "arr_cents": Decimal("15090799380.00"),
+                    "wins": 3169,
+                    "mature": 16761,
+                    "excluded": 7338,
+                },
+                {
+                    "region": "West",
+                    "pipeline_cents": 4429894215,
+                    "bookings_cents": 4034072293,
+                    "invoiced_cents": 3855809223,
+                    "cash_cents": 3425314772,
+                    "arr_cents": Decimal("15091807500.00"),
+                    "wins": 3147,
+                    "mature": 16950,
+                    "excluded": 7123,
+                },
             ],
         )
 
         # Confirm untouched DuckDB SQL indeed produces the exact +0.00000002 DOUBLE artifact on APAC, East, North.
-        pub_arr = {r["region"]: Decimal(str(r["value"])) for r in published if r["metric_id"] == "period_end_arr"}
+        pub_arr = {
+            r["region"]: Decimal(str(r["value"]))
+            for r in published
+            if r["metric_id"] == "period_end_arr"
+        }
         assert pub_arr["APAC"] == Decimal("150734080.80000002")
         assert pub_arr["East"] == Decimal("150677137.80000002")
         assert pub_arr["North"] == Decimal("150907993.80000002")
@@ -1421,11 +2042,19 @@ def test_g4ent01_reproduced_enterprise_arr_exact_cent_oracle_and_zero_tolerance(
             assert d["matches_deterministic_double_conversion"] is True
             assert Decimal(d["delta_published_minus_exact"]) == Decimal("0.00000002")
 
-        exact_arr = {r["region"]: Decimal(str(r["value"])) for r in exact_metrics if r["metric_id"] == "period_end_arr"}
+        exact_arr = {
+            r["region"]: Decimal(str(r["value"]))
+            for r in exact_metrics
+            if r["metric_id"] == "period_end_arr"
+        }
         assert exact_arr["APAC"] == Decimal("150734080.80")
         assert exact_arr["East"] == Decimal("150677137.80")
         assert exact_arr["North"] == Decimal("150907993.80")
-        assert sum(v for k, v in exact_arr.items() if k != "ALL") == exact_arr["ALL"] == Decimal("754389953.40")
+        assert (
+            sum(v for k, v in exact_arr.items() if k != "ALL")
+            == exact_arr["ALL"]
+            == Decimal("754389953.40")
+        )
 
         # BigQuery exact values (e.g. '150734080.8') MUST pass with zero-tolerance equality.
         bq_exact_rows = [dict(r) for r in exact_metrics]
@@ -1458,11 +2087,61 @@ def test_exact_cent_oracle_stress_scale_monetary_magnitudes():
         published = _build_synthetic_duckdb_mart_schema(
             conn,
             region_rows=[
-                {"region": "APAC", "pipeline_cents": 13245498207, "bookings_cents": 11913279513, "invoiced_cents": 11826410286, "cash_cents": 10769064861, "arr_cents": Decimal("45220224240.00"), "wins": 9225, "mature": 50328, "excluded": 21891},
-                {"region": "EMEA", "pipeline_cents": 13371641082, "bookings_cents": 11807774694, "invoiced_cents": 11428306446, "cash_cents": 10799626668, "arr_cents": Decimal("45345799800.00"), "wins": 9441, "mature": 50580, "excluded": 21642},
-                {"region": "East", "pipeline_cents": 13409950644, "bookings_cents": 11872217523, "invoiced_cents": 11175470130, "cash_cents": 10212852672, "arr_cents": Decimal("45203141340.00"), "wins": 9486, "mature": 50238, "excluded": 21765},
-                {"region": "North", "pipeline_cents": 13384253328, "bookings_cents": 11542087968, "invoiced_cents": 10829223834, "cash_cents": 10326097797, "arr_cents": Decimal("45272398140.00"), "wins": 9507, "mature": 50283, "excluded": 22014},
-                {"region": "West", "pipeline_cents": 13289682645, "bookings_cents": 12102216879, "invoiced_cents": 11567427669, "cash_cents": 10275944316, "arr_cents": Decimal("45275422500.00"), "wins": 9441, "mature": 50850, "excluded": 21369},
+                {
+                    "region": "APAC",
+                    "pipeline_cents": 13245498207,
+                    "bookings_cents": 11913279513,
+                    "invoiced_cents": 11826410286,
+                    "cash_cents": 10769064861,
+                    "arr_cents": Decimal("45220224240.00"),
+                    "wins": 9225,
+                    "mature": 50328,
+                    "excluded": 21891,
+                },
+                {
+                    "region": "EMEA",
+                    "pipeline_cents": 13371641082,
+                    "bookings_cents": 11807774694,
+                    "invoiced_cents": 11428306446,
+                    "cash_cents": 10799626668,
+                    "arr_cents": Decimal("45345799800.00"),
+                    "wins": 9441,
+                    "mature": 50580,
+                    "excluded": 21642,
+                },
+                {
+                    "region": "East",
+                    "pipeline_cents": 13409950644,
+                    "bookings_cents": 11872217523,
+                    "invoiced_cents": 11175470130,
+                    "cash_cents": 10212852672,
+                    "arr_cents": Decimal("45203141340.00"),
+                    "wins": 9486,
+                    "mature": 50238,
+                    "excluded": 21765,
+                },
+                {
+                    "region": "North",
+                    "pipeline_cents": 13384253328,
+                    "bookings_cents": 11542087968,
+                    "invoiced_cents": 10829223834,
+                    "cash_cents": 10326097797,
+                    "arr_cents": Decimal("45272398140.00"),
+                    "wins": 9507,
+                    "mature": 50283,
+                    "excluded": 22014,
+                },
+                {
+                    "region": "West",
+                    "pipeline_cents": 13289682645,
+                    "bookings_cents": 12102216879,
+                    "invoiced_cents": 11567427669,
+                    "cash_cents": 10275944316,
+                    "arr_cents": Decimal("45275422500.00"),
+                    "wins": 9441,
+                    "mature": 50850,
+                    "excluded": 21369,
+                },
             ],
         )
         # At Stress-scale ALL ($2,263,169,860.20), DuckDB DOUBLE cast drifts by -0.00000032 (2263169860.19999968).
@@ -1480,7 +2159,9 @@ def test_exact_cent_oracle_stress_scale_monetary_magnitudes():
             if r["metric_id"] == "period_end_arr" and r["region"] == "ALL"
         )
         assert exact_all_arr == Decimal("2263169860.20")
-        all_disc = next(d for d in discrepancies if d["metric_id"] == "period_end_arr" and d["region"] == "ALL")
+        all_disc = next(
+            d for d in discrepancies if d["metric_id"] == "period_end_arr" and d["region"] == "ALL"
+        )
         assert all_disc["duckdb_published_value"] == "2263169860.19999968"
         assert Decimal(all_disc["exact_monetary_value"]) == Decimal("2263169860.20")
         assert all_disc["matches_deterministic_double_conversion"] is True
@@ -1503,11 +2184,11 @@ def test_exact_cent_oracle_rejects_genuine_cent_and_subcent_discrepancies():
     # 1. Genuine cent (+0.01) and sub-cent (+0.0001, +0.00000001, -0.00000002) errors in DuckDB published value
     #    MUST be rejected because they do not equal DuckDB's deterministic DOUBLE cast.
     for bad_published in (
-        Decimal("150734080.81000000"),   # +1 cent
-        Decimal("150734080.79000000"),   # -1 cent
-        Decimal("150734080.80010000"),   # +0.01 cent (sub-cent)
-        Decimal("150734080.80000001"),   # +1e-8 (wrong sign/ULP vs deterministic .80000002)
-        Decimal("150734080.79999998"),   # -2e-8 (opposite direction vs deterministic .80000002)
+        Decimal("150734080.81000000"),  # +1 cent
+        Decimal("150734080.79000000"),  # -1 cent
+        Decimal("150734080.80010000"),  # +0.01 cent (sub-cent)
+        Decimal("150734080.80000001"),  # +1e-8 (wrong sign/ULP vs deterministic .80000002)
+        Decimal("150734080.79999998"),  # -2e-8 (opposite direction vs deterministic .80000002)
     ):
         with pytest.raises(AssertionError, match="does not match exact value"):
             reconcile_monetary_cent_reference(
@@ -1526,9 +2207,13 @@ def test_exact_cent_oracle_rejects_genuine_cent_and_subcent_discrepancies():
 
     # 3. Lossy Python float inputs MUST be rejected immediately.
     with pytest.raises(TypeError, match="lossy float"):
-        reconcile_monetary_cent_reference(15073408080.0, Decimal("150734080.80"), duckdb_division_type="DOUBLE")
+        reconcile_monetary_cent_reference(
+            15073408080.0, Decimal("150734080.80"), duckdb_division_type="DOUBLE"
+        )
     with pytest.raises(TypeError, match="lossy float"):
-        reconcile_monetary_cent_reference(Decimal("15073408080.00"), 150734080.8, duckdb_division_type="DOUBLE")
+        reconcile_monetary_cent_reference(
+            Decimal("15073408080.00"), 150734080.8, duckdb_division_type="DOUBLE"
+        )
 
     # 4. BigQuery vs exact oracle MUST reject cent and sub-cent differences down to 1e-8.
     oracle_row = [
@@ -1571,7 +2256,9 @@ def test_exact_cent_oracle_negative_null_and_strict_eight_decimal_ratios():
         )
 
     # 2. NULL monetary cent handling (NULL==NULL passes; NULL vs non-NULL fails closed both ways).
-    null_exact, null_disc = reconcile_monetary_cent_reference(None, None, duckdb_division_type="DOUBLE")
+    null_exact, null_disc = reconcile_monetary_cent_reference(
+        None, None, duckdb_division_type="DOUBLE"
+    )
     assert null_exact is None and null_disc is None
     with pytest.raises(AssertionError, match="NULL cent-grain reference"):
         reconcile_monetary_cent_reference(None, Decimal("0.00"), duckdb_division_type="DOUBLE")
@@ -1584,8 +2271,28 @@ def test_exact_cent_oracle_negative_null_and_strict_eight_decimal_ratios():
         published = _build_synthetic_duckdb_mart_schema(
             conn,
             region_rows=[
-                {"region": "North", "pipeline_cents": 0, "bookings_cents": -15073408080, "invoiced_cents": -50000, "cash_cents": 0, "arr_cents": Decimal("-15073408080.00"), "wins": 1, "mature": 31, "excluded": 5},
-                {"region": "South", "pipeline_cents": 0, "bookings_cents": 0, "invoiced_cents": 0, "cash_cents": 0, "arr_cents": Decimal("0.00"), "wins": 0, "mature": 0, "excluded": 3},
+                {
+                    "region": "North",
+                    "pipeline_cents": 0,
+                    "bookings_cents": -15073408080,
+                    "invoiced_cents": -50000,
+                    "cash_cents": 0,
+                    "arr_cents": Decimal("-15073408080.00"),
+                    "wins": 1,
+                    "mature": 31,
+                    "excluded": 5,
+                },
+                {
+                    "region": "South",
+                    "pipeline_cents": 0,
+                    "bookings_cents": 0,
+                    "invoiced_cents": 0,
+                    "cash_cents": 0,
+                    "arr_cents": Decimal("0.00"),
+                    "wins": 0,
+                    "mature": 0,
+                    "excluded": 3,
+                },
             ],
         )
         exact_metrics, discrepancies = derive_exact_cent_duckdb_oracle_metrics(conn, published)

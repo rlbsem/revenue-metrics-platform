@@ -74,7 +74,9 @@ def run_teardown(
 ) -> dict:
     envelope = json.loads(plan_path.read_text(encoding="utf-8"))
     if not run_intent_path.exists():
-        raise PermissionError(f"Missing required run-intent.json before teardown: {run_intent_path}")
+        raise PermissionError(
+            f"Missing required run-intent.json before teardown: {run_intent_path}"
+        )
     run_intent = json.loads(run_intent_path.read_text(encoding="utf-8"))
 
     # 1. Verify plan integrity AND run-intent campaign binding BEFORE any destructive operation.
@@ -101,7 +103,9 @@ def run_teardown(
             target_scopes=["https://www.googleapis.com/auth/cloud-platform"],
             lifetime=900,
         )
-        clients_by_role[role] = bigquery.Client(project=project, location=location, credentials=creds)
+        clients_by_role[role] = bigquery.Client(
+            project=project, location=location, credentials=creds
+        )
 
     # 2. Cancel and await terminal job state across ALL 4 campaign principals BEFORE destroy.
     jobs_terminated = cancel_and_wait_all_principals(
@@ -165,13 +169,22 @@ def run_teardown(
         f"-var=owner_principal={owner_principal}",
     ]
     proc = subprocess.run(
-        cmd, cwd=iac_dir, capture_output=True, text=True, timeout=destroy_timeout_seconds, check=False
+        cmd,
+        cwd=iac_dir,
+        capture_output=True,
+        text=True,
+        timeout=destroy_timeout_seconds,
+        check=False,
     )
     if proc.returncode != 0:
-        raise RuntimeError(f"terraform destroy failed (exit {proc.returncode}):\n{proc.stdout}\n{proc.stderr}")
+        raise RuntimeError(
+            f"terraform destroy failed (exit {proc.returncode}):\n{proc.stdout}\n{proc.stderr}"
+        )
 
     # 5. Independent post-destroy provider audit (re-queries BigQuery API + 404s; seals teardown_audit_sha256).
-    audit = run_live_teardown_audit(envelope, approved_sha256=approved_sha256, run_intent=run_intent)
+    audit = run_live_teardown_audit(
+        envelope, approved_sha256=approved_sha256, run_intent=run_intent
+    )
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(canonical(audit), encoding="utf-8")
     return audit

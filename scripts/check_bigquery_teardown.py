@@ -174,7 +174,9 @@ def run_live_teardown_audit(
             dataset_checks[key] = True
             dataset_http_status[key] = 404
         except Forbidden as err:
-            raise PermissionError(f"Permission denied auditing dataset {ds_id}; cannot treat as absent") from err
+            raise PermissionError(
+                f"Permission denied auditing dataset {ds_id}; cannot treat as absent"
+            ) from err
 
     try:
         gcs_client.get_bucket(res["bucket"])
@@ -184,7 +186,9 @@ def run_live_teardown_audit(
         bucket_absent = True
         bucket_http_status = 404
     except Forbidden as err:
-        raise PermissionError(f"Permission denied auditing bucket {res['bucket']}; cannot treat as absent") from err
+        raise PermissionError(
+            f"Permission denied auditing bucket {res['bucket']}; cannot treat as absent"
+        ) from err
 
     creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
     session = AuthorizedSession(creds)
@@ -206,9 +210,13 @@ def run_live_teardown_audit(
         custom_role_deleted = is_deleted
         custom_role_status = "deleted" if is_deleted else "active"
     elif role_resp.status_code == 403:
-        raise PermissionError(f"Permission denied auditing custom role {role_name}; cannot treat as deleted")
+        raise PermissionError(
+            f"Permission denied auditing custom role {role_name}; cannot treat as deleted"
+        )
     else:
-        raise RuntimeError(f"Unexpected IAM audit HTTP {role_resp.status_code} checking custom role")
+        raise RuntimeError(
+            f"Unexpected IAM audit HTTP {role_resp.status_code} checking custom role"
+        )
 
     recorded_job_ids = list(run_intent.get("recorded_job_ids") or [])
     jobs_by_principal, job_obs = audit_provider_job_termination(

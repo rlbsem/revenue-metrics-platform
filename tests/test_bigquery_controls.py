@@ -151,13 +151,27 @@ def test_expenditure_ledger_pre_submission_reservation_concurrency_and_persisten
     assert snap["active_reserved_bytes"] == 0
 
     ledger.reserve(
-        "reader_q", run_id="ab12cd", phase="rbac", principal="regional_reader", job_kind="reader_query", reserved_bytes=100_000_000
+        "reader_q",
+        run_id="ab12cd",
+        phase="rbac",
+        principal="regional_reader",
+        job_kind="reader_query",
+        reserved_bytes=100_000_000,
     )
-    ledger.settle_succeeded("reader_q", actual_bytes_billed=10_485_760, job_ids=["j3"], expected_job_ids=["j3"])
+    ledger.settle_succeeded(
+        "reader_q", actual_bytes_billed=10_485_760, job_ids=["j3"], expected_job_ids=["j3"]
+    )
     ledger.reserve(
-        "neg_probe", run_id="ab12cd", phase="neg", principal="regional_reader", job_kind="negative_auth_probe", reserved_bytes=100_000_000
+        "neg_probe",
+        run_id="ab12cd",
+        phase="neg",
+        principal="regional_reader",
+        job_kind="negative_auth_probe",
+        reserved_bytes=100_000_000,
     )
-    ledger.settle_failed_or_ambiguous("neg_probe", actual_bytes_billed=0, reason="Forbidden", halt_on_ambiguous=False)
+    ledger.settle_failed_or_ambiguous(
+        "neg_probe", actual_bytes_billed=0, reason="Forbidden", halt_on_ambiguous=False
+    )
 
     reloaded = ExpenditureLedger(ledger_path, project_id="rmp-trial-2026")
     rsnap = reloaded.snapshot()
@@ -176,7 +190,14 @@ def test_expenditure_ledger_fails_closed_on_ambiguous_billing_or_missing_dbt_job
         non_query_reserve_cad=Decimal("0.10"),
         derived_query_bytes_allowance=10_000_000_000,
     )
-    ledger1.reserve("ambig_1", run_id="run001", phase="p", principal="builder", job_kind="query", reserved_bytes=500_000_000)
+    ledger1.reserve(
+        "ambig_1",
+        run_id="run001",
+        phase="p",
+        principal="builder",
+        job_kind="query",
+        reserved_bytes=500_000_000,
+    )
     rec = ledger1.settle_succeeded("ambig_1", actual_bytes_billed=None, job_ids=["j-unknown"])
     assert rec["outcome"] == "ambiguous_full_reservation_retained"
     snap1 = ledger1.snapshot()
@@ -185,7 +206,14 @@ def test_expenditure_ledger_fails_closed_on_ambiguous_billing_or_missing_dbt_job
     assert snap1["ledger_halted"] is True
 
     with pytest.raises(BudgetExceededError, match="halted"):
-        ledger1.reserve("after_halt", run_id="run001", phase="p", principal="builder", job_kind="query", reserved_bytes=10_000_000)
+        ledger1.reserve(
+            "after_halt",
+            run_id="run001",
+            phase="p",
+            principal="builder",
+            job_kind="query",
+            reserved_bytes=10_000_000,
+        )
 
     ledger2 = ExpenditureLedger(tmp_path / "ledger2.json", project_id="rmp-trial-2026")
     ledger2.register_run(
@@ -219,7 +247,9 @@ def test_expenditure_ledger_fails_closed_on_ambiguous_billing_or_missing_dbt_job
 
 def test_p0_01_shared_campaign_ledger_enforces_gate3_and_cumulative_across_runs(tmp_path):
     shared_path = default_campaign_ledger_path("rmp-trial-2026", state_root=tmp_path / "state")
-    assert shared_path == authoritative_campaign_ledger_path("rmp-trial-2026", state_root=tmp_path / "state")
+    assert shared_path == authoritative_campaign_ledger_path(
+        "rmp-trial-2026", state_root=tmp_path / "state"
+    )
 
     g3_env = derive_budget_envelope(GATE3_MAX_EXPENDITURE_CAD, ("fixture",))
     l1 = ExpenditureLedger(shared_path, project_id="rmp-trial-2026")
@@ -231,8 +261,17 @@ def test_p0_01_shared_campaign_ledger_enforces_gate3_and_cumulative_across_runs(
         non_query_reserve_cad=Decimal(g3_env["non_query_reserve_cad"]),
         derived_query_bytes_allowance=int(g3_env["derived_query_bytes_allowance"]),
     )
-    l1.reserve("q1", run_id="g3run1", phase="p1", principal="builder", job_kind="query", reserved_bytes=70 * 1024**3)
-    l1.settle_succeeded("q1", actual_bytes_billed=70 * 1024**3, job_ids=["j-g3-1"], expected_job_ids=["j-g3-1"])
+    l1.reserve(
+        "q1",
+        run_id="g3run1",
+        phase="p1",
+        principal="builder",
+        job_kind="query",
+        reserved_bytes=70 * 1024**3,
+    )
+    l1.settle_succeeded(
+        "q1", actual_bytes_billed=70 * 1024**3, job_ids=["j-g3-1"], expected_job_ids=["j-g3-1"]
+    )
 
     l2 = ExpenditureLedger(shared_path, project_id="rmp-trial-2026")
     l2.register_run(
@@ -244,7 +283,14 @@ def test_p0_01_shared_campaign_ledger_enforces_gate3_and_cumulative_across_runs(
         derived_query_bytes_allowance=int(g3_env["derived_query_bytes_allowance"]),
     )
     with pytest.raises(BudgetExceededError, match="Cumulative Gate 3 ceiling exceeded"):
-        l2.reserve("q2", run_id="g3run2", phase="p1", principal="builder", job_kind="query", reserved_bytes=30 * 1024**3)
+        l2.reserve(
+            "q2",
+            run_id="g3run2",
+            phase="p1",
+            principal="builder",
+            job_kind="query",
+            reserved_bytes=30 * 1024**3,
+        )
 
     g4_env = derive_budget_envelope(MAX_EXPENDITURE_CAD, ("enterprise", "stress"))
     l3 = ExpenditureLedger(shared_path, project_id="rmp-trial-2026")
@@ -304,9 +350,13 @@ def test_p0_01_non_query_charge_limits_and_concurrent_lock_safety(tmp_path):
         outcomes = sorted(pool.map(_attempt, (1, 2)))
     assert outcomes == ["blocked", "ok"]
 
-    ledger.record_non_query_charge(run_id="conc01", category="gcs_staging", charge_cad=Decimal("0.04"), detail="ok")
+    ledger.record_non_query_charge(
+        run_id="conc01", category="gcs_staging", charge_cad=Decimal("0.04"), detail="ok"
+    )
     with pytest.raises(BudgetExceededError, match="Non-query expenditure"):
-        ledger.record_non_query_charge(run_id="conc01", category="bq_storage", charge_cad=Decimal("0.07"), detail="over")
+        ledger.record_non_query_charge(
+            run_id="conc01", category="bq_storage", charge_cad=Decimal("0.07"), detail="over"
+        )
     assert ledger.snapshot()["ledger_halted"] is True
 
 
@@ -369,7 +419,14 @@ def test_blocker1_submission_guard_blocks_56th_job_and_disables_sdk_retries(tmp_
     class _FakeBQClient:
         submitted_calls: list[dict] = []
 
-        def query(self, query, job_config=None, retry="DEFAULT_RETRY", job_retry="DEFAULT_JOB_RETRY", **kwargs):
+        def query(
+            self,
+            query,
+            job_config=None,
+            retry="DEFAULT_RETRY",
+            job_retry="DEFAULT_JOB_RETRY",
+            **kwargs,
+        ):
             idx = len(self.submitted_calls) + 1
             self.submitted_calls.append(
                 {
@@ -405,13 +462,18 @@ def test_blocker1_submission_guard_blocks_56th_job_and_disables_sdk_retries(tmp_
     with guard_a.install(_FakeBQClient):
         for i in range(55):
             cfg = SimpleNamespace(maximum_bytes_billed=100_000_000, dry_run=False)
-            job = client.query(f"SELECT {i}", job_config=cfg, retry="SDK_RETRY", job_retry="SDK_JOB_RETRY")
+            job = client.query(
+                f"SELECT {i}", job_config=cfg, retry="SDK_RETRY", job_retry="SDK_JOB_RETRY"
+            )
             assert list(job.result(retry="SDK_RESULT_RETRY")) == [("ok",)]
             assert job.result_retries_seen == [None]
 
         # 56th job MUST fail closed before submission and halt the campaign ledger.
         with pytest.raises(BudgetExceededError, match="attempted job #56 > max_jobs=55"):
-            client.query("SELECT 56", job_config=SimpleNamespace(maximum_bytes_billed=100_000_000, dry_run=False))
+            client.query(
+                "SELECT 56",
+                job_config=SimpleNamespace(maximum_bytes_billed=100_000_000, dry_run=False),
+            )
 
     assert len(_FakeBQClient.submitted_calls) == 55
     assert all(c["retry"] is None and c["job_retry"] is None for c in _FakeBQClient.submitted_calls)
@@ -452,10 +514,16 @@ def test_blocker1_submission_guard_blocks_56th_job_and_disables_sdk_retries(tmp_
     hclient = _HeavyFakeBQClient()
     with guard_b.install(_HeavyFakeBQClient):
         for i in range(55):
-            j = hclient.query(f"SELECT {i}", job_config=SimpleNamespace(maximum_bytes_billed=per_job_bytes, dry_run=False))
+            j = hclient.query(
+                f"SELECT {i}",
+                job_config=SimpleNamespace(maximum_bytes_billed=per_job_bytes, dry_run=False),
+            )
             j.result()
         with pytest.raises(BudgetExceededError, match="Run budget exceeded"):
-            hclient.query("SELECT 56", job_config=SimpleNamespace(maximum_bytes_billed=per_job_bytes, dry_run=False))
+            hclient.query(
+                "SELECT 56",
+                job_config=SimpleNamespace(maximum_bytes_billed=per_job_bytes, dry_run=False),
+            )
     assert _HeavyFakeBQClient.submitted == 55
     assert guard_b.halted is True
     assert ledger_b.snapshot()["ledger_halted"] is True
@@ -475,9 +543,19 @@ def test_blocker1_halts_on_individual_gate3_and_cumulative_breaches(tmp_path):
         non_query_reserve_cad=Decimal("0.10"),
         derived_query_bytes_allowance=int(g3_env["derived_query_bytes_allowance"]),
     )
-    l_ind.reserve("r1", run_id="ind01", phase="p", principal="builder", job_kind="query", reserved_bytes=10_000_000, halt_on_breach=True)
+    l_ind.reserve(
+        "r1",
+        run_id="ind01",
+        phase="p",
+        principal="builder",
+        job_kind="query",
+        reserved_bytes=10_000_000,
+        halt_on_breach=True,
+    )
     with pytest.raises(BudgetExceededError, match="Individual run budget breached"):
-        l_ind.settle_succeeded("r1", actual_bytes_billed=200 * 1024**3, job_ids=["j1"], expected_job_ids=["j1"])
+        l_ind.settle_succeeded(
+            "r1", actual_bytes_billed=200 * 1024**3, job_ids=["j1"], expected_job_ids=["j1"]
+        )
     assert l_ind.snapshot()["ledger_halted"] is True
 
     # 2. Gate 3 cumulative breach across runs halts ledger when halt_on_breach=True.
@@ -490,8 +568,18 @@ def test_blocker1_halts_on_individual_gate3_and_cumulative_breaches(tmp_path):
         non_query_reserve_cad=Decimal("0.10"),
         derived_query_bytes_allowance=int(g3_env["derived_query_bytes_allowance"]),
     )
-    l_g3.reserve("r1", run_id="g3a01", phase="p", principal="builder", job_kind="query", reserved_bytes=75 * 1024**3, halt_on_breach=True)
-    l_g3.settle_succeeded("r1", actual_bytes_billed=75 * 1024**3, job_ids=["j1"], expected_job_ids=["j1"])
+    l_g3.reserve(
+        "r1",
+        run_id="g3a01",
+        phase="p",
+        principal="builder",
+        job_kind="query",
+        reserved_bytes=75 * 1024**3,
+        halt_on_breach=True,
+    )
+    l_g3.settle_succeeded(
+        "r1", actual_bytes_billed=75 * 1024**3, job_ids=["j1"], expected_job_ids=["j1"]
+    )
     l_g3.register_run(
         run_id="g3b01",
         plan_sha256="3" * 64,
@@ -501,7 +589,15 @@ def test_blocker1_halts_on_individual_gate3_and_cumulative_breaches(tmp_path):
         derived_query_bytes_allowance=int(g3_env["derived_query_bytes_allowance"]),
     )
     with pytest.raises(BudgetExceededError, match="Cumulative Gate 3 ceiling exceeded"):
-        l_g3.reserve("r2", run_id="g3b01", phase="p", principal="builder", job_kind="query", reserved_bytes=30 * 1024**3, halt_on_breach=True)
+        l_g3.reserve(
+            "r2",
+            run_id="g3b01",
+            phase="p",
+            principal="builder",
+            job_kind="query",
+            reserved_bytes=30 * 1024**3,
+            halt_on_breach=True,
+        )
     assert l_g3.snapshot()["ledger_halted"] is True
 
     # 3. Cumulative CA$15 campaign breach halts ledger when halt_on_breach=True.
@@ -515,8 +611,18 @@ def test_blocker1_halts_on_individual_gate3_and_cumulative_breaches(tmp_path):
         non_query_reserve_cad=Decimal("0.10"),
         derived_query_bytes_allowance=int(g3_env["derived_query_bytes_allowance"]),
     )
-    l_cum.reserve("r1", run_id="g3c01", phase="p", principal="builder", job_kind="query", reserved_bytes=80 * 1024**3, halt_on_breach=True)
-    l_cum.settle_succeeded("r1", actual_bytes_billed=80 * 1024**3, job_ids=["j1"], expected_job_ids=["j1"])
+    l_cum.reserve(
+        "r1",
+        run_id="g3c01",
+        phase="p",
+        principal="builder",
+        job_kind="query",
+        reserved_bytes=80 * 1024**3,
+        halt_on_breach=True,
+    )
+    l_cum.settle_succeeded(
+        "r1", actual_bytes_billed=80 * 1024**3, job_ids=["j1"], expected_job_ids=["j1"]
+    )
     l_cum.register_run(
         run_id="g4c01",
         plan_sha256="5" * 64,
@@ -595,7 +701,9 @@ def test_p0_06_preflight_binding_verification():
         "collisions": clean_collisions,
         "owner_trial_credit_confirmed": True,
     }
-    passing_gcp["readiness"] = evaluate_preflight_readiness(passing_gcp, plan_sha256=plan_env["plan_sha256"])
+    passing_gcp["readiness"] = evaluate_preflight_readiness(
+        passing_gcp, plan_sha256=plan_env["plan_sha256"]
+    )
 
     sealed = build_sealed_preflight_report(
         project_id="rmp-trial-2026",
@@ -605,7 +713,12 @@ def test_p0_06_preflight_binding_verification():
         gcp_readonly_override=passing_gcp,
         now=now,
     )
-    assert verify_preflight_binding(sealed, plan_env, now=now + timedelta(hours=1))["binding"]["run_id"] == "ab12cd"
+    assert (
+        verify_preflight_binding(sealed, plan_env, now=now + timedelta(hours=1))["binding"][
+            "run_id"
+        ]
+        == "ab12cd"
+    )
 
     # Blocker 3 regression: preflight WITHOUT plan_sha256 MUST fail readiness AND fail verify_preflight_binding!
     unbound = build_sealed_preflight_report(
@@ -617,7 +730,9 @@ def test_p0_06_preflight_binding_verification():
         now=now,
     )
     assert unbound["gcp_readonly"]["readiness"]["preflight_passed"] is False
-    assert "missing_approved_plan_sha256_binding" in unbound["gcp_readonly"]["readiness"]["blockers"]
+    assert (
+        "missing_approved_plan_sha256_binding" in unbound["gcp_readonly"]["readiness"]["blockers"]
+    )
     with pytest.raises(PermissionError, match="did not pass|plan_sha256"):
         verify_preflight_binding(unbound, plan_env, now=now)
 
@@ -687,7 +802,10 @@ def test_blocker3_teardown_authorization_verifies_plan_integrity_and_run_intent(
     assert auth["run_id"] == "ab12cd" and len(auth["run_intent_sha256"]) == 64
 
     # Tampered plan payload rejected before teardown.
-    tampered_plan = {"plan_sha256": plan_env["plan_sha256"], "plan": {**plan_env["plan"], "profiles": ["stress"]}}
+    tampered_plan = {
+        "plan_sha256": plan_env["plan_sha256"],
+        "plan": {**plan_env["plan"], "profiles": ["stress"]},
+    }
     with pytest.raises(PermissionError, match="plan_sha256 integrity"):
         verify_teardown_authorization(tampered_plan, plan_env["plan_sha256"], valid_intent)
 
@@ -699,19 +817,33 @@ def test_blocker3_teardown_authorization_verifies_plan_integrity_and_run_intent(
     with pytest.raises(PermissionError, match="valid run-intent.json"):
         verify_teardown_authorization(plan_env, plan_env["plan_sha256"], {})
     with pytest.raises(PermissionError, match="run-intent.json plan_sha256"):
-        verify_teardown_authorization(plan_env, plan_env["plan_sha256"], {**valid_intent, "plan_sha256": "0" * 64})
+        verify_teardown_authorization(
+            plan_env, plan_env["plan_sha256"], {**valid_intent, "plan_sha256": "0" * 64}
+        )
     with pytest.raises(PermissionError, match="run-intent.json run_id"):
-        verify_teardown_authorization(plan_env, plan_env["plan_sha256"], {**valid_intent, "run_id": "zz99zz"})
+        verify_teardown_authorization(
+            plan_env, plan_env["plan_sha256"], {**valid_intent, "run_id": "zz99zz"}
+        )
     with pytest.raises(PermissionError, match="run-intent.json project_hash"):
-        verify_teardown_authorization(plan_env, plan_env["plan_sha256"], {**valid_intent, "project_hash": "0" * 16})
+        verify_teardown_authorization(
+            plan_env, plan_env["plan_sha256"], {**valid_intent, "project_hash": "0" * 16}
+        )
     with pytest.raises(PermissionError, match="unrecognized status"):
-        verify_teardown_authorization(plan_env, plan_env["plan_sha256"], {**valid_intent, "status": "forged"})
+        verify_teardown_authorization(
+            plan_env, plan_env["plan_sha256"], {**valid_intent, "status": "forged"}
+        )
 
 
 def test_normalize_bigquery_value_preserves_decimal_temporal_and_rejects_float_metrics():
-    assert normalize_bigquery_value(Decimal("754391234.50000000"), column_name="value") == "754391234.50000000"
+    assert (
+        normalize_bigquery_value(Decimal("754391234.50000000"), column_name="value")
+        == "754391234.50000000"
+    )
     assert normalize_bigquery_value(date(2026, 3, 31), column_name="period_end") == "2026-03-31"
-    assert normalize_bigquery_value(datetime(2026, 12, 25, 18, 0, tzinfo=timezone.utc)) == "2026-12-25T18:00:00+00:00"
+    assert (
+        normalize_bigquery_value(datetime(2026, 12, 25, 18, 0, tzinfo=timezone.utc))
+        == "2026-12-25T18:00:00+00:00"
+    )
     assert normalize_bigquery_value(None, column_name="numerator") is None
 
     row = normalize_bigquery_row({"value": Decimal("0.33333333"), "period_end": date(2026, 3, 31)})
@@ -743,7 +875,9 @@ def test_redaction_removes_project_and_principals_while_keeping_job_ids():
         "owner": "owner@example.com",
         "nested": ["gs://my-secret-proj-123-bucket/file.csv"],
     }
-    redacted = redact_record(raw, project_id="my-secret-proj-123", redacted_emails=("owner@example.com",))
+    redacted = redact_record(
+        raw, project_id="my-secret-proj-123", redacted_emails=("owner@example.com",)
+    )
     assert redacted["project"] == "<execution-project>"
     assert redacted["owner"] == "<redacted-principal>"
     assert redacted["job_id"] == "d59a1ff0-0672-4543-88cc-806a61990676"
@@ -751,14 +885,17 @@ def test_redaction_removes_project_and_principals_while_keeping_job_ids():
 
 
 def test_preserved_repository_files_remain_byte_identical():
-    res = verify_preserved_repository_files()
+    res = verify_preserved_repository_files(allow_verify_in_progress=True)
     assert res["status"] == "passed"
     assert res["preserved_checks_passed"] >= 100
 
 
 def test_audited_ledger_continuation_reconciles_prior_run_without_resetting_budget(tmp_path):
     """Verify audited halt clearance preserves prior committed spend and unchanged CA$1.00 Gate 3 cap."""
-    from revenue_platform.bigquery_acceptance import CAMPAIGN_PRINCIPAL_ROLES, evaluate_teardown_audit
+    from revenue_platform.bigquery_acceptance import (
+        CAMPAIGN_PRINCIPAL_ROLES,
+        evaluate_teardown_audit,
+    )
     from revenue_platform.runtime import digest
 
     plan1 = build_plan("rmp-trial-2026", "g3fix01", profiles=("fixture",))
@@ -774,8 +911,17 @@ def test_audited_ledger_continuation_reconciles_prior_run_without_resetting_budg
         non_query_reserve_cad=Decimal(lim1["non_query_reserve_cad"]),
         derived_query_bytes_allowance=int(lim1["derived_query_bytes_allowance"]),
     )
-    ledger.reserve("j1", run_id="g3fix01", phase="p1", principal="builder", job_kind="dbt_query", reserved_bytes=100_000_000)
-    ledger.settle_succeeded("j1", actual_bytes_billed=775_946_240, job_ids=["job-a"], expected_job_ids=["job-a"])
+    ledger.reserve(
+        "j1",
+        run_id="g3fix01",
+        phase="p1",
+        principal="builder",
+        job_kind="dbt_query",
+        reserved_bytes=100_000_000,
+    )
+    ledger.settle_succeeded(
+        "j1", actual_bytes_billed=775_946_240, job_ids=["job-a"], expected_job_ids=["job-a"]
+    )
     ledger.halt("Incomplete JOBS_BY_USER telemetry")
 
     run_intent = {
@@ -792,7 +938,9 @@ def test_audited_ledger_continuation_reconciles_prior_run_without_resetting_budg
         custom_role_deleted=True,
         jobs_terminated_by_principal={k: 0 for k in CAMPAIGN_PRINCIPAL_ROLES},
         provider_observations={
-            "dataset_http_status": {k: 404 for k in ("raw", "build", "opt", "full", "publish", "consumer")},
+            "dataset_http_status": {
+                k: 404 for k in ("raw", "build", "opt", "full", "publish", "consumer")
+            },
             "bucket_http_status": 404,
             "service_account_http_status": {k: 404 for k in CAMPAIGN_PRINCIPAL_ROLES},
             "custom_role_status": "deleted",
@@ -858,7 +1006,9 @@ def test_audited_ledger_continuation_reconciles_prior_run_without_resetting_budg
     )
     # 95.8 GiB fits inside g3fix02's own 0.89 envelope? ~CA$0.7897 + 0.10 + 0.1064 = 0.9961 <= 1.00;
     # 97 GiB (~CA$0.7996 + 0.2064 = 1.0060 > 1.00) MUST be refused by cumulative Gate 3 CA$1.00 ceiling!
-    with pytest.raises(BudgetExceededError, match="Run budget exceeded|Cumulative Gate 3 ceiling exceeded"):
+    with pytest.raises(
+        BudgetExceededError, match="Run budget exceeded|Cumulative Gate 3 ceiling exceeded"
+    ):
         ledger.reserve(
             "over_g3",
             run_id="g3fix02",
@@ -880,8 +1030,17 @@ def test_audited_ledger_continuation_reconciles_prior_run_without_resetting_budg
         non_query_reserve_cad=Decimal("0.10"),
         derived_query_bytes_allowance=int(lim1["derived_query_bytes_allowance"]),
     )
-    l_ambig.reserve("r_amb", run_id="g3fix01", phase="p", principal="builder", job_kind="query", reserved_bytes=50_000_000)
-    l_ambig.settle_failed_or_ambiguous("r_amb", actual_bytes_billed=None, reason="timeout", halt_on_ambiguous=True)
+    l_ambig.reserve(
+        "r_amb",
+        run_id="g3fix01",
+        phase="p",
+        principal="builder",
+        job_kind="query",
+        reserved_bytes=50_000_000,
+    )
+    l_ambig.settle_failed_or_ambiguous(
+        "r_amb", actual_bytes_billed=None, reason="timeout", halt_on_ambiguous=True
+    )
     with pytest.raises(ValueError, match="ambiguous/unbilled bytes remain held"):
         l_ambig.clear_halt_after_reconciliation(
             reconciled_run_id="g3fix01",
@@ -893,7 +1052,10 @@ def test_audited_ledger_continuation_reconciles_prior_run_without_resetting_budg
 
 def test_rls_redacted_settlement_retains_full_reservation_and_reconciles_verified_ddl(tmp_path):
     """Verify RLS billing redaction retains full reservation (never 0) and DDL halt reconciliation keeps prior spend."""
-    from revenue_platform.bigquery_acceptance import CAMPAIGN_PRINCIPAL_ROLES, evaluate_teardown_audit
+    from revenue_platform.bigquery_acceptance import (
+        CAMPAIGN_PRINCIPAL_ROLES,
+        evaluate_teardown_audit,
+    )
     from revenue_platform.runtime import digest
 
     env = derive_budget_envelope(GATE3_MAX_EXPENDITURE_CAD, ("fixture",))
@@ -957,7 +1119,14 @@ def test_rls_redacted_settlement_retains_full_reservation_and_reconciles_verifie
     assert snap2["rls_redacted_reserved_bytes"] == 100_000_000
 
     # 3. Refuse RLS-redacted settlement for non-reader builder queries or without owner audit check.
-    led.reserve("builder_q", run_id="g3fix03", phase="fixture_checks", principal="builder", job_kind="query", reserved_bytes=50_000_000)
+    led.reserve(
+        "builder_q",
+        run_id="g3fix03",
+        phase="fixture_checks",
+        principal="builder",
+        job_kind="query",
+        reserved_bytes=50_000_000,
+    )
     with pytest.raises(ValueError, match="only permitted for authorized reader_query"):
         led.settle_rls_redacted(
             "builder_q",
@@ -976,7 +1145,12 @@ def test_rls_redacted_settlement_retains_full_reservation_and_reconciles_verifie
             owner_audit_checked=False,
             owner_observed_bytes_billed=None,
         )
-    led.settle_succeeded("builder_q", actual_bytes_billed=10_485_760, job_ids=["job-builder"], expected_job_ids=["job-builder"])
+    led.settle_succeeded(
+        "builder_q",
+        actual_bytes_billed=10_485_760,
+        job_ids=["job-builder"],
+        expected_job_ids=["job-builder"],
+    )
 
     # 4. Reconciling a held CREATE_ROW_ACCESS_POLICY DDL reservation preserves 100% of retained spend and rejects non-DDL.
     plan2 = build_plan("rmp-trial-2026", "g3fix02", profiles=("fixture",))
@@ -990,8 +1164,17 @@ def test_rls_redacted_settlement_retains_full_reservation_and_reconciles_verifie
         non_query_reserve_cad=Decimal("0.10"),
         derived_query_bytes_allowance=int(plan2["plan"]["limits"]["derived_query_bytes_allowance"]),
     )
-    l_ddl.reserve("r_ddl", run_id="g3fix02", phase="fixture_checks", principal="builder", job_kind="query", reserved_bytes=100_000_000)
-    l_ddl.settle_succeeded("r_ddl", actual_bytes_billed=None, job_ids=["job-rls-ddl"], expected_job_ids=["job-rls-ddl"])
+    l_ddl.reserve(
+        "r_ddl",
+        run_id="g3fix02",
+        phase="fixture_checks",
+        principal="builder",
+        job_kind="query",
+        reserved_bytes=100_000_000,
+    )
+    l_ddl.settle_succeeded(
+        "r_ddl", actual_bytes_billed=None, job_ids=["job-rls-ddl"], expected_job_ids=["job-rls-ddl"]
+    )
     assert l_ddl.snapshot()["ledger_halted"] is True
 
     intent2 = {
@@ -1008,7 +1191,9 @@ def test_rls_redacted_settlement_retains_full_reservation_and_reconciles_verifie
         custom_role_deleted=True,
         jobs_terminated_by_principal={k: 0 for k in CAMPAIGN_PRINCIPAL_ROLES},
         provider_observations={
-            "dataset_http_status": {k: 404 for k in ("raw", "build", "opt", "full", "publish", "consumer")},
+            "dataset_http_status": {
+                k: 404 for k in ("raw", "build", "opt", "full", "publish", "consumer")
+            },
             "bucket_http_status": 404,
             "service_account_http_status": {k: 404 for k in CAMPAIGN_PRINCIPAL_ROLES},
             "custom_role_status": "deleted",

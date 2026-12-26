@@ -11,6 +11,7 @@ jobs:
     env:
       DBT_SEND_ANONYMOUS_USAGE_STATS: 'false'
       RMP_DUCKDB_THREADS: '1'
+      RMP_REQUIRE_DBT_BIGQUERY: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

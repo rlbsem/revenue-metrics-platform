@@ -102,7 +102,7 @@
     "stress/jobs-telemetry.json": "28a407efe2da041bcf058a8d37af654e2f8518c80536b3d40662f49c363cdd57",
     "stress/teardown-audit.json": "830c5f4932282a8084f9983dc26c85c8fe9f783f2ee9ff9cd341999865b06a09"
   },
-  "expenditure_accounting_disclaimer": "Confirmed provider billed query bytes (from BigQuery INFORMATION_SCHEMA.JOBS_BY_USER) are reported separately from conservative retained reservations (BigQuery RLS billing-redacted reader queries and the g3fix02 held Row-Access Policy DDL reservation) and non-query storage reserves. List prices use US$6.25/TiB and 1.45 CAD/USD before Always Free allowances (1 TiB/mo query, 10 GiB BQ storage, 5 GiB GCS). Owner BigQuery jobs.get inspection is explicitly distinct from Cloud Audit Logs.",
+  "expenditure_accounting_disclaimer": "Four distinct expenditure concepts are separated throughout: (1) confirmed provider billed bytes from BigQuery INFORMATION_SCHEMA.JOBS_BY_USER; (2) estimated pre-Free-Tier list-price equivalents computed at US$6.25/TiB and 1.45 CAD/USD before Google Cloud Always Free allowances (1 TiB/mo query, 10 GiB BQ storage, 5 GiB GCS); (3) conservative expenditure reservations retained in the campaign ledger (BigQuery RLS billing-redacted reader reservations, the g3fix02 held Row-Access Policy DDL reservation, and non-query storage reserves); and (4) actual invoiced Google Cloud Billing charges, which are NOT reported here and settle asynchronously after Always Free allowances and real FX rates. Owner BigQuery jobs.get metadata inspection is explicitly distinct from Cloud Audit Logs.",
   "free_trial_policy": "unupgraded_gcp_free_trial_welcome_credits_only",
   "passed_acceptance_runs": {
     "enterprise": {
@@ -299,7 +299,10 @@
       },
       "row_counts": {
         "fct_opportunity_daily": 12470664,
-        "mart_pipeline": 5395893
+        "mart_pipeline": 5395893,
+        "source_rows_initial": 2433653,
+        "source_rows_late": 901,
+        "source_rows_total": 2434554
       },
       "run_id": "g4ent02",
       "teardown_audit_sha256": "0e485ce4ec9c4e0626e920010ef4eb2e9433b90c94eda3507ae0e56a471ef17e",
@@ -691,7 +694,10 @@
       },
       "row_counts": {
         "fct_opportunity_daily": 37375442,
-        "mart_pipeline": 16188545
+        "mart_pipeline": 16188545,
+        "source_rows_initial": 7287021,
+        "source_rows_late": 2713,
+        "source_rows_total": 7289734
       },
       "run_id": "g4str02",
       "teardown_audit_sha256": "4eaed73fa42635eb63c8e642cef89d9998b189f5b5e52775cfb9134934957ae5",
@@ -773,5 +779,10 @@
   ],
   "region": "us-central1",
   "schema_version": 1,
+  "source_revision_provenance": {
+    "enterprise_g4ent02_and_stress_g4str02": "Executed on the subsequent exact-cent DuckDB oracle verifier revision (bigquery_acceptance.py + verify_bigquery.py; plan_sha256 a96d6be673873214ac2448c041b9f1a6e84d9dfca11bfb9b36179e3f9d662008 and 1da2e332d05e8b1556dbaa356a43193a0cdc51782a74c03c6d444e54d20b4faf), sharing identical execution-time source_sha256 hashes.",
+    "fixture_g3fix03": "Executed on the initial validated Gate 3 verifier snapshot (plan_sha256 915c5d1f6d37ccb168d85cfcb1cd3e68b3fc752c45ff8e5b61e7e6d4408eb4cd) prior to the g4ent01 DuckDB DOUBLE finding; all 24 Fixture metrics matched DuckDB directly.",
+    "post_execution_publication_updates": "Subsequent Ruff formatting, requirements-bigquery.lock dependency resolution, offline adapter-test fallback, and documentation/manifest updates did not modify model SQL or re-execute cloud benchmarks; each archived acceptance bundle retains its original execution-time plan_sha256 and source_sha256 untouched."
+  },
   "synthetic_data_disclaimer": "All commercial metrics (including $754.39M Enterprise ARR and $2.26B Stress ARR) are synthetic US-dollar test magnitudes generated deterministically from seeded profiles, distinct from real cloud billing figures (expressed in conservative CAD)."
 }

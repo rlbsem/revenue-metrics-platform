@@ -3,8 +3,13 @@
 Executed natively on Google Cloud BigQuery (`us-central1`, un-upgraded Free Trial welcome credits only) on December 26, 2026. All three profiles—**Fixture (`g3fix03`)**, **Enterprise (`g4ent02`, 12.47M fact rows)**, and **Stress (`g4str02`, 37.38M fact rows)**—passed end-to-end financial parity, incremental reconciliation, idempotent replay, partition/clustering pruning, Authorized View + Row-Level Security enforcement, complete provider job telemetry reconciliation, and independently verified zero-residual 404 teardown.
 
 > **Important distinctions:**
-> - **Synthetic USD commercial figures vs. real cloud spend:** All commercial metrics (e.g., USD $754.39M Enterprise ARR, USD $2.26B Stress ARR) are deterministic synthetic test magnitudes, completely separate from actual Google Cloud expenditure (reported in conservative CAD).
-> - **Confirmed billed bytes vs. conservative reservations:** BigQuery confirmed query billing (`INFORMATION_SCHEMA.JOBS_BY_USER`) is reported separately from conservative retained reservations (BigQuery RLS billing-redacted authorized reader queries and one held `g3fix02` Row-Access Policy DDL reservation) and non-query storage reserves (accounting for 48h time travel + 7d fail-safe = 9-day physical retention and 0s GCS soft-delete, before Always Free allowances). Owner BigQuery `jobs.get` metadata inspection is explicitly distinct from Cloud Audit Logs.
+> - **Synthetic USD commercial figures vs. cloud cost accounting:** All commercial metrics (e.g., USD $754.39M Enterprise ARR, USD $2.26B Stress ARR) are deterministic synthetic test magnitudes, completely separate from Google Cloud expenditure figures (expressed in conservative CAD).
+> - **Four distinct expenditure figures:**
+>   1. **Confirmed provider billed bytes:** Exact bytes reported by BigQuery `INFORMATION_SCHEMA.JOBS_BY_USER` (`182,733,242,368 B` across all 6 runs).
+>   2. **Estimated pre-Free-Tier list-price equivalents:** Conservative mathematical conversion of confirmed billed bytes (`US$6.25/TiB`, `1.45 CAD/USD`, `CA$1.5061` cumulative query equivalent) and 9-day storage estimates (`CA$0.2885`) **before** Google Cloud Always Free allowances (1 TiB/mo query, 10 GiB BigQuery storage, 5 GiB GCS storage).
+>   3. **Conservative expenditure reservations:** Pre-authorized safety reserves retained in the campaign ledger—BigQuery RLS billing-redacted reader query reservations (`50.20 GB` / `CA$0.4138`), one held `g3fix02` Row-Access Policy DDL reservation (`100 MB` / `CA$0.0008`), and non-query storage reserves (`CA$2.2500`)—yielding **CA$4.1707** total conservative ledger exposure vs. the **CA$15.00** campaign ceiling.
+>   4. **Actual invoiced charges:** Not reported here; final Google Cloud Billing invoice and Free Trial credit settlement occur asynchronously outside BigQuery job metadata after applying Always Free allowances and real exchange rates. Owner BigQuery `jobs.get` metadata inspection is explicitly distinct from Cloud Audit Logs.
+> - **Historical source-revision distinction:** Gate 3 Fixture acceptance (`g3fix03`, plan SHA-256 `915c5d1f...`) executed against the initial validated verifier snapshot prior to the `g4ent01` DuckDB `DOUBLE` finding (all 24 Fixture metrics matched directly without float drift). Gate 4A Enterprise (`g4ent02`, plan SHA-256 `a96d6be6...`) and Gate 4B Stress (`g4str02`, plan SHA-256 `1da2e332...`) executed against the subsequent exact-cent DuckDB oracle verifier revision (`bigquery_acceptance.py` + `verify_bigquery.py`). Post-execution publication-only updates (Ruff formatting, `requirements-bigquery.lock` dependency resolution, offline adapter-test fallback, and documentation/manifest updates) did not alter model SQL or re-execute cloud runs; each archived bundle preserves its exact execution-time `plan_sha256` and `source_sha256` untouched.
 > - **Prior failed attempts preserved transparently:** Three earlier fail-closed attempts (`g3fix01`, `g3fix02`, `g4ent01`) are preserved in [prior-failed-attempts/](prior-failed-attempts/g3fix01/teardown-audit.json) and retained in full inside the cumulative campaign ledger. They are **not** presented as passed acceptance.
 > - **Historical preservation:** Original DuckDB (`dbt/`), Snowflake (`docs/evidence/snowflake/`), and local performance (`docs/evidence/performance/`) implementations and archived evidence remain byte-for-byte unchanged.
 
@@ -39,7 +44,7 @@ At Enterprise and Stress monetary magnitudes, untouched DuckDB's `mart_metric_va
 
 ## 2. Enterprise vs. Stress Measured Native BigQuery Performance
 
-Across a **3.00×** data increase (`60,000 → 180,000` accounts; `12.47M → 37.38M` `fct_opportunity_daily` rows; `5.40M → 16.19M` `mart_pipeline` rows; `901 → 2,713` late correction rows):
+Across a **3.00×** data increase (`60,000 → 180,000` accounts; `2,434,554 → 7,289,734` total source rows including `901 → 2,713` late correction rows; `12.47M → 37.38M` `fct_opportunity_daily` rows; `5.40M → 16.19M` `mart_pipeline` rows):
 
 ### A. Build Latency & Billed Bytes (6 dbt Builds per Tier, `dbt_threads = 1`)
 
@@ -67,20 +72,20 @@ Across a **3.00×** data increase (`60,000 → 180,000` accounts; `12.47M → 37
 
 ## 3. Cumulative Campaign Expenditure Accounting (Unchanged CA$15.00 Ceiling)
 
-All 6 runs (3 passed + 3 prior failed attempts) share ONE authoritative project-scoped ledger (`within_budget: true`, `ledger_halted: false`, `active_reservations: {}`). Prices use conservative list rates (**US$6.25/TiB**, **1.45 CAD/USD**) **before** Always Free allowances.
+All 6 runs (3 passed + 3 prior failed attempts) share ONE authoritative project-scoped ledger (`within_budget: true`, `ledger_halted: false`, `active_reservations: {}`). Dollar figures below are **estimated pre-Free-Tier list-price equivalents** (`US$6.25/TiB`, `1.45 CAD/USD`, before Always Free allowances) and **conservative expenditure reservations**—not actual invoiced Google Cloud Billing charges.
 
-| Run ID | Profile & Outcome | Confirmed Billed Query Bytes / CAD | Conservative RLS-Redacted / Held Bytes / CAD | Non-Query Reserve (Actual Est.) | Total Ledger Exposure |
+| Run ID | Profile & Outcome | Confirmed Provider Billed Bytes (Pre-Free-Tier List-Price Equiv.) | Conservative RLS-Redacted / Held Reservations | Non-Query Reserve (Est. 9d List-Price Equiv.) | Total Conservative Ledger Exposure |
 |---|---|---:|---:|---:|---:|
-| `g3fix01` | Fixture — **FAILED** (telemetry lag) | `775,946,240 B` / `CA$0.0064` | `0 B` / `CA$0.0000` | `CA$0.10` (`CA$0.0000`) | `CA$0.1064` |
-| `g3fix02` | Fixture — **FAILED** (RLS DDL metadata) | `6,952,058,880 B` / `CA$0.0573` | `100,000,000 B` held / `CA$0.0008` | `CA$0.10` (`CA$0.0000`) | `CA$0.1581` |
-| `g3fix03` | Fixture — **PASSED** (Gate 3) | `7,077,888,000 B` / `CA$0.0583` | `200,000,000 B` RLS / `CA$0.0016` | `CA$0.10` (`CA$0.0004`) | `CA$0.1600` |
-| `g4ent01` | Enterprise — **FAILED** (DuckDB `DOUBLE` oracle) | `34,880,880,640 B` / `CA$0.2875` | `10,000,000,000 B` RLS / `CA$0.0824` | `CA$0.45` (`CA$0.0568`) | `CA$0.8199` |
-| `g4ent02` | Enterprise — **PASSED** (Gate 4A) | `34,939,600,896 B` / `CA$0.2880` | `10,000,000,000 B` RLS / `CA$0.0824` | `CA$0.45` (`CA$0.0568`) | `CA$0.8204` |
-| `g4str02` | Stress — **PASSED** (Gate 4B) | `98,106,867,712 B` / `CA$0.8086` | `30,000,000,000 B` RLS / `CA$0.2473` | `CA$1.05` (`CA$0.1745`) | `CA$2.1059` |
-| **Campaign Total** | **3 PASSED · 3 prior FAILED preserved** | **`182,733,242,368 B` / `CA$1.5061`** | **`50,300,000,000 B` / `CA$0.4146`** | **`CA$2.25` (`CA$0.2885`)** | **`CA$4.1707` / `CA$15.00`** |
+| `g3fix01` | Fixture — **FAILED** (telemetry lag) | `775,946,240 B` (`CA$0.0064`) | `0 B` (`CA$0.0000`) | `CA$0.10` (`CA$0.0000`) | `CA$0.1064` |
+| `g3fix02` | Fixture — **FAILED** (RLS DDL metadata) | `6,952,058,880 B` (`CA$0.0573`) | `100,000,000 B` held (`CA$0.0008`) | `CA$0.10` (`CA$0.0000`) | `CA$0.1581` |
+| `g3fix03` | Fixture — **PASSED** (Gate 3) | `7,077,888,000 B` (`CA$0.0583`) | `200,000,000 B` RLS (`CA$0.0016`) | `CA$0.10` (`CA$0.0004`) | `CA$0.1600` |
+| `g4ent01` | Enterprise — **FAILED** (DuckDB `DOUBLE` oracle) | `34,880,880,640 B` (`CA$0.2875`) | `10,000,000,000 B` RLS (`CA$0.0824`) | `CA$0.45` (`CA$0.0568`) | `CA$0.8199` |
+| `g4ent02` | Enterprise — **PASSED** (Gate 4A) | `34,939,600,896 B` (`CA$0.2880`) | `10,000,000,000 B` RLS (`CA$0.0824`) | `CA$0.45` (`CA$0.0568`) | `CA$0.8204` |
+| `g4str02` | Stress — **PASSED** (Gate 4B) | `98,106,867,712 B` (`CA$0.8086`) | `30,000,000,000 B` RLS (`CA$0.2473`) | `CA$1.05` (`CA$0.1745`) | `CA$2.1059` |
+| **Campaign Total** | **3 PASSED · 3 prior FAILED preserved** | **`182,733,242,368 B` (`CA$1.5061`)** | **`50,300,000,000 B` (`CA$0.4146`)** | **`CA$2.25` (`CA$0.2885`)** | **`CA$4.1707` / `CA$15.00`** |
 
-- **Gate 3 Cumulative Exposure (`g3fix01`–`g3fix03`):** `CA$0.4245` / `CA$1.00` ceiling.
-- **Total Campaign Exposure (`6` runs):** `CA$4.1707` / `CA$15.00` ceiling (**27.8%** used; **CA$10.8293** remaining). Actual pre-Free-Tier confirmed query + 9-day storage spend across all 6 runs was **CA$1.7946**.
+- **Gate 3 Conservative Ledger Exposure (`g3fix01`–`g3fix03`):** `CA$0.4245` / `CA$1.00` ceiling.
+- **Total Campaign Conservative Ledger Exposure (`6` runs):** `CA$4.1707` / `CA$15.00` ceiling (**27.8%** used; **CA$10.8293** remaining). Combined pre-Free-Tier list-price equivalent across confirmed query bytes (`CA$1.5061`) and estimated 9-day storage (`CA$0.2885`) is **CA$1.7946**; actual invoiced charges are not reported here.
 
 ---
 

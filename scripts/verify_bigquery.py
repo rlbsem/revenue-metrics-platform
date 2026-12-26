@@ -84,7 +84,9 @@ def cmd_plan(args: argparse.Namespace) -> int:
                 "gate": envelope["plan"]["gate"],
                 "profiles": envelope["plan"]["profiles"],
                 "approved_budget_cad": envelope["plan"]["limits"]["approved_budget_cad"],
-                "derived_query_bytes_allowance": envelope["plan"]["limits"]["derived_query_bytes_allowance"],
+                "derived_query_bytes_allowance": envelope["plan"]["limits"][
+                    "derived_query_bytes_allowance"
+                ],
                 "cloud_calls_made": 0,
             }
         )
@@ -172,7 +174,10 @@ def _collect_user_telemetry(
             result = list(job.result(retry=None))
             billed = int(job.total_bytes_billed) if job.total_bytes_billed is not None else None
             ledger.settle_succeeded(
-                res_id, actual_bytes_billed=billed, job_ids=[job.job_id], expected_job_ids=[job.job_id]
+                res_id,
+                actual_bytes_billed=billed,
+                job_ids=[job.job_id],
+                expected_job_ids=[job.job_id],
             )
             for r in result:
                 norm = normalize_bigquery_row(dict(r.items()))
@@ -202,7 +207,11 @@ def _collect_user_telemetry(
                     }
                 )
         except BaseException as err:
-            billed = int(job.total_bytes_billed) if (job is not None and job.total_bytes_billed is not None) else None
+            billed = (
+                int(job.total_bytes_billed)
+                if (job is not None and job.total_bytes_billed is not None)
+                else None
+            )
             ledger.settle_failed_or_ambiguous(
                 res_id,
                 actual_bytes_billed=billed,
@@ -213,7 +222,9 @@ def _collect_user_telemetry(
     return list(rows_by_id.values())
 
 
-def extract_verified_rls_ddl_evidence(job: Any, *, expected_table_id: str = "published_metric_values") -> dict[str, Any] | None:
+def extract_verified_rls_ddl_evidence(
+    job: Any, *, expected_table_id: str = "published_metric_values"
+) -> dict[str, Any] | None:
     """Return verified metadata-only Row-Access Policy DDL proof, or None if ANY positive invariant fails.
 
     Never infers zero expenditure solely from billingTier=0 or missing total_bytes_billed.
@@ -280,7 +291,9 @@ def settle_authorized_reader_query(
        conservative expenditure exposure (NEVER inferring zero bytes).
     """
     jid = str(getattr(reader_job, "job_id", "") or "").strip()
-    billed = int(reader_job.total_bytes_billed) if reader_job.total_bytes_billed is not None else None
+    billed = (
+        int(reader_job.total_bytes_billed) if reader_job.total_bytes_billed is not None else None
+    )
     if billed is not None:
         rec = ledger.settle_succeeded(
             reservation_id, actual_bytes_billed=billed, job_ids=[jid], expected_job_ids=[jid]
@@ -288,17 +301,28 @@ def settle_authorized_reader_query(
         return {"rls_redacted": False, "ledger_record": rec, "job_id": jid}
 
     owner_job = owner_bq_client.get_job(jid, location=location)
-    owner_billed = int(owner_job.total_bytes_billed) if owner_job.total_bytes_billed is not None else None
+    owner_billed = (
+        int(owner_job.total_bytes_billed) if owner_job.total_bytes_billed is not None else None
+    )
     if owner_billed is not None:
         rec = ledger.settle_succeeded(
             reservation_id, actual_bytes_billed=owner_billed, job_ids=[jid], expected_job_ids=[jid]
         )
-        return {"rls_redacted": False, "owner_attributed": True, "ledger_record": rec, "job_id": jid}
+        return {
+            "rls_redacted": False,
+            "owner_attributed": True,
+            "ledger_record": rec,
+            "job_id": jid,
+        }
 
     owner_labels = getattr(owner_job, "labels", None) or {}
     owner_state = str(getattr(owner_job, "state", "") or "").upper()
     owner_err = getattr(owner_job, "error_result", None)
-    stmt = str(getattr(owner_job, "statement_type", None) or getattr(reader_job, "statement_type", None) or "").upper()
+    stmt = str(
+        getattr(owner_job, "statement_type", None)
+        or getattr(reader_job, "statement_type", None)
+        or ""
+    ).upper()
     if (
         owner_state != "DONE"
         or owner_err is not None
@@ -617,8 +641,12 @@ def _run_bq_dbt(
 
     billed = sum(int(j["total_bytes_billed"]) for j in phase_jobs)
     provider_ids = sorted({str(j["job_id"]) for j in phase_jobs if j.get("job_id")})
-    if not set(summary["dbt_job_ids"]).issubset(guard_ids) or not guard_ids.issubset(set(provider_ids)):
-        ledger.halt(f"Job inventory mismatch between dbt run_results, submission guard, and provider in {phase_name}")
+    if not set(summary["dbt_job_ids"]).issubset(guard_ids) or not guard_ids.issubset(
+        set(provider_ids)
+    ):
+        ledger.halt(
+            f"Job inventory mismatch between dbt run_results, submission guard, and provider in {phase_name}"
+        )
         raise RuntimeError(f"Job inventory mismatch in dbt phase {phase_name}")
 
     return {
@@ -636,11 +664,15 @@ def cmd_execute(args: argparse.Namespace) -> int:
     plan = verify_plan_for_execution(envelope, args.approved_sha256)
     profiles = plan["profiles"]
     if "enterprise" in profiles and not args.approve_enterprise:
-        raise PermissionError("Enterprise BigQuery execution requires explicit --approve-enterprise")
+        raise PermissionError(
+            "Enterprise BigQuery execution requires explicit --approve-enterprise"
+        )
     if "stress" in profiles and not args.approve_stress:
         raise PermissionError("Stress BigQuery execution requires explicit --approve-stress")
     if not args.preflight_report:
-        raise PermissionError("Live execution requires a passing, plan-bound --preflight-report JSON")
+        raise PermissionError(
+            "Live execution requires a passing, plan-bound --preflight-report JSON"
+        )
     preflight = json.loads(Path(args.preflight_report).read_text(encoding="utf-8"))
     verify_preflight_binding(preflight, envelope)
 
@@ -666,7 +698,9 @@ def cmd_execute(args: argparse.Namespace) -> int:
     # Workstream 1: ONE authoritative project-scoped campaign ledger (no CLI override allowed).
     ledger_path = authoritative_campaign_ledger_path(project)
     if out_dir.resolve() in ledger_path.resolve().parents:
-        raise ValueError("Authoritative campaign ledger must reside outside per-run output directory")
+        raise ValueError(
+            "Authoritative campaign ledger must reside outside per-run output directory"
+        )
     ledger = ExpenditureLedger(
         ledger_path,
         project_id=project,
@@ -727,7 +761,13 @@ def cmd_execute(args: argparse.Namespace) -> int:
         run_intent["recorded_job_ids"] = sorted(set(recorded_job_ids))
         _persist_run_intent(intent_path, run_intent)
 
-    def make_runner(client: Any, role: str, max_bytes: int, phase_tag: str, non_query_sink: list[dict[str, Any]] | None = None):
+    def make_runner(
+        client: Any,
+        role: str,
+        max_bytes: int,
+        phase_tag: str,
+        non_query_sink: list[dict[str, Any]] | None = None,
+    ):
         def _run(sql: str):
             nonlocal seq
             seq += 1
@@ -753,7 +793,9 @@ def cmd_execute(args: argparse.Namespace) -> int:
                 result = list(job.result(retry=None))
                 billed = int(job.total_bytes_billed) if job.total_bytes_billed is not None else None
                 if billed is None:
-                    ddl_proof = extract_verified_rls_ddl_evidence(job, expected_table_id="published_metric_values")
+                    ddl_proof = extract_verified_rls_ddl_evidence(
+                        job, expected_table_id="published_metric_values"
+                    )
                     if ddl_proof is not None:
                         billed = 0
                         if non_query_sink is not None:
@@ -770,11 +812,18 @@ def cmd_execute(args: argparse.Namespace) -> int:
                                 }
                             )
                 ledger.settle_succeeded(
-                    res_id, actual_bytes_billed=billed, job_ids=[job.job_id], expected_job_ids=[job.job_id]
+                    res_id,
+                    actual_bytes_billed=billed,
+                    job_ids=[job.job_id],
+                    expected_job_ids=[job.job_id],
                 )
                 return [tuple(row.values()) for row in result]
             except BaseException as err:
-                billed = int(job.total_bytes_billed) if (job is not None and job.total_bytes_billed is not None) else None
+                billed = (
+                    int(job.total_bytes_billed)
+                    if (job is not None and job.total_bytes_billed is not None)
+                    else None
+                )
                 ledger.settle_failed_or_ambiguous(
                     res_id,
                     actual_bytes_billed=billed,
@@ -847,37 +896,79 @@ def cmd_execute(args: argparse.Namespace) -> int:
 
             gcs_gib = Decimal(staged_bytes_total) / Decimal(1024**3)
             gcs_cad = (
-                gcs_gib / Decimal("30") * US_CENTRAL1_GCS_STORAGE_USD_PER_GIB_MONTH * CONSERVATIVE_CAD_PER_USD
+                gcs_gib
+                / Decimal("30")
+                * US_CENTRAL1_GCS_STORAGE_USD_PER_GIB_MONTH
+                * CONSERVATIVE_CAD_PER_USD
             ).quantize(Decimal("0.0001"))
             ledger.record_non_query_charge(
-                run_id=run_id, category="gcs_staging", charge_cad=gcs_cad, detail=f"{profile}:{staged_bytes_total}B"
+                run_id=run_id,
+                category="gcs_staging",
+                charge_cad=gcs_cad,
+                detail=f"{profile}:{staged_bytes_total}B",
             )
 
-            builder_run = make_runner(builder_bq, "builder", max_bytes, f"{profile}_checks", non_query_operations)
-            scenario_res = validate_bigquery_scenario(builder_run, project, datasets["raw"]) if profile != "fixture" else {}
+            builder_run = make_runner(
+                builder_bq, "builder", max_bytes, f"{profile}_checks", non_query_operations
+            )
+            scenario_res = (
+                validate_bigquery_scenario(builder_run, project, datasets["raw"])
+                if profile != "fixture"
+                else {}
+            )
 
             dbt_builds = {}
             dbt_builds["arm_a_initial"] = _run_bq_dbt(
                 p_dir / "arm_a_initial",
-                project=project, raw_dataset=datasets["raw"], target_dataset=datasets["build"],
-                location=location, impersonate_sa=sas["builder"], max_bytes_billed=max_bytes,
-                run_id=run_id, phase_name=f"{profile}_arm_a_initial", ledger=ledger,
-                builder_client=builder_bq, record_job=record_job, labels=labels, threads=threads,
-                full_refresh=True, optimize_layout=False,
+                project=project,
+                raw_dataset=datasets["raw"],
+                target_dataset=datasets["build"],
+                location=location,
+                impersonate_sa=sas["builder"],
+                max_bytes_billed=max_bytes,
+                run_id=run_id,
+                phase_name=f"{profile}_arm_a_initial",
+                ledger=ledger,
+                builder_client=builder_bq,
+                record_job=record_job,
+                labels=labels,
+                threads=threads,
+                full_refresh=True,
+                optimize_layout=False,
             )
             dbt_builds["arm_b_initial"] = _run_bq_dbt(
                 p_dir / "arm_b_initial",
-                project=project, raw_dataset=datasets["raw"], target_dataset=datasets["opt"],
-                location=location, impersonate_sa=sas["builder"], max_bytes_billed=max_bytes,
-                run_id=run_id, phase_name=f"{profile}_arm_b_initial", ledger=ledger,
-                builder_client=builder_bq, record_job=record_job, labels=labels, threads=threads,
-                full_refresh=True, optimize_layout=True, selective_pipeline=True, prior_ingest_seq=0,
+                project=project,
+                raw_dataset=datasets["raw"],
+                target_dataset=datasets["opt"],
+                location=location,
+                impersonate_sa=sas["builder"],
+                max_bytes_billed=max_bytes,
+                run_id=run_id,
+                phase_name=f"{profile}_arm_b_initial",
+                ledger=ledger,
+                builder_client=builder_bq,
+                record_job=record_job,
+                labels=labels,
+                threads=threads,
+                full_refresh=True,
+                optimize_layout=True,
+                selective_pipeline=True,
+                prior_ingest_seq=0,
             )
 
             keys_arm_a = f"`{project}.{datasets['build']}._rmp_opportunity_keys`"
             keys_arm_b = f"`{project}.{datasets['opt']}._rmp_opportunity_keys`"
-            builder_run(build_opportunity_keys_checkpoint_sql(project, datasets["build"], "_rmp_opportunity_keys"))
-            builder_run(build_opportunity_keys_checkpoint_sql(project, datasets["opt"], "_rmp_opportunity_keys"))
+            builder_run(
+                build_opportunity_keys_checkpoint_sql(
+                    project, datasets["build"], "_rmp_opportunity_keys"
+                )
+            )
+            builder_run(
+                build_opportunity_keys_checkpoint_sql(
+                    project, datasets["opt"], "_rmp_opportunity_keys"
+                )
+            )
 
             late_csv = source_dir / "late_opportunity_events.csv"
             late_blob = f"{profile}/late_opportunity_events.csv"
@@ -923,63 +1014,132 @@ def cmd_execute(args: argparse.Namespace) -> int:
 
             dbt_builds["arm_a_incremental"] = _run_bq_dbt(
                 p_dir / "arm_a_incremental",
-                project=project, raw_dataset=datasets["raw"], target_dataset=datasets["build"],
-                location=location, impersonate_sa=sas["builder"], max_bytes_billed=max_bytes,
-                run_id=run_id, phase_name=f"{profile}_arm_a_incremental", ledger=ledger,
-                builder_client=builder_bq, record_job=record_job, labels=labels, threads=threads,
-                optimize_layout=False, keys_table=keys_arm_a,
+                project=project,
+                raw_dataset=datasets["raw"],
+                target_dataset=datasets["build"],
+                location=location,
+                impersonate_sa=sas["builder"],
+                max_bytes_billed=max_bytes,
+                run_id=run_id,
+                phase_name=f"{profile}_arm_a_incremental",
+                ledger=ledger,
+                builder_client=builder_bq,
+                record_job=record_job,
+                labels=labels,
+                threads=threads,
+                optimize_layout=False,
+                keys_table=keys_arm_a,
             )
             dbt_builds["arm_b_incremental"] = _run_bq_dbt(
                 p_dir / "arm_b_incremental",
-                project=project, raw_dataset=datasets["raw"], target_dataset=datasets["opt"],
-                location=location, impersonate_sa=sas["builder"], max_bytes_billed=max_bytes,
-                run_id=run_id, phase_name=f"{profile}_arm_b_incremental", ledger=ledger,
-                builder_client=builder_bq, record_job=record_job, labels=labels, threads=threads,
-                optimize_layout=True, selective_pipeline=True, prior_ingest_seq=1, keys_table=keys_arm_b,
+                project=project,
+                raw_dataset=datasets["raw"],
+                target_dataset=datasets["opt"],
+                location=location,
+                impersonate_sa=sas["builder"],
+                max_bytes_billed=max_bytes,
+                run_id=run_id,
+                phase_name=f"{profile}_arm_b_incremental",
+                ledger=ledger,
+                builder_client=builder_bq,
+                record_job=record_job,
+                labels=labels,
+                threads=threads,
+                optimize_layout=True,
+                selective_pipeline=True,
+                prior_ingest_seq=1,
+                keys_table=keys_arm_b,
             )
-            builder_run(build_opportunity_keys_checkpoint_sql(project, datasets["opt"], "_rmp_opportunity_keys"))
+            builder_run(
+                build_opportunity_keys_checkpoint_sql(
+                    project, datasets["opt"], "_rmp_opportunity_keys"
+                )
+            )
             dbt_builds["arm_b_replay"] = _run_bq_dbt(
                 p_dir / "arm_b_replay",
-                project=project, raw_dataset=datasets["raw"], target_dataset=datasets["opt"],
-                location=location, impersonate_sa=sas["builder"], max_bytes_billed=max_bytes,
-                run_id=run_id, phase_name=f"{profile}_arm_b_replay", ledger=ledger,
-                builder_client=builder_bq, record_job=record_job, labels=labels, threads=threads,
-                optimize_layout=True, selective_pipeline=True, prior_ingest_seq=2, keys_table=keys_arm_b,
+                project=project,
+                raw_dataset=datasets["raw"],
+                target_dataset=datasets["opt"],
+                location=location,
+                impersonate_sa=sas["builder"],
+                max_bytes_billed=max_bytes,
+                run_id=run_id,
+                phase_name=f"{profile}_arm_b_replay",
+                ledger=ledger,
+                builder_client=builder_bq,
+                record_job=record_job,
+                labels=labels,
+                threads=threads,
+                optimize_layout=True,
+                selective_pipeline=True,
+                prior_ingest_seq=2,
+                keys_table=keys_arm_b,
             )
             dbt_builds["independent_full"] = _run_bq_dbt(
                 p_dir / "independent_full",
-                project=project, raw_dataset=datasets["raw"], target_dataset=datasets["full"],
-                location=location, impersonate_sa=sas["builder"], max_bytes_billed=max_bytes,
-                run_id=run_id, phase_name=f"{profile}_independent_full", ledger=ledger,
-                builder_client=builder_bq, record_job=record_job, labels=labels, threads=threads,
-                full_refresh=True, optimize_layout=False,
+                project=project,
+                raw_dataset=datasets["raw"],
+                target_dataset=datasets["full"],
+                location=location,
+                impersonate_sa=sas["builder"],
+                max_bytes_billed=max_bytes,
+                run_id=run_id,
+                phase_name=f"{profile}_independent_full",
+                ledger=ledger,
+                builder_client=builder_bq,
+                record_job=record_job,
+                labels=labels,
+                threads=threads,
+                full_refresh=True,
+                optimize_layout=False,
             )
             for b in dbt_builds.values():
                 for jid in (*b["dbt_job_ids"], *b["provider_job_ids"]):
                     record_job(jid)
 
-            arm_a_parity = compare_model_multisets(builder_run, project, datasets["build"], datasets["full"], MODELS)
-            arm_b_parity = compare_model_multisets(builder_run, project, datasets["opt"], datasets["full"], MODELS)
+            arm_a_parity = compare_model_multisets(
+                builder_run, project, datasets["build"], datasets["full"], MODELS
+            )
+            arm_b_parity = compare_model_multisets(
+                builder_run, project, datasets["opt"], datasets["full"], MODELS
+            )
 
             pub_stmts = build_consumer_publication_statements(
-                project, datasets["opt"], datasets["publish"],
-                regional_sa=sas["regional_reader"], exec_sa=sas["exec_reader"], regional_value=res["regional_rls_value"],
+                project,
+                datasets["opt"],
+                datasets["publish"],
+                regional_sa=sas["regional_reader"],
+                exec_sa=sas["exec_reader"],
+                regional_value=res["regional_rls_value"],
             )
             for stmt in pub_stmts.values():
                 builder_run(stmt)
 
-            peak_bq_gib = Decimal("0.05") if profile == "fixture" else (Decimal("6.5") if profile == "enterprise" else Decimal("20.0"))
+            peak_bq_gib = (
+                Decimal("0.05")
+                if profile == "fixture"
+                else (Decimal("6.5") if profile == "enterprise" else Decimal("20.0"))
+            )
             bq_storage_cad = (
-                peak_bq_gib * BQ_TOTAL_RETENTION_DAYS / Decimal("30")
-                * US_CENTRAL1_BQ_STORAGE_USD_PER_GIB_MONTH * CONSERVATIVE_CAD_PER_USD
+                peak_bq_gib
+                * BQ_TOTAL_RETENTION_DAYS
+                / Decimal("30")
+                * US_CENTRAL1_BQ_STORAGE_USD_PER_GIB_MONTH
+                * CONSERVATIVE_CAD_PER_USD
             ).quantize(Decimal("0.0001"))
             ledger.record_non_query_charge(
-                run_id=run_id, category="bq_9d_storage_retention", charge_cad=bq_storage_cad, detail=f"{profile}:{peak_bq_gib}GiB*9d"
+                run_id=run_id,
+                category="bq_9d_storage_retention",
+                charge_cad=bq_storage_cad,
+                detail=f"{profile}:{peak_bq_gib}GiB*9d",
             )
 
             sample_acct = "A1" if profile == "fixture" else "A000200"
             pruning: dict[str, dict[str, Any]] = {}
-            for arm_name, ds in (("unoptimized", datasets["build"]), ("optimized", datasets["opt"])):
+            for arm_name, ds in (
+                ("unoptimized", datasets["build"]),
+                ("optimized", datasets["opt"]),
+            ):
                 pruning[arm_name] = {}
                 for probe_name, sql in build_pruning_probes(project, ds, sample_acct).items():
                     seq += 1
@@ -996,7 +1156,9 @@ def cmd_execute(args: argparse.Namespace) -> int:
                     j = builder_bq.query(
                         sql,
                         job_config=bigquery.QueryJobConfig(
-                            use_query_cache=False, maximum_bytes_billed=max_bytes, labels={**labels, "phase": f"{profile}_pruning"}
+                            use_query_cache=False,
+                            maximum_bytes_billed=max_bytes,
+                            labels={**labels, "phase": f"{profile}_pruning"},
                         ),
                         retry=None,
                         job_retry=None,
@@ -1004,7 +1166,12 @@ def cmd_execute(args: argparse.Namespace) -> int:
                     record_job(j.job_id)
                     rows = list(j.result(retry=None))
                     billed = int(j.total_bytes_billed) if j.total_bytes_billed is not None else None
-                    ledger.settle_succeeded(rid, actual_bytes_billed=billed, job_ids=[j.job_id], expected_job_ids=[j.job_id])
+                    ledger.settle_succeeded(
+                        rid,
+                        actual_bytes_billed=billed,
+                        job_ids=[j.job_id],
+                        expected_job_ids=[j.job_id],
+                    )
                     pruning[arm_name][probe_name] = {
                         "job_id": j.job_id,
                         "rows": len(rows),
@@ -1032,7 +1199,9 @@ def cmd_execute(args: argparse.Namespace) -> int:
                     j = client.query(
                         sql,
                         job_config=bigquery.QueryJobConfig(
-                            use_query_cache=False, maximum_bytes_billed=max_bytes, labels={**labels, "phase": rbac_phase}
+                            use_query_cache=False,
+                            maximum_bytes_billed=max_bytes,
+                            labels={**labels, "phase": rbac_phase},
                         ),
                         retry=None,
                         job_retry=None,
@@ -1063,7 +1232,11 @@ def cmd_execute(args: argparse.Namespace) -> int:
                     return rows
                 except BaseException as err:
                     if rid in ledger.snapshot()["active_reservations"]:
-                        billed = int(j.total_bytes_billed) if (j is not None and j.total_bytes_billed is not None) else None
+                        billed = (
+                            int(j.total_bytes_billed)
+                            if (j is not None and j.total_bytes_billed is not None)
+                            else None
+                        )
                         ledger.settle_failed_or_ambiguous(
                             rid,
                             actual_bytes_billed=billed,
@@ -1073,29 +1246,102 @@ def cmd_execute(args: argparse.Namespace) -> int:
                     raise
 
             view_fqn = f"`{project}.{datasets['consumer']}.v_published_metric_values`"
-            regional_rows = fetch_reader_dicts(regional_bq, "regional_reader", f"SELECT * FROM {view_fqn} ORDER BY metric_id, region")
-            exec_rows = fetch_reader_dicts(exec_bq, "exec_reader", f"SELECT * FROM {view_fqn} ORDER BY metric_id, region")
+            regional_rows = fetch_reader_dicts(
+                regional_bq,
+                "regional_reader",
+                f"SELECT * FROM {view_fqn} ORDER BY metric_id, region",
+            )
+            exec_rows = fetch_reader_dicts(
+                exec_bq, "exec_reader", f"SELECT * FROM {view_fqn} ORDER BY metric_id, region"
+            )
 
             positive_probes = [
                 {"probe": "loader_gcs_upload_and_raw_load", "principal": "loader", "allowed": True},
-                {"probe": "builder_raw_read_and_target_write", "principal": "builder", "allowed": True},
-                {"probe": "regional_reader_authorized_view_north_only", "principal": "regional_reader", "allowed": len(regional_rows) > 0},
-                {"probe": "exec_reader_authorized_view_all_regions", "principal": "exec_reader", "allowed": len(exec_rows) > 0},
+                {
+                    "probe": "builder_raw_read_and_target_write",
+                    "principal": "builder",
+                    "allowed": True,
+                },
+                {
+                    "probe": "regional_reader_authorized_view_north_only",
+                    "principal": "regional_reader",
+                    "allowed": len(regional_rows) > 0,
+                },
+                {
+                    "probe": "exec_reader_authorized_view_all_regions",
+                    "principal": "exec_reader",
+                    "allowed": len(exec_rows) > 0,
+                },
             ]
 
             denied_probes = []
             for probe_name, role, client, sql in (
-                ("regional_reader_publish_direct_read", "regional_reader", regional_bq, f"SELECT COUNT(*) FROM `{project}.{datasets['publish']}.published_metric_values`"),
-                ("exec_reader_publish_direct_read", "exec_reader", exec_bq, f"SELECT COUNT(*) FROM `{project}.{datasets['publish']}.published_metric_values`"),
-                ("regional_reader_raw_read", "regional_reader", regional_bq, f"SELECT COUNT(*) FROM `{project}.{datasets['raw']}.account_history`"),
-                ("regional_reader_build_read", "regional_reader", regional_bq, f"SELECT COUNT(*) FROM `{project}.{datasets['build']}.mart_metric_values`"),
-                ("regional_reader_publish_delete", "regional_reader", regional_bq, f"DELETE FROM `{project}.{datasets['publish']}.published_metric_values` WHERE TRUE"),
-                ("exec_reader_raw_read", "exec_reader", exec_bq, f"SELECT COUNT(*) FROM `{project}.{datasets['raw']}.account_history`"),
-                ("exec_reader_build_read", "exec_reader", exec_bq, f"SELECT COUNT(*) FROM `{project}.{datasets['build']}.mart_metric_values`"),
-                ("exec_reader_publish_delete", "exec_reader", exec_bq, f"DELETE FROM `{project}.{datasets['publish']}.published_metric_values` WHERE TRUE"),
-                ("builder_raw_delete", "builder", builder_bq, f"DELETE FROM `{project}.{datasets['raw']}.coverage` WHERE FALSE"),
-                ("loader_build_read", "loader", loader_bq, f"SELECT COUNT(*) FROM `{project}.{datasets['build']}.mart_metric_values`"),
-                ("loader_publish_read", "loader", loader_bq, f"SELECT COUNT(*) FROM `{project}.{datasets['publish']}.published_metric_values`"),
+                (
+                    "regional_reader_publish_direct_read",
+                    "regional_reader",
+                    regional_bq,
+                    f"SELECT COUNT(*) FROM `{project}.{datasets['publish']}.published_metric_values`",
+                ),
+                (
+                    "exec_reader_publish_direct_read",
+                    "exec_reader",
+                    exec_bq,
+                    f"SELECT COUNT(*) FROM `{project}.{datasets['publish']}.published_metric_values`",
+                ),
+                (
+                    "regional_reader_raw_read",
+                    "regional_reader",
+                    regional_bq,
+                    f"SELECT COUNT(*) FROM `{project}.{datasets['raw']}.account_history`",
+                ),
+                (
+                    "regional_reader_build_read",
+                    "regional_reader",
+                    regional_bq,
+                    f"SELECT COUNT(*) FROM `{project}.{datasets['build']}.mart_metric_values`",
+                ),
+                (
+                    "regional_reader_publish_delete",
+                    "regional_reader",
+                    regional_bq,
+                    f"DELETE FROM `{project}.{datasets['publish']}.published_metric_values` WHERE TRUE",
+                ),
+                (
+                    "exec_reader_raw_read",
+                    "exec_reader",
+                    exec_bq,
+                    f"SELECT COUNT(*) FROM `{project}.{datasets['raw']}.account_history`",
+                ),
+                (
+                    "exec_reader_build_read",
+                    "exec_reader",
+                    exec_bq,
+                    f"SELECT COUNT(*) FROM `{project}.{datasets['build']}.mart_metric_values`",
+                ),
+                (
+                    "exec_reader_publish_delete",
+                    "exec_reader",
+                    exec_bq,
+                    f"DELETE FROM `{project}.{datasets['publish']}.published_metric_values` WHERE TRUE",
+                ),
+                (
+                    "builder_raw_delete",
+                    "builder",
+                    builder_bq,
+                    f"DELETE FROM `{project}.{datasets['raw']}.coverage` WHERE FALSE",
+                ),
+                (
+                    "loader_build_read",
+                    "loader",
+                    loader_bq,
+                    f"SELECT COUNT(*) FROM `{project}.{datasets['build']}.mart_metric_values`",
+                ),
+                (
+                    "loader_publish_read",
+                    "loader",
+                    loader_bq,
+                    f"SELECT COUNT(*) FROM `{project}.{datasets['publish']}.published_metric_values`",
+                ),
             ):
                 seq += 1
                 rid = f"neg_{profile}_{probe_name}_{seq}"
@@ -1113,7 +1359,9 @@ def cmd_execute(args: argparse.Namespace) -> int:
                     j = client.query(
                         sql,
                         job_config=bigquery.QueryJobConfig(
-                            use_query_cache=False, maximum_bytes_billed=max_bytes, labels={**labels, "phase": f"{profile}_neg_auth"}
+                            use_query_cache=False,
+                            maximum_bytes_billed=max_bytes,
+                            labels={**labels, "phase": f"{profile}_neg_auth"},
                         ),
                         retry=None,
                         job_retry=None,
@@ -1121,7 +1369,12 @@ def cmd_execute(args: argparse.Namespace) -> int:
                     record_job(j.job_id)
                     list(j.result(retry=None))
                     billed = int(j.total_bytes_billed) if j.total_bytes_billed is not None else None
-                    ledger.settle_succeeded(rid, actual_bytes_billed=billed, job_ids=[j.job_id], expected_job_ids=[j.job_id])
+                    ledger.settle_succeeded(
+                        rid,
+                        actual_bytes_billed=billed,
+                        job_ids=[j.job_id],
+                        expected_job_ids=[j.job_id],
+                    )
                     denied_probes.append({"probe": probe_name, "principal": role, "denied": False})
                 except (Forbidden, NotFound) as err:
                     if j is not None and getattr(j, "job_id", None):
@@ -1151,7 +1404,12 @@ def cmd_execute(args: argparse.Namespace) -> int:
                             }
                         )
                     else:
-                        ledger.settle_failed_or_ambiguous(rid, actual_bytes_billed=0, reason=type(err).__name__, halt_on_ambiguous=False)
+                        ledger.settle_failed_or_ambiguous(
+                            rid,
+                            actual_bytes_billed=0,
+                            reason=type(err).__name__,
+                            halt_on_ambiguous=False,
+                        )
                         non_query_operations.append(
                             {
                                 "operation_kind": "bq_denied_probe_pre_job",
@@ -1162,7 +1420,14 @@ def cmd_execute(args: argparse.Namespace) -> int:
                                 "outcome": "denied",
                             }
                         )
-                    denied_probes.append({"probe": probe_name, "principal": role, "denied": True, "error_type": type(err).__name__})
+                    denied_probes.append(
+                        {
+                            "probe": probe_name,
+                            "principal": role,
+                            "denied": True,
+                            "error_type": type(err).__name__,
+                        }
+                    )
 
             for probe_name, role, gcs_cli in (
                 ("builder_gcs_staging_read", "builder", builder_gcs),
@@ -1173,7 +1438,14 @@ def cmd_execute(args: argparse.Namespace) -> int:
                     list(gcs_cli.list_blobs(res["bucket"], max_results=1))
                     denied_probes.append({"probe": probe_name, "principal": role, "denied": False})
                 except (Forbidden, NotFound) as err:
-                    denied_probes.append({"probe": probe_name, "principal": role, "denied": True, "error_type": type(err).__name__})
+                    denied_probes.append(
+                        {
+                            "probe": probe_name,
+                            "principal": role,
+                            "denied": True,
+                            "error_type": type(err).__name__,
+                        }
+                    )
                     non_query_operations.append(
                         {
                             "operation_kind": "gcs_denied_probe",
@@ -1245,15 +1517,21 @@ def cmd_execute(args: argparse.Namespace) -> int:
         telemetry_summary["final_telemetry_poll_attempts"] = final_tele_attempts
         ledger_snap = ledger.snapshot()
         run_settled_bytes = sum(
-            int(e["charged_bytes"]) for e in ledger_snap["settled_entries"] if e.get("run_id") == run_id
+            int(e["charged_bytes"])
+            for e in ledger_snap["settled_entries"]
+            if e.get("run_id") == run_id
         )
         run_rls_redacted_bytes = sum(
             int(e["charged_bytes"])
             for e in ledger_snap["settled_entries"]
-            if e.get("run_id") == run_id and e.get("outcome") == "succeeded_rls_billing_redacted_reservation_retained"
+            if e.get("run_id") == run_id
+            and e.get("outcome") == "succeeded_rls_billing_redacted_reservation_retained"
         )
         cost_summary = estimate_cost_summary(
-            max(run_settled_bytes, int(telemetry_summary["confirmed_bytes_billed"]) + run_rls_redacted_bytes),
+            max(
+                run_settled_bytes,
+                int(telemetry_summary["confirmed_bytes_billed"]) + run_rls_redacted_bytes,
+            ),
             approved_budget_cad=Decimal(limits["approved_budget_cad"]),
             ambiguous_or_failed_bytes=int(ledger_snap["ambiguous_or_failed_held_bytes"]),
         )
@@ -1296,9 +1574,13 @@ def cmd_execute(args: argparse.Namespace) -> int:
     finally:
         cancelled = _cancel_active_campaign_jobs(clients_by_role, run_id)
         run_intent["finally_cancelled_jobs"] = cancelled
-        run_intent["finished_at_utc"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+        run_intent["finished_at_utc"] = (
+            datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+        )
         _persist_run_intent(intent_path, run_intent)
-        (out_dir / "expenditure-ledger.json").write_text(canonical(ledger.snapshot()), encoding="utf-8")
+        (out_dir / "expenditure-ledger.json").write_text(
+            canonical(ledger.snapshot()), encoding="utf-8"
+        )
 
 
 def cmd_reconcile_halt(args: argparse.Namespace) -> int:
@@ -1327,9 +1609,13 @@ def cmd_reconcile_halt(args: argparse.Namespace) -> int:
             ):
                 for jid in entry.get("job_ids") or []:
                     job = owner_bq.get_job(str(jid), location=location)
-                    proof = extract_verified_rls_ddl_evidence(job, expected_table_id="published_metric_values")
+                    proof = extract_verified_rls_ddl_evidence(
+                        job, expected_table_id="published_metric_values"
+                    )
                     if proof is not None:
-                        verified_held_ddl_jobs.append({"reservation_id": entry["reservation_id"], **proof})
+                        verified_held_ddl_jobs.append(
+                            {"reservation_id": entry["reservation_id"], **proof}
+                        )
 
     resolution = ledger.clear_halt_after_reconciliation(
         reconciled_run_id=res["run_id"],
@@ -1343,15 +1629,25 @@ def cmd_reconcile_halt(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="BigQuery offline planner and approval-gated acceptance runner.")
+    parser = argparse.ArgumentParser(
+        description="BigQuery offline planner and approval-gated acceptance runner."
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_plan = sub.add_parser("plan", help="Generate offline SHA-256-sealed BigQuery execution plan (zero cloud calls).")
+    p_plan = sub.add_parser(
+        "plan", help="Generate offline SHA-256-sealed BigQuery execution plan (zero cloud calls)."
+    )
     p_plan.add_argument("--project", required=True)
     p_plan.add_argument("--run-id", required=True)
-    p_plan.add_argument("--profiles", default="fixture", help="Comma-separated unique profiles: fixture,enterprise,stress")
+    p_plan.add_argument(
+        "--profiles",
+        default="fixture",
+        help="Comma-separated unique profiles: fixture,enterprise,stress",
+    )
     p_plan.add_argument("--location", default=BIGQUERY_LOCATION_DEFAULT)
-    p_plan.add_argument("--max-cad", default=None, help="Override CAD budget (default: 1.00 Gate 3, 15.00 Gate 4)")
+    p_plan.add_argument(
+        "--max-cad", default=None, help="Override CAD budget (default: 1.00 Gate 3, 15.00 Gate 4)"
+    )
     p_plan.add_argument("--output", required=True)
 
     p_exec = sub.add_parser("execute", help="Execute an explicitly approved BigQuery plan.")
@@ -1362,7 +1658,9 @@ def main(argv: list[str] | None = None) -> int:
     p_exec.add_argument("--approve-enterprise", action="store_true")
     p_exec.add_argument("--approve-stress", action="store_true")
 
-    p_rec = sub.add_parser("reconcile-halt", help="Audited ledger halt clearance after verified teardown.")
+    p_rec = sub.add_parser(
+        "reconcile-halt", help="Audited ledger halt clearance after verified teardown."
+    )
     p_rec.add_argument("--plan", required=True)
     p_rec.add_argument("--run-intent", required=True)
     p_rec.add_argument("--teardown-audit", required=True)

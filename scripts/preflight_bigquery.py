@@ -106,9 +106,7 @@ def evaluate_collision_results(
     ambiguous = [s for s in all_states if s == "AMBIGUOUS"]
     existing = [s for s in all_states if s == "EXISTS"]
     collision_free = (
-        len(dataset_states) == 6
-        and len(sa_states) == 4
-        and all(s == "ABSENT" for s in all_states)
+        len(dataset_states) == 6 and len(sa_states) == 4 and all(s == "ABSENT" for s in all_states)
     )
     return {
         "checked": True,
@@ -158,16 +156,22 @@ def inspect_local_environment() -> dict[str, Any]:
     terraform_path = shutil.which("terraform")
     adc_candidates = []
     if os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"):
-        adc_candidates.append(("GOOGLE_APPLICATION_CREDENTIALS", Path(os.environ["GOOGLE_APPLICATION_CREDENTIALS"])))
+        adc_candidates.append(
+            ("GOOGLE_APPLICATION_CREDENTIALS", Path(os.environ["GOOGLE_APPLICATION_CREDENTIALS"]))
+        )
     appdata = os.environ.get("APPDATA")
     if appdata:
         adc_candidates.append(
-            ("windows_default_adc", Path(appdata) / "gcloud" / "application_default_credentials.json")
+            (
+                "windows_default_adc",
+                Path(appdata) / "gcloud" / "application_default_credentials.json",
+            )
         )
     home = Path.home()
     adc_candidates.append(
         ("posix_default_adc", home / ".config" / "gcloud" / "application_default_credentials.json")
     )
+
     def _safe_exists(p: Path) -> bool:
         try:
             return p.exists()
@@ -259,9 +263,18 @@ def inspect_gcloud_readonly(
 
     validate_project_id(project_id)
     proj_res = _run_readonly([gcloud, "projects", "describe", project_id, "--format=json"])
-    bill_res = _run_readonly([gcloud, "billing", "projects", "describe", project_id, "--format=json"])
+    bill_res = _run_readonly(
+        [gcloud, "billing", "projects", "describe", project_id, "--format=json"]
+    )
     svc_res = _run_readonly(
-        [gcloud, "services", "list", "--enabled", f"--project={project_id}", "--format=value(config.name)"]
+        [
+            gcloud,
+            "services",
+            "list",
+            "--enabled",
+            f"--project={project_id}",
+            "--format=value(config.name)",
+        ]
     )
 
     project_state = None
@@ -293,7 +306,16 @@ def inspect_gcloud_readonly(
         )
         sa_states = {
             key: classify_collision_probe(
-                _run_readonly([gcloud, "iam", "service-accounts", "describe", email, f"--project={project_id}"])
+                _run_readonly(
+                    [
+                        gcloud,
+                        "iam",
+                        "service-accounts",
+                        "describe",
+                        email,
+                        f"--project={project_id}",
+                    ]
+                )
             )
             for key, email in inv["service_accounts"].items()
         }
@@ -301,7 +323,9 @@ def inspect_gcloud_readonly(
         role_state = classify_collision_probe(
             _run_readonly([gcloud, "iam", "roles", "describe", role_id, f"--project={project_id}"])
         )
-        collisions = evaluate_collision_results(ds_states, bucket_state, sa_states, custom_role_state=role_state)
+        collisions = evaluate_collision_results(
+            ds_states, bucket_state, sa_states, custom_role_state=role_state
+        )
 
     result = {
         "executed": True,
@@ -358,7 +382,9 @@ def build_sealed_preflight_report(
             "checked_at_utc": checked_at,
             "mode": "read_only_preflight_zero_spend",
             "binding": {
-                "project_hash": hashlib.sha256(project_id.encode("utf-8")).hexdigest()[:16] if project_id else None,
+                "project_hash": hashlib.sha256(project_id.encode("utf-8")).hexdigest()[:16]
+                if project_id
+                else None,
                 "run_id": run_id,
                 "location": location,
                 "plan_sha256": plan_sha256,
@@ -372,10 +398,18 @@ def build_sealed_preflight_report(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Phase 0 read-only GCP preflight (zero writes, zero spend).")
-    parser.add_argument("--project", default=None, help="Optional GCP project ID for read-only inspection.")
-    parser.add_argument("--run-id", default=None, help="Optional 4-12 char run ID for collision checks.")
-    parser.add_argument("--plan", default=None, help="Optional offline plan JSON to bind preflight_sha256 against.")
+    parser = argparse.ArgumentParser(
+        description="Phase 0 read-only GCP preflight (zero writes, zero spend)."
+    )
+    parser.add_argument(
+        "--project", default=None, help="Optional GCP project ID for read-only inspection."
+    )
+    parser.add_argument(
+        "--run-id", default=None, help="Optional 4-12 char run ID for collision checks."
+    )
+    parser.add_argument(
+        "--plan", default=None, help="Optional offline plan JSON to bind preflight_sha256 against."
+    )
     parser.add_argument("--location", default=BIGQUERY_LOCATION_DEFAULT)
     parser.add_argument("--output", default=None, help="Optional JSON output path.")
     parser.add_argument(

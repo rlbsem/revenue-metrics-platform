@@ -65,7 +65,9 @@ def export_evidence(
     if digest(plan) != expected_plan_sha:
         raise ValueError("Plan file failed embedded plan_sha256 integrity check")
     expected_run_id = plan["resources"]["run_id"]
-    expected_project_hash = hashlib.sha256(plan["resources"]["project"].encode("utf-8")).hexdigest()[:16]
+    expected_project_hash = hashlib.sha256(
+        plan["resources"]["project"].encode("utf-8")
+    ).hexdigest()[:16]
 
     acceptance = json.loads((private_run_dir / "acceptance.json").read_text(encoding="utf-8"))
     telemetry = json.loads((private_run_dir / "jobs-telemetry.json").read_text(encoding="utf-8"))
@@ -85,7 +87,10 @@ def export_evidence(
         raise ValueError("Acceptance run_id does not match approved plan")
     if acceptance.get("source_sha256") != plan.get("source_sha256"):
         raise ValueError("Acceptance source_sha256 does not match approved plan source snapshot")
-    if run_intent.get("plan_sha256") != expected_plan_sha or run_intent.get("run_id") != expected_run_id:
+    if (
+        run_intent.get("plan_sha256") != expected_plan_sha
+        or run_intent.get("run_id") != expected_run_id
+    ):
         raise ValueError("run-intent.json contradicts approved plan or run_id")
     if run_intent.get("project_hash") != expected_project_hash:
         raise ValueError("run-intent.json project_hash contradicts approved plan project")
@@ -101,10 +106,14 @@ def export_evidence(
 
     # 2. Independently verify expenditure ledger arithmetic & active reservations.
     if ledger.get("within_budget") is not True or ledger.get("ledger_halted") is not False:
-        raise ValueError("Expenditure ledger failed budget check or halted on breach/ambiguous submission")
+        raise ValueError(
+            "Expenditure ledger failed budget check or halted on breach/ambiguous submission"
+        )
     if ledger.get("active_reservations"):
         raise ValueError("Expenditure ledger still has unsettled active_reservations")
-    recomputed_settled_bytes = sum(int(e["charged_bytes"]) for e in ledger.get("settled_entries", []))
+    recomputed_settled_bytes = sum(
+        int(e["charged_bytes"]) for e in ledger.get("settled_entries", [])
+    )
     if recomputed_settled_bytes != int(ledger.get("committed_query_bytes", -1)):
         raise ValueError(
             f"Contradictory ledger committed_query_bytes={ledger.get('committed_query_bytes')} "
@@ -120,7 +129,9 @@ def export_evidence(
 
     # Index telemetry & run-scoped settled ledger reservations for strict cross-phase verification.
     if not telemetry:
-        raise AssertionError("Provider telemetry is empty; cannot validate cloud execution or spend")
+        raise AssertionError(
+            "Provider telemetry is empty; cannot validate cloud execution or spend"
+        )
     telemetry_by_id: dict[str, dict] = {}
     for row in telemetry:
         jid = str(row.get("job_id") or "").strip()
@@ -166,7 +177,9 @@ def export_evidence(
             raise ValueError(f"Missing job_id in {scope}")
         prev = claimed_jobs_by_scope.get(jid)
         if prev is not None:
-            raise ValueError(f"Provider job_id {jid} reused across unrelated scopes: {prev} vs {scope}")
+            raise ValueError(
+                f"Provider job_id {jid} reused across unrelated scopes: {prev} vs {scope}"
+            )
         trow = telemetry_by_id.get(jid)
         if trow is None:
             raise ValueError(f"Job ID {jid} referenced by {scope} missing from jobs-telemetry.json")
@@ -179,7 +192,9 @@ def export_evidence(
                 f"Job ID {jid} in {scope} has label_phase={trow.get('label_phase')!r} != {expected_phase!r}"
             )
         if str(trow.get("job_type") or "").upper() != "QUERY":
-            raise ValueError(f"Job ID {jid} in {scope} is job_type={trow.get('job_type')!r}, expected QUERY")
+            raise ValueError(
+                f"Job ID {jid} in {scope} is job_type={trow.get('job_type')!r}, expected QUERY"
+            )
         claimed_jobs_by_scope[jid] = scope
 
     for profile in planned_profiles:
@@ -197,7 +212,9 @@ def export_evidence(
             ):
                 raise ValueError(f"Incomplete or non-passing dbt build evidence in {scope}")
             if b.get("phase") != expected_phase:
-                raise ValueError(f"dbt build phase mismatch in {scope}: {b.get('phase')!r} != {expected_phase!r}")
+                raise ValueError(
+                    f"dbt build phase mismatch in {scope}: {b.get('phase')!r} != {expected_phase!r}"
+                )
 
             res_ids = list(b.get("reservation_ids") or [])
             if not res_ids:
@@ -206,7 +223,9 @@ def export_evidence(
             for rid in res_ids:
                 entry = run_settled_by_res.get(rid)
                 if entry is None:
-                    raise ValueError(f"dbt build {scope} references unknown settled reservation_id {rid!r}")
+                    raise ValueError(
+                        f"dbt build {scope} references unknown settled reservation_id {rid!r}"
+                    )
                 if entry.get("outcome") != "succeeded" or entry.get("phase") != expected_phase:
                     raise ValueError(
                         f"dbt build {scope} reservation {rid!r} has outcome={entry.get('outcome')!r}, "
@@ -215,13 +234,17 @@ def export_evidence(
                 reserved_job_ids.update(str(j) for j in entry.get("job_ids") or [])
 
             dbt_job_ids = [str(j).strip() for j in (b.get("dbt_job_ids") or []) if str(j).strip()]
-            provider_job_ids = [str(j).strip() for j in (b.get("provider_job_ids") or []) if str(j).strip()]
+            provider_job_ids = [
+                str(j).strip() for j in (b.get("provider_job_ids") or []) if str(j).strip()
+            ]
             if not dbt_job_ids or not provider_job_ids:
                 raise ValueError(f"dbt build {scope} missing dbt_job_ids or provider_job_ids")
             if not set(dbt_job_ids).issubset(set(provider_job_ids)):
                 raise ValueError(f"dbt build {scope} dbt_job_ids not covered by provider_job_ids")
             if not set(provider_job_ids).issubset(reserved_job_ids):
-                raise ValueError(f"dbt build {scope} provider_job_ids not bound to settled phase reservations")
+                raise ValueError(
+                    f"dbt build {scope} provider_job_ids not bound to settled phase reservations"
+                )
 
             bindings = b.get("node_job_bindings") or []
             model_bindings = [nb for nb in bindings if nb.get("resource_type") == "model"]
@@ -233,7 +256,11 @@ def export_evidence(
                 )
             for nb in bindings:
                 njid = str(nb.get("job_id") or "").strip()
-                if not njid or njid not in set(dbt_job_ids) or nb.get("status") not in ("success", "pass"):
+                if (
+                    not njid
+                    or njid not in set(dbt_job_ids)
+                    or nb.get("status") not in ("success", "pass")
+                ):
                     raise ValueError(f"Invalid or missing node_job_binding in {scope}: {nb}")
 
             for jid in sorted(set(provider_job_ids)):
@@ -244,7 +271,9 @@ def export_evidence(
             models = {m["model"] for m in p_report[arm]}
             if models != set(MODELS):
                 raise ValueError(f"Incomplete model parity in {profile}/{arm}")
-            if not all(m["exact_multiset_equal"] and m["column_contract_equal"] for m in p_report[arm]):
+            if not all(
+                m["exact_multiset_equal"] and m["column_contract_equal"] for m in p_report[arm]
+            ):
                 raise ValueError(f"Failed parity record in {profile}/{arm}")
 
         pruning = p_report.get("pruning_comparison") or {}
@@ -253,7 +282,9 @@ def export_evidence(
             for probe_name in REQUIRED_PRUNING_PROBES:
                 probe = arm_probes.get(probe_name)
                 if not probe or not str(probe.get("job_id") or "").strip():
-                    raise ValueError(f"Missing pruning probe job_id in {profile}/{arm_name}/{probe_name}")
+                    raise ValueError(
+                        f"Missing pruning probe job_id in {profile}/{arm_name}/{probe_name}"
+                    )
                 pjid = str(probe["job_id"]).strip()
                 _claim_unique_query_job(
                     pjid,
@@ -269,23 +300,35 @@ def export_evidence(
             if kind == "bq_load_job":
                 ljid = str(nq.get("job_id") or "").strip()
                 if not ljid or ljid not in telemetry_by_id:
-                    raise ValueError(f"Non-query bq_load_job missing from telemetry in {profile}: {ljid!r}")
+                    raise ValueError(
+                        f"Non-query bq_load_job missing from telemetry in {profile}: {ljid!r}"
+                    )
                 if str(telemetry_by_id[ljid].get("job_type") or "").upper() != "LOAD":
                     raise ValueError(f"Non-query bq_load_job {ljid} does not have job_type == LOAD")
                 referenced_job_ids.add(ljid)
             elif kind in ("bq_rls_policy_ddl", "bq_denied_probe_job"):
                 djid = str(nq.get("job_id") or "").strip()
                 if not djid or djid not in telemetry_by_id:
-                    raise ValueError(f"Non-query {kind} missing from telemetry in {profile}: {djid!r}")
+                    raise ValueError(
+                        f"Non-query {kind} missing from telemetry in {profile}: {djid!r}"
+                    )
                 referenced_job_ids.add(djid)
 
         oracle = p_report.get("cross_engine_oracle") or {}
-        if oracle.get("oracle_engine") != "duckdb_untouched_dbt" or oracle.get("exact_decimal_parity") is not True:
+        if (
+            oracle.get("oracle_engine") != "duckdb_untouched_dbt"
+            or oracle.get("exact_decimal_parity") is not True
+        ):
             raise ValueError(f"Missing independent DuckDB oracle parity in {profile}")
         rbac = p_report.get("rbac_and_rls") or {}
-        if rbac.get("rbac_and_rls_passed") is not True or rbac.get("authorized_view_boundary_verified") is not True:
+        if (
+            rbac.get("rbac_and_rls_passed") is not True
+            or rbac.get("authorized_view_boundary_verified") is not True
+        ):
             raise ValueError(f"RBAC/RLS or Authorized View boundary not verified in {profile}")
-        pos_names = {p["probe"] for p in rbac.get("positive_probes", []) if p.get("allowed") is True}
+        pos_names = {
+            p["probe"] for p in rbac.get("positive_probes", []) if p.get("allowed") is True
+        }
         neg_names = {p["probe"] for p in rbac.get("negative_probes", []) if p.get("denied") is True}
         if not set(REQUIRED_POSITIVE_PROBES).issubset(pos_names):
             raise ValueError(f"Missing positive authorization probes in {profile}")
@@ -309,11 +352,15 @@ def export_evidence(
             or int(entry.get("charged_bytes", 0)) <= 0
             or rjid not in set(entry.get("job_ids") or [])
         ):
-            raise ValueError(f"RLS-redacted reader job {rjid} is not backed by full retained reservation {rrid}")
+            raise ValueError(
+                f"RLS-redacted reader job {rjid} is not backed by full retained reservation {rrid}"
+            )
         rls_redacted_ids.add(rjid)
         referenced_job_ids.add(rjid)
 
-    denied_probe_ids = {str(j) for j in (acceptance.get("denied_probe_job_ids") or []) if str(j).strip()}
+    denied_probe_ids = {
+        str(j) for j in (acceptance.get("denied_probe_job_ids") or []) if str(j).strip()
+    }
     referenced_job_ids.update(denied_probe_ids)
 
     if not referenced_job_ids:
@@ -344,7 +391,10 @@ def export_evidence(
         Decimal(str(run_ledger_meta.get("non_query_actual_cad", "0.00"))),
     )
     recomputed_run_cad = (
-        run_nq + bytes_to_cad(max(run_settled_bytes, tele_summary["confirmed_bytes_billed"] + run_rls_redacted_bytes))
+        run_nq
+        + bytes_to_cad(
+            max(run_settled_bytes, tele_summary["confirmed_bytes_billed"] + run_rls_redacted_bytes)
+        )
     ).quantize(Decimal("0.0001"))
     approved_run_cad = Decimal(str(plan["limits"]["approved_budget_cad"]))
     if recomputed_run_cad > approved_run_cad:
@@ -352,18 +402,23 @@ def export_evidence(
             f"Independently recomputed run spend CA${recomputed_run_cad} exceeds approved budget CA${approved_run_cad}"
         )
     if plan["gate"] == "gate_3_fixture_smoke" and recomputed_run_cad > GATE3_MAX_EXPENDITURE_CAD:
-        raise ValueError(f"Gate 3 spend CA${recomputed_run_cad} exceeds CA${GATE3_MAX_EXPENDITURE_CAD}")
+        raise ValueError(
+            f"Gate 3 spend CA${recomputed_run_cad} exceeds CA${GATE3_MAX_EXPENDITURE_CAD}"
+        )
 
     recomputed_campaign_nq = sum(
         (
-            max(Decimal(str(r["non_query_reserve_cad"])), Decimal(str(r.get("non_query_actual_cad", "0.00"))))
+            max(
+                Decimal(str(r["non_query_reserve_cad"])),
+                Decimal(str(r.get("non_query_actual_cad", "0.00"))),
+            )
             for r in ledger.get("runs", {}).values()
         ),
         Decimal("0.00"),
     )
-    recomputed_campaign_cad = (recomputed_campaign_nq + bytes_to_cad(recomputed_settled_bytes)).quantize(
-        Decimal("0.0001")
-    )
+    recomputed_campaign_cad = (
+        recomputed_campaign_nq + bytes_to_cad(recomputed_settled_bytes)
+    ).quantize(Decimal("0.0001"))
     reported_campaign_cad = Decimal(str(ledger.get("total_exposed_cad", "-1")))
     if recomputed_campaign_cad > MAX_EXPENDITURE_CAD or reported_campaign_cad > MAX_EXPENDITURE_CAD:
         raise ValueError(
@@ -374,17 +429,26 @@ def export_evidence(
             f"Contradictory ledger total_exposed_cad={reported_campaign_cad} != recomputed {recomputed_campaign_cad}"
         )
 
-    g3_runs = {rid: r for rid, r in ledger.get("runs", {}).items() if r.get("gate") == "gate_3_fixture_smoke"}
+    g3_runs = {
+        rid: r
+        for rid, r in ledger.get("runs", {}).items()
+        if r.get("gate") == "gate_3_fixture_smoke"
+    }
     if g3_runs:
         g3_nq = sum(
             (
-                max(Decimal(str(r["non_query_reserve_cad"])), Decimal(str(r.get("non_query_actual_cad", "0.00"))))
+                max(
+                    Decimal(str(r["non_query_reserve_cad"])),
+                    Decimal(str(r.get("non_query_actual_cad", "0.00"))),
+                )
                 for r in g3_runs.values()
             ),
             Decimal("0.00"),
         )
         g3_bytes = sum(
-            int(e["charged_bytes"]) for e in ledger.get("settled_entries", []) if e.get("run_id") in g3_runs
+            int(e["charged_bytes"])
+            for e in ledger.get("settled_entries", [])
+            if e.get("run_id") in g3_runs
         )
         recomputed_g3_cad = (g3_nq + bytes_to_cad(g3_bytes)).quantize(Decimal("0.0001"))
         if recomputed_g3_cad > GATE3_MAX_EXPENDITURE_CAD:
@@ -400,15 +464,23 @@ def export_evidence(
                 f"Contradictory acceptance cost_summary.total_bytes_billed={reported_billed} "
                 f"< telemetry billed={tele_summary['total_bytes_billed']}"
             )
-        if cs.get("within_cad_ceiling") is not True or Decimal(str(cs.get("conservative_total_cad_at_1_45", "9999"))) > approved_run_cad:
-            raise ValueError("Acceptance cost_summary reports budget breach or contradicts approved_budget_cad")
+        if (
+            cs.get("within_cad_ceiling") is not True
+            or Decimal(str(cs.get("conservative_total_cad_at_1_45", "9999"))) > approved_run_cad
+        ):
+            raise ValueError(
+                "Acceptance cost_summary reports budget breach or contradicts approved_budget_cad"
+            )
 
     # 5. Sealed teardown audit bound to approved campaign + actual provider observations (Workstream 3).
     td_embedded_sha = teardown.get("teardown_audit_sha256")
     td_body = {k: v for k, v in teardown.items() if k != "teardown_audit_sha256"}
     if not td_embedded_sha or digest(td_body) != td_embedded_sha:
         raise ValueError("Teardown audit failed teardown_audit_sha256 integrity verification")
-    if teardown.get("plan_sha256") != expected_plan_sha or teardown.get("run_id") != expected_run_id:
+    if (
+        teardown.get("plan_sha256") != expected_plan_sha
+        or teardown.get("run_id") != expected_run_id
+    ):
         raise ValueError("Teardown audit plan_sha256 or run_id contradicts approved plan")
     if teardown.get("project_hash") != expected_project_hash:
         raise ValueError("Teardown audit project_hash contradicts approved plan project")
@@ -431,10 +503,18 @@ def export_evidence(
 
     output_dir.mkdir(parents=True, exist_ok=False)
     artifacts = {
-        "acceptance.json": redact_record(acceptance, project_id=project_id, redacted_emails=redacted_emails),
-        "jobs-telemetry.json": redact_record(telemetry, project_id=project_id, redacted_emails=redacted_emails),
-        "expenditure-ledger.json": redact_record(ledger, project_id=project_id, redacted_emails=redacted_emails),
-        "teardown-audit.json": redact_record(teardown, project_id=project_id, redacted_emails=redacted_emails),
+        "acceptance.json": redact_record(
+            acceptance, project_id=project_id, redacted_emails=redacted_emails
+        ),
+        "jobs-telemetry.json": redact_record(
+            telemetry, project_id=project_id, redacted_emails=redacted_emails
+        ),
+        "expenditure-ledger.json": redact_record(
+            ledger, project_id=project_id, redacted_emails=redacted_emails
+        ),
+        "teardown-audit.json": redact_record(
+            teardown, project_id=project_id, redacted_emails=redacted_emails
+        ),
     }
     hashes = {}
     for name, payload in artifacts.items():
@@ -460,7 +540,9 @@ def export_evidence(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Export sanitized, independently reconciled BigQuery evidence.")
+    parser = argparse.ArgumentParser(
+        description="Export sanitized, independently reconciled BigQuery evidence."
+    )
     parser.add_argument("--plan", required=True)
     parser.add_argument("--input", required=True)
     parser.add_argument("--teardown-audit", required=True)

@@ -82,7 +82,9 @@ class BigQuerySubmissionGuard:
             raw_cap = getattr(job_config, "maximum_bytes_billed", None)
         if raw_cap is None or int(raw_cap) <= 0:
             if isinstance(job_config, dict):
-                job_config.setdefault("query", {})["maximumBytesBilled"] = str(self.per_query_cap_bytes)
+                job_config.setdefault("query", {})["maximumBytesBilled"] = str(
+                    self.per_query_cap_bytes
+                )
             else:
                 setattr(job_config, "maximum_bytes_billed", self.per_query_cap_bytes)
             return self.per_query_cap_bytes
@@ -98,7 +100,9 @@ class BigQuerySubmissionGuard:
 
     def _reserve_next_job(self, job_config: Any) -> tuple[str, int]:
         if self.halted:
-            raise BudgetExceededError(f"Submission guard halted for {self.phase}: {self.halt_reason}")
+            raise BudgetExceededError(
+                f"Submission guard halted for {self.phase}: {self.halt_reason}"
+            )
         if self.max_jobs is not None and self.submitted_count >= self.max_jobs:
             reason = (
                 f"Phase job limit exceeded in {self.phase}: attempted job #{self.submitted_count + 1} "
@@ -310,7 +314,9 @@ class BigQuerySubmissionGuard:
             return guard.wrap_query_and_wait_call(orig_query_and_wait, self_client, *args, **kwargs)
 
         def _create_job(self_client, job_config, *args, **kwargs):
-            return guard.wrap_create_job_call(orig_create_job, self_client, job_config, *args, **kwargs)
+            return guard.wrap_create_job_call(
+                orig_create_job, self_client, job_config, *args, **kwargs
+            )
 
         client_cls.query = _query
         if orig_query_and_wait is not None:
