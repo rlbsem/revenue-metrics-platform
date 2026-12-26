@@ -1,0 +1,4510 @@
+{
+  "cost_summary": {
+    "ambiguous_or_failed_bytes_included": 100000000,
+    "approved_budget_cad": "4.50",
+    "billing_disclaimer": "Conservative list-price calculation before Always Free allowances (1 TiB/mo query, 10 GiB BQ storage, 5 GiB GCS). Accounts for 48h time-travel + 7d fail-safe retention and 0s GCS soft-delete. Not an invoice or final billing clearance.",
+    "campaign_total_exposed_cad": "4.1707",
+    "confirmed_billed_bytes": 98106867712,
+    "conservative_total_cad_at_1_45": "1.0559",
+    "gate3_total_exposed_cad": "0.4245",
+    "list_price_bq_storage_with_9d_retention_usd": "0.000000",
+    "list_price_gcs_storage_usd": "0.000000",
+    "list_price_query_usd": "0.728203",
+    "list_price_total_usd": "0.728203",
+    "retention_accounting": {
+      "bq_failsafe_days": 7,
+      "bq_max_time_travel_hours": 48,
+      "bq_total_retention_days": 9,
+      "gcs_soft_delete_retention_seconds": 0
+    },
+    "rls_redacted_reserved_bytes": 30000000000,
+    "total_bytes_billed": 128106867712,
+    "within_cad_ceiling": true
+  },
+  "denied_probe_job_ids": [
+    "00927fdb-6f1b-4e43-87d6-89d9d8756024",
+    "1e2a0708-3717-4e47-a4e1-76ba9707e807",
+    "41b2fbb8-6f18-4e72-9097-54236307cd7a",
+    "42a2c42e-a0c5-44a7-a7f3-2f86e5bf3484",
+    "58f0e764-68ee-4ba2-b746-e27ac0327811",
+    "6d11f790-a1e4-454b-855b-a2d313e1e8ac",
+    "a70e0a90-68a5-4de6-a318-b47e5960594f",
+    "d1a65e63-b7a0-45ad-bc24-121f58afc3f7",
+    "d9b8bad3-e8ab-4f5f-87df-b1a694999e84",
+    "e6cfe71b-4d49-4928-a5e1-6c491dfe2377",
+    "f9f66ea1-81b2-410a-bbff-5befdb0cc476"
+  ],
+  "gate": "gate_4_scale_campaign",
+  "plan_sha256": "1da2e332d05e8b1556dbaa356a43193a0cdc51782a74c03c6d444e54d20b4faf",
+  "profiles": {
+    "stress": {
+      "arm_a_parity": [
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 205714,
+          "model": "dim_account",
+          "right_only_groups": 0,
+          "right_rows": 205714
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 90,
+          "model": "dim_date",
+          "right_only_groups": 0,
+          "right_rows": 90
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 1030836,
+          "model": "fct_booking_events",
+          "right_only_groups": 0,
+          "right_rows": 1030836
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 2325124,
+          "model": "fct_invoice_lines",
+          "right_only_groups": 0,
+          "right_rows": 2325124
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 37375442,
+          "model": "fct_opportunity_daily",
+          "right_only_groups": 0,
+          "right_rows": 37375442
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 986897,
+          "model": "fct_payment_allocations",
+          "right_only_groups": 0,
+          "right_rows": 986897
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 664239,
+          "model": "fct_subscription_period",
+          "right_only_groups": 0,
+          "right_rows": 664239
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 540000,
+          "model": "mart_arr",
+          "right_only_groups": 0,
+          "right_rows": 540000
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 15,
+          "model": "mart_cohorts",
+          "right_only_groups": 0,
+          "right_rows": 15
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 144122,
+          "model": "mart_discrepancy_bridge",
+          "right_only_groups": 0,
+          "right_rows": 144122
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 1637669,
+          "model": "mart_flows",
+          "right_only_groups": 0,
+          "right_rows": 1637669
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 36,
+          "model": "mart_metric_values",
+          "right_only_groups": 0,
+          "right_rows": 36
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 16188545,
+          "model": "mart_pipeline",
+          "right_only_groups": 0,
+          "right_rows": 16188545
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 998789,
+          "model": "stg_opportunities",
+          "right_only_groups": 0,
+          "right_rows": 998789
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 221413,
+          "model": "stg_subscriptions",
+          "right_only_groups": 0,
+          "right_rows": 221413
+        }
+      ],
+      "arm_b_parity": [
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 205714,
+          "model": "dim_account",
+          "right_only_groups": 0,
+          "right_rows": 205714
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 90,
+          "model": "dim_date",
+          "right_only_groups": 0,
+          "right_rows": 90
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 1030836,
+          "model": "fct_booking_events",
+          "right_only_groups": 0,
+          "right_rows": 1030836
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 2325124,
+          "model": "fct_invoice_lines",
+          "right_only_groups": 0,
+          "right_rows": 2325124
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 37375442,
+          "model": "fct_opportunity_daily",
+          "right_only_groups": 0,
+          "right_rows": 37375442
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 986897,
+          "model": "fct_payment_allocations",
+          "right_only_groups": 0,
+          "right_rows": 986897
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 664239,
+          "model": "fct_subscription_period",
+          "right_only_groups": 0,
+          "right_rows": 664239
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 540000,
+          "model": "mart_arr",
+          "right_only_groups": 0,
+          "right_rows": 540000
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 15,
+          "model": "mart_cohorts",
+          "right_only_groups": 0,
+          "right_rows": 15
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 144122,
+          "model": "mart_discrepancy_bridge",
+          "right_only_groups": 0,
+          "right_rows": 144122
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 1637669,
+          "model": "mart_flows",
+          "right_only_groups": 0,
+          "right_rows": 1637669
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 36,
+          "model": "mart_metric_values",
+          "right_only_groups": 0,
+          "right_rows": 36
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 16188545,
+          "model": "mart_pipeline",
+          "right_only_groups": 0,
+          "right_rows": 16188545
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 998789,
+          "model": "stg_opportunities",
+          "right_only_groups": 0,
+          "right_rows": 998789
+        },
+        {
+          "column_contract_equal": true,
+          "exact_multiset_equal": true,
+          "left_only_groups": 0,
+          "left_rows": 221413,
+          "model": "stg_subscriptions",
+          "right_only_groups": 0,
+          "right_rows": 221413
+        }
+      ],
+      "cross_engine_oracle": {
+        "compared_metric_rows": 36,
+        "duckdb_published_double_conversion_discrepancies": [
+          {
+            "delta_published_minus_exact": "0.00000008",
+            "duckdb_deterministic_double_cast": "587172001.70000008",
+            "duckdb_division_type": "DOUBLE",
+            "duckdb_published_value": "587172001.70000008",
+            "exact_cents": "58717200170",
+            "exact_monetary_value": "587172001.7",
+            "matches_deterministic_double_conversion": true,
+            "metric_id": "net_bookings",
+            "region": "ALL"
+          },
+          {
+            "delta_published_minus_exact": "0.00000008",
+            "duckdb_deterministic_double_cast": "568221198.58000008",
+            "duckdb_division_type": "DOUBLE",
+            "duckdb_published_value": "568221198.58000008",
+            "exact_cents": "56822119858",
+            "exact_monetary_value": "568221198.58",
+            "matches_deterministic_double_conversion": true,
+            "metric_id": "net_invoiced",
+            "region": "ALL"
+          }
+        ],
+        "exact_decimal_parity": true,
+        "mismatches": 0,
+        "monetary_reference_source": "duckdb_authoritative_cent_grain_exact_decimal",
+        "oracle_engine": "duckdb_untouched_dbt",
+        "zero_tolerance_enforced": true
+      },
+      "dbt_builds": {
+        "arm_a_incremental": {
+          "dbt_job_ids": [
+            "008aca11-8ba5-4692-8d38-d4e6a3f7f238",
+            "02ec0937-13d6-4d5e-81fb-1853b0715a43",
+            "06f9a78e-cd7a-4d8a-9282-c751aed52ae9",
+            "0ab4be7b-21ce-4f0e-b317-e76005056c2f",
+            "0e483da7-31a8-4294-b20b-88793fc8a82b",
+            "11ba2872-8a2c-46eb-8af2-b369660493d1",
+            "12c47a2f-78de-4366-8862-25c90dff0d08",
+            "133ae31e-07e1-4b73-a416-5ea27f8ad797",
+            "1b1c3924-4fcc-482a-aa4c-6ac5ea9c7d9c",
+            "24d5237b-31c8-4d5e-a326-cc8ec94d0cc0",
+            "2e5e03c8-5826-470e-968c-cb4092e6c7cb",
+            "33e7cee7-c784-43eb-b1ea-adecec4d24df",
+            "410fe38a-af16-426b-964a-0356413a3a35",
+            "47d62914-20b2-4c3c-a65c-57d682e5d418",
+            "4b31a353-83eb-40c3-8b86-f7ec4b7203f3",
+            "5399450b-3c03-45ff-8692-32638764c581",
+            "53a5ed44-856e-4988-8ffd-1d1c47ce29d3",
+            "5d02ea4c-e389-4ec0-a849-f9906eb6b5a6",
+            "6764289d-14f7-4827-90e6-a294d68689e4",
+            "6d78e417-a0a5-4f9d-bc3a-968e12f1afd8",
+            "74052fab-3a0f-46fc-8909-24aeff3629b2",
+            "7b0e0447-a2cf-494d-9f43-f816cb4f62cd",
+            "7fd9b31f-80e3-4c5a-a83d-26ddd391bdf0",
+            "8238cb46-2382-498d-8cb1-bbca1e902608",
+            "911fe87d-2296-49f2-b637-0edc084d3691",
+            "914c18d9-69cd-4eff-b6b3-8f499ddd9e8d",
+            "92268104-9590-493e-b6bb-38db6842fd7e",
+            "92aa53d6-7779-47db-acf4-578b196c33e7",
+            "97aebc2d-66dd-4b21-be56-fef7ad603302",
+            "9e9eb95e-c19d-436f-ae87-38955c65c9e7",
+            "aa3c78d8-6204-4a47-9c25-d6b9f0987cb2",
+            "b91dd651-d1ae-4608-8263-ee6a44c13334",
+            "be2f55b3-ccf9-4df2-bc52-d745f5422af2",
+            "c465a341-713a-40b1-89f8-762aa1c410ed",
+            "c8935e08-59b4-4712-bf00-a2e4c89fe9f1",
+            "cc8f6df2-3601-41a2-bd95-cabe9056100e",
+            "ccc1106b-c9a7-4ab0-8b3e-a33d267b0f03",
+            "d48aee07-e59d-48bc-bc57-d8838f9c4062",
+            "d83cfef9-d804-4d58-82fe-ed24846e15a8",
+            "dabe220f-245f-4a4f-8ff5-3bb730cf8028",
+            "db9e5004-69da-4f1a-8dae-d7bb1da11c27",
+            "e0dd55b8-01a6-4664-8d49-c7f9f10f9157",
+            "e71ab1a2-79e8-4ffa-85a0-258b60a37ad0",
+            "f6fe3edf-39c8-4d19-98a3-714dbec819b3",
+            "f9f47bef-1422-4c9c-b368-9cd425546bd7"
+          ],
+          "elapsed_seconds": 124.52477192878723,
+          "execution_outcome": "passed",
+          "models_passed": 15,
+          "node_job_bindings": [
+            {
+              "job_id": "11ba2872-8a2c-46eb-8af2-b369660493d1",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.dim_account"
+            },
+            {
+              "job_id": "74052fab-3a0f-46fc-8909-24aeff3629b2",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.dim_date"
+            },
+            {
+              "job_id": "92268104-9590-493e-b6bb-38db6842fd7e",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_booking_events"
+            },
+            {
+              "job_id": "53a5ed44-856e-4988-8ffd-1d1c47ce29d3",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_invoice_lines"
+            },
+            {
+              "job_id": "92aa53d6-7779-47db-acf4-578b196c33e7",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_payment_allocations"
+            },
+            {
+              "job_id": "5d02ea4c-e389-4ec0-a849-f9906eb6b5a6",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.stg_subscriptions"
+            },
+            {
+              "job_id": "c465a341-713a-40b1-89f8-762aa1c410ed",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.stg_opportunities"
+            },
+            {
+              "job_id": "1b1c3924-4fcc-482a-aa4c-6ac5ea9c7d9c",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_flows"
+            },
+            {
+              "job_id": "33e7cee7-c784-43eb-b1ea-adecec4d24df",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_subscription_period"
+            },
+            {
+              "job_id": "dabe220f-245f-4a4f-8ff5-3bb730cf8028",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_opportunity_daily"
+            },
+            {
+              "job_id": "aa3c78d8-6204-4a47-9c25-d6b9f0987cb2",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_cohorts"
+            },
+            {
+              "job_id": "97aebc2d-66dd-4b21-be56-fef7ad603302",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_discrepancy_bridge"
+            },
+            {
+              "job_id": "d83cfef9-d804-4d58-82fe-ed24846e15a8",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_arr"
+            },
+            {
+              "job_id": "47d62914-20b2-4c3c-a65c-57d682e5d418",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_pipeline"
+            },
+            {
+              "job_id": "914c18d9-69cd-4eff-b6b3-8f499ddd9e8d",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_metric_values"
+            },
+            {
+              "job_id": "be2f55b3-ccf9-4df2-bc52-d745f5422af2",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_raw_revision_unique"
+            },
+            {
+              "job_id": "c8935e08-59b4-4712-bf00-a2e4c89fe9f1",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_source_coverage"
+            },
+            {
+              "job_id": "008aca11-8ba5-4692-8d38-d4e6a3f7f238",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_scd_intervals"
+            },
+            {
+              "job_id": "7b0e0447-a2cf-494d-9f43-f816cb4f62cd",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_dim_account_account_version_id.956f97e023"
+            },
+            {
+              "job_id": "12c47a2f-78de-4366-8862-25c90dff0d08",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_dim_account_account_version_id.081635f4f9"
+            },
+            {
+              "job_id": "0e483da7-31a8-4294-b20b-88793fc8a82b",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_dim_date_date_day.e3f312efb2"
+            },
+            {
+              "job_id": "9e9eb95e-c19d-436f-ae87-38955c65c9e7",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_dim_date_date_day.d56fd19199"
+            },
+            {
+              "job_id": "db9e5004-69da-4f1a-8dae-d7bb1da11c27",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_booking_events_booking_event_id.bb5998017c"
+            },
+            {
+              "job_id": "133ae31e-07e1-4b73-a416-5ea27f8ad797",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_booking_events_booking_event_id.33c401e9c1"
+            },
+            {
+              "job_id": "b91dd651-d1ae-4608-8263-ee6a44c13334",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_invoice_lines_line_id.6f58cdee9b"
+            },
+            {
+              "job_id": "ccc1106b-c9a7-4ab0-8b3e-a33d267b0f03",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_invoice_lines_line_id.56e7ba6f2a"
+            },
+            {
+              "job_id": "f9f47bef-1422-4c9c-b368-9cd425546bd7",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_invoice_settlement"
+            },
+            {
+              "job_id": "e71ab1a2-79e8-4ffa-85a0-258b60a37ad0",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_payment_invoice_reference"
+            },
+            {
+              "job_id": "6d78e417-a0a5-4f9d-bc3a-968e12f1afd8",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_payment_allocations_allocation_id.d3a9f1f778"
+            },
+            {
+              "job_id": "5399450b-3c03-45ff-8692-32638764c581",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_payment_allocations_allocation_id.902a1988a7"
+            },
+            {
+              "job_id": "6764289d-14f7-4827-90e6-a294d68689e4",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_contract_references"
+            },
+            {
+              "job_id": "0ab4be7b-21ce-4f0e-b317-e76005056c2f",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_contract_validity"
+            },
+            {
+              "job_id": "cc8f6df2-3601-41a2-bd95-cabe9056100e",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_stg_subscriptions_contract_id.2c9d4c503f"
+            },
+            {
+              "job_id": "02ec0937-13d6-4d5e-81fb-1853b0715a43",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_stg_subscriptions_contract_id.5e620e2c61"
+            },
+            {
+              "job_id": "7fd9b31f-80e3-4c5a-a83d-26ddd391bdf0",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_opportunity_contract"
+            },
+            {
+              "job_id": "410fe38a-af16-426b-964a-0356413a3a35",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_required_fact_fields"
+            },
+            {
+              "job_id": "911fe87d-2296-49f2-b637-0edc084d3691",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_stg_opportunities_event_id.a1ef70569b"
+            },
+            {
+              "job_id": "e0dd55b8-01a6-4664-8d49-c7f9f10f9157",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_stg_opportunities_event_id.2e2c7d09fe"
+            },
+            {
+              "job_id": "d48aee07-e59d-48bc-bc57-d8838f9c4062",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_flow_conservation"
+            },
+            {
+              "job_id": "24d5237b-31c8-4d5e-a326-cc8ec94d0cc0",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_subscription_period_contract_period_key.0c9046cc23"
+            },
+            {
+              "job_id": "8238cb46-2382-498d-8cb1-bbca1e902608",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_subscription_period_contract_period_key.aa9e8aefeb"
+            },
+            {
+              "job_id": "f6fe3edf-39c8-4d19-98a3-714dbec819b3",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_account_references"
+            },
+            {
+              "job_id": "4b31a353-83eb-40c3-8b86-f7ec4b7203f3",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_opportunity_daily_opportunity_day_key.d488988ebf"
+            },
+            {
+              "job_id": "2e5e03c8-5826-470e-968c-cb4092e6c7cb",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_opportunity_daily_opportunity_day_key.fba23a1aed"
+            },
+            {
+              "job_id": "06f9a78e-cd7a-4d8a-9282-c751aed52ae9",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_metric_shape"
+            }
+          ],
+          "phase": "stress_arm_a_incremental",
+          "provider_bytes_billed": 14171504640,
+          "provider_job_ids": [
+            "008aca11-8ba5-4692-8d38-d4e6a3f7f238",
+            "02ec0937-13d6-4d5e-81fb-1853b0715a43",
+            "06f9a78e-cd7a-4d8a-9282-c751aed52ae9",
+            "0ab4be7b-21ce-4f0e-b317-e76005056c2f",
+            "0e483da7-31a8-4294-b20b-88793fc8a82b",
+            "11ba2872-8a2c-46eb-8af2-b369660493d1",
+            "12c47a2f-78de-4366-8862-25c90dff0d08",
+            "133ae31e-07e1-4b73-a416-5ea27f8ad797",
+            "1b1c3924-4fcc-482a-aa4c-6ac5ea9c7d9c",
+            "24d5237b-31c8-4d5e-a326-cc8ec94d0cc0",
+            "2e5e03c8-5826-470e-968c-cb4092e6c7cb",
+            "33e7cee7-c784-43eb-b1ea-adecec4d24df",
+            "410fe38a-af16-426b-964a-0356413a3a35",
+            "47d62914-20b2-4c3c-a65c-57d682e5d418",
+            "4b31a353-83eb-40c3-8b86-f7ec4b7203f3",
+            "5399450b-3c03-45ff-8692-32638764c581",
+            "53a5ed44-856e-4988-8ffd-1d1c47ce29d3",
+            "5d02ea4c-e389-4ec0-a849-f9906eb6b5a6",
+            "5f381773-2190-42dc-b9e1-45844512fb4a",
+            "6764289d-14f7-4827-90e6-a294d68689e4",
+            "6d78e417-a0a5-4f9d-bc3a-968e12f1afd8",
+            "74052fab-3a0f-46fc-8909-24aeff3629b2",
+            "7b0e0447-a2cf-494d-9f43-f816cb4f62cd",
+            "7fd9b31f-80e3-4c5a-a83d-26ddd391bdf0",
+            "8238cb46-2382-498d-8cb1-bbca1e902608",
+            "911fe87d-2296-49f2-b637-0edc084d3691",
+            "914c18d9-69cd-4eff-b6b3-8f499ddd9e8d",
+            "92268104-9590-493e-b6bb-38db6842fd7e",
+            "92aa53d6-7779-47db-acf4-578b196c33e7",
+            "97aebc2d-66dd-4b21-be56-fef7ad603302",
+            "98b6334f-4436-4556-a6ad-f3940f186bd3",
+            "9e9eb95e-c19d-436f-ae87-38955c65c9e7",
+            "aa3c78d8-6204-4a47-9c25-d6b9f0987cb2",
+            "b91dd651-d1ae-4608-8263-ee6a44c13334",
+            "be2f55b3-ccf9-4df2-bc52-d745f5422af2",
+            "c465a341-713a-40b1-89f8-762aa1c410ed",
+            "c8935e08-59b4-4712-bf00-a2e4c89fe9f1",
+            "cc8f6df2-3601-41a2-bd95-cabe9056100e",
+            "ccc1106b-c9a7-4ab0-8b3e-a33d267b0f03",
+            "d48aee07-e59d-48bc-bc57-d8838f9c4062",
+            "d83cfef9-d804-4d58-82fe-ed24846e15a8",
+            "dabe220f-245f-4a4f-8ff5-3bb730cf8028",
+            "db9e5004-69da-4f1a-8dae-d7bb1da11c27",
+            "e0dd55b8-01a6-4664-8d49-c7f9f10f9157",
+            "e71ab1a2-79e8-4ffa-85a0-258b60a37ad0",
+            "f6fe3edf-39c8-4d19-98a3-714dbec819b3",
+            "f9f47bef-1422-4c9c-b368-9cd425546bd7"
+          ],
+          "reservation_ids": [
+            "stress_arm_a_incremental_job_0001",
+            "stress_arm_a_incremental_job_0002",
+            "stress_arm_a_incremental_job_0003",
+            "stress_arm_a_incremental_job_0004",
+            "stress_arm_a_incremental_job_0005",
+            "stress_arm_a_incremental_job_0006",
+            "stress_arm_a_incremental_job_0007",
+            "stress_arm_a_incremental_job_0008",
+            "stress_arm_a_incremental_job_0009",
+            "stress_arm_a_incremental_job_0010",
+            "stress_arm_a_incremental_job_0011",
+            "stress_arm_a_incremental_job_0012",
+            "stress_arm_a_incremental_job_0013",
+            "stress_arm_a_incremental_job_0014",
+            "stress_arm_a_incremental_job_0015",
+            "stress_arm_a_incremental_job_0016",
+            "stress_arm_a_incremental_job_0017",
+            "stress_arm_a_incremental_job_0018",
+            "stress_arm_a_incremental_job_0019",
+            "stress_arm_a_incremental_job_0020",
+            "stress_arm_a_incremental_job_0021",
+            "stress_arm_a_incremental_job_0022",
+            "stress_arm_a_incremental_job_0023",
+            "stress_arm_a_incremental_job_0024",
+            "stress_arm_a_incremental_job_0025",
+            "stress_arm_a_incremental_job_0026",
+            "stress_arm_a_incremental_job_0027",
+            "stress_arm_a_incremental_job_0028",
+            "stress_arm_a_incremental_job_0029",
+            "stress_arm_a_incremental_job_0030",
+            "stress_arm_a_incremental_job_0031",
+            "stress_arm_a_incremental_job_0032",
+            "stress_arm_a_incremental_job_0033",
+            "stress_arm_a_incremental_job_0034",
+            "stress_arm_a_incremental_job_0035",
+            "stress_arm_a_incremental_job_0036",
+            "stress_arm_a_incremental_job_0037",
+            "stress_arm_a_incremental_job_0038",
+            "stress_arm_a_incremental_job_0039",
+            "stress_arm_a_incremental_job_0040",
+            "stress_arm_a_incremental_job_0041",
+            "stress_arm_a_incremental_job_0042",
+            "stress_arm_a_incremental_job_0043",
+            "stress_arm_a_incremental_job_0044",
+            "stress_arm_a_incremental_job_0045",
+            "stress_arm_a_incremental_job_0046",
+            "stress_arm_a_incremental_job_0047"
+          ],
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_a_initial": {
+          "dbt_job_ids": [
+            "0981cefb-a41c-4188-849f-c3f0ff7b71d6",
+            "0b59279e-8c39-48bc-b78d-e9db96b7db93",
+            "0dbfd262-a73b-42c0-828c-d7bada223cf0",
+            "13b5b7df-e92c-4b27-8ada-781f0b4cdec9",
+            "17e6489d-48b7-4436-a7c0-409c2413194e",
+            "19cff068-29e5-48e5-a10c-83dec9ca3be9",
+            "1b67a07e-a577-4c8e-97e8-7b50e3862b3e",
+            "1f64f030-bdc5-48f5-9226-71bd235b1369",
+            "1f8629b1-d414-4192-bb05-e3298a6a549f",
+            "2056b652-ece3-4669-83de-ff4a5b4624fc",
+            "2217167a-baf1-42db-81a3-84f5dfdbae85",
+            "22f8a9bb-bd30-4a4e-a269-ba81d5e3b622",
+            "2372d036-edf7-40e3-bc81-a1aa1934640f",
+            "293cabc5-44e2-4f4f-875f-eb47e4406d34",
+            "39f394f4-2726-4b65-87b3-e3c500fdedcb",
+            "3b48d5c9-7559-4d7d-a39e-952a96266c0b",
+            "3baa0009-3be9-4522-b0e0-ad8d341ad8d6",
+            "43e8f006-fa04-4bca-9733-798fbcb6b17d",
+            "462429b3-bd68-4fb3-84c4-5c1f08206002",
+            "55af31e9-d5d5-4f6a-a763-6335fb206f77",
+            "5b154e6c-4ede-4edd-8ead-37d4b30e2ed5",
+            "5dfe448c-aa39-4165-bfe2-945eff6d397b",
+            "775effea-4b27-4a76-9c50-09a40ea80d3f",
+            "7e23f6ac-3e62-404e-871f-6965a927be2d",
+            "80598326-003f-4e99-a15e-c12e16e60caf",
+            "85f1d488-6c26-4aa2-89d7-48954da8d0da",
+            "96f19ab9-d37f-4999-9132-3eabc8b8ecea",
+            "9d5a9b3a-fc91-46e3-9717-840e0f952720",
+            "a009b33c-9fc7-4bd4-99fe-a2ff7c20b463",
+            "a5127c4e-af58-40c7-981e-40b0ce02e288",
+            "b0e25553-44d0-4c92-8eb2-29f4a8e6d7e8",
+            "bbf34b6f-36a6-479c-b7df-3da5257180a7",
+            "bc45ae1d-7c11-4bbb-a1de-6d60edb22b43",
+            "bcbf0c2e-412f-459c-a264-4b8d413800ed",
+            "beca6630-63e8-4f08-8646-18ca12342b1e",
+            "bf1fae94-73bf-4e22-9bb3-195b768cc2cb",
+            "d4fc88cd-cd30-4310-a05c-d0d4c42e1305",
+            "d65f441e-9193-4d3b-b91e-301553777641",
+            "da1b5545-c606-436b-925b-e473500f1466",
+            "db267e05-bac1-4a0e-802a-582d673255e3",
+            "dc365347-f092-4c24-8a9d-8061ca8f02a3",
+            "e5b0ef41-c9a9-4f60-b1fb-72cf75f84466",
+            "f4b9f425-ad06-46fc-bde3-4f4ed2bdd966",
+            "faa65e5f-a8dc-4f72-a371-6c577f2445ae",
+            "fd951b23-61ca-4137-aa26-c61fee3691de"
+          ],
+          "elapsed_seconds": 113.37855362892151,
+          "execution_outcome": "passed",
+          "models_passed": 15,
+          "node_job_bindings": [
+            {
+              "job_id": "1b67a07e-a577-4c8e-97e8-7b50e3862b3e",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.dim_account"
+            },
+            {
+              "job_id": "775effea-4b27-4a76-9c50-09a40ea80d3f",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.dim_date"
+            },
+            {
+              "job_id": "5dfe448c-aa39-4165-bfe2-945eff6d397b",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_booking_events"
+            },
+            {
+              "job_id": "d4fc88cd-cd30-4310-a05c-d0d4c42e1305",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_invoice_lines"
+            },
+            {
+              "job_id": "db267e05-bac1-4a0e-802a-582d673255e3",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_payment_allocations"
+            },
+            {
+              "job_id": "2056b652-ece3-4669-83de-ff4a5b4624fc",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.stg_subscriptions"
+            },
+            {
+              "job_id": "a009b33c-9fc7-4bd4-99fe-a2ff7c20b463",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.stg_opportunities"
+            },
+            {
+              "job_id": "0dbfd262-a73b-42c0-828c-d7bada223cf0",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_flows"
+            },
+            {
+              "job_id": "462429b3-bd68-4fb3-84c4-5c1f08206002",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_subscription_period"
+            },
+            {
+              "job_id": "17e6489d-48b7-4436-a7c0-409c2413194e",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_opportunity_daily"
+            },
+            {
+              "job_id": "293cabc5-44e2-4f4f-875f-eb47e4406d34",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_cohorts"
+            },
+            {
+              "job_id": "beca6630-63e8-4f08-8646-18ca12342b1e",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_discrepancy_bridge"
+            },
+            {
+              "job_id": "7e23f6ac-3e62-404e-871f-6965a927be2d",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_arr"
+            },
+            {
+              "job_id": "0981cefb-a41c-4188-849f-c3f0ff7b71d6",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_pipeline"
+            },
+            {
+              "job_id": "55af31e9-d5d5-4f6a-a763-6335fb206f77",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_metric_values"
+            },
+            {
+              "job_id": "bf1fae94-73bf-4e22-9bb3-195b768cc2cb",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_raw_revision_unique"
+            },
+            {
+              "job_id": "3b48d5c9-7559-4d7d-a39e-952a96266c0b",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_source_coverage"
+            },
+            {
+              "job_id": "da1b5545-c606-436b-925b-e473500f1466",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_scd_intervals"
+            },
+            {
+              "job_id": "a5127c4e-af58-40c7-981e-40b0ce02e288",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_dim_account_account_version_id.956f97e023"
+            },
+            {
+              "job_id": "96f19ab9-d37f-4999-9132-3eabc8b8ecea",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_dim_account_account_version_id.081635f4f9"
+            },
+            {
+              "job_id": "80598326-003f-4e99-a15e-c12e16e60caf",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_dim_date_date_day.e3f312efb2"
+            },
+            {
+              "job_id": "dc365347-f092-4c24-8a9d-8061ca8f02a3",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_dim_date_date_day.d56fd19199"
+            },
+            {
+              "job_id": "bcbf0c2e-412f-459c-a264-4b8d413800ed",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_booking_events_booking_event_id.bb5998017c"
+            },
+            {
+              "job_id": "b0e25553-44d0-4c92-8eb2-29f4a8e6d7e8",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_booking_events_booking_event_id.33c401e9c1"
+            },
+            {
+              "job_id": "43e8f006-fa04-4bca-9733-798fbcb6b17d",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_invoice_lines_line_id.6f58cdee9b"
+            },
+            {
+              "job_id": "3baa0009-3be9-4522-b0e0-ad8d341ad8d6",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_invoice_lines_line_id.56e7ba6f2a"
+            },
+            {
+              "job_id": "e5b0ef41-c9a9-4f60-b1fb-72cf75f84466",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_invoice_settlement"
+            },
+            {
+              "job_id": "22f8a9bb-bd30-4a4e-a269-ba81d5e3b622",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_payment_invoice_reference"
+            },
+            {
+              "job_id": "faa65e5f-a8dc-4f72-a371-6c577f2445ae",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_payment_allocations_allocation_id.d3a9f1f778"
+            },
+            {
+              "job_id": "19cff068-29e5-48e5-a10c-83dec9ca3be9",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_payment_allocations_allocation_id.902a1988a7"
+            },
+            {
+              "job_id": "39f394f4-2726-4b65-87b3-e3c500fdedcb",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_contract_references"
+            },
+            {
+              "job_id": "f4b9f425-ad06-46fc-bde3-4f4ed2bdd966",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_contract_validity"
+            },
+            {
+              "job_id": "bbf34b6f-36a6-479c-b7df-3da5257180a7",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_stg_subscriptions_contract_id.2c9d4c503f"
+            },
+            {
+              "job_id": "2217167a-baf1-42db-81a3-84f5dfdbae85",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_stg_subscriptions_contract_id.5e620e2c61"
+            },
+            {
+              "job_id": "9d5a9b3a-fc91-46e3-9717-840e0f952720",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_opportunity_contract"
+            },
+            {
+              "job_id": "5b154e6c-4ede-4edd-8ead-37d4b30e2ed5",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_required_fact_fields"
+            },
+            {
+              "job_id": "1f8629b1-d414-4192-bb05-e3298a6a549f",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_stg_opportunities_event_id.a1ef70569b"
+            },
+            {
+              "job_id": "13b5b7df-e92c-4b27-8ada-781f0b4cdec9",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_stg_opportunities_event_id.2e2c7d09fe"
+            },
+            {
+              "job_id": "0b59279e-8c39-48bc-b78d-e9db96b7db93",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_flow_conservation"
+            },
+            {
+              "job_id": "d65f441e-9193-4d3b-b91e-301553777641",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_subscription_period_contract_period_key.0c9046cc23"
+            },
+            {
+              "job_id": "85f1d488-6c26-4aa2-89d7-48954da8d0da",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_subscription_period_contract_period_key.aa9e8aefeb"
+            },
+            {
+              "job_id": "fd951b23-61ca-4137-aa26-c61fee3691de",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_account_references"
+            },
+            {
+              "job_id": "1f64f030-bdc5-48f5-9226-71bd235b1369",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_opportunity_daily_opportunity_day_key.d488988ebf"
+            },
+            {
+              "job_id": "2372d036-edf7-40e3-bc81-a1aa1934640f",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_opportunity_daily_opportunity_day_key.fba23a1aed"
+            },
+            {
+              "job_id": "bc45ae1d-7c11-4bbb-a1de-6d60edb22b43",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_metric_shape"
+            }
+          ],
+          "phase": "stress_arm_a_initial",
+          "provider_bytes_billed": 5895094272,
+          "provider_job_ids": [
+            "0981cefb-a41c-4188-849f-c3f0ff7b71d6",
+            "0b59279e-8c39-48bc-b78d-e9db96b7db93",
+            "0dbfd262-a73b-42c0-828c-d7bada223cf0",
+            "13b5b7df-e92c-4b27-8ada-781f0b4cdec9",
+            "17e6489d-48b7-4436-a7c0-409c2413194e",
+            "19cff068-29e5-48e5-a10c-83dec9ca3be9",
+            "1b67a07e-a577-4c8e-97e8-7b50e3862b3e",
+            "1f64f030-bdc5-48f5-9226-71bd235b1369",
+            "1f8629b1-d414-4192-bb05-e3298a6a549f",
+            "2056b652-ece3-4669-83de-ff4a5b4624fc",
+            "2217167a-baf1-42db-81a3-84f5dfdbae85",
+            "22f8a9bb-bd30-4a4e-a269-ba81d5e3b622",
+            "2372d036-edf7-40e3-bc81-a1aa1934640f",
+            "293cabc5-44e2-4f4f-875f-eb47e4406d34",
+            "39f394f4-2726-4b65-87b3-e3c500fdedcb",
+            "3b48d5c9-7559-4d7d-a39e-952a96266c0b",
+            "3baa0009-3be9-4522-b0e0-ad8d341ad8d6",
+            "43e8f006-fa04-4bca-9733-798fbcb6b17d",
+            "462429b3-bd68-4fb3-84c4-5c1f08206002",
+            "54f50417-3879-4b88-b560-2a42771abdb9",
+            "55af31e9-d5d5-4f6a-a763-6335fb206f77",
+            "5b154e6c-4ede-4edd-8ead-37d4b30e2ed5",
+            "5dfe448c-aa39-4165-bfe2-945eff6d397b",
+            "775effea-4b27-4a76-9c50-09a40ea80d3f",
+            "7e23f6ac-3e62-404e-871f-6965a927be2d",
+            "80598326-003f-4e99-a15e-c12e16e60caf",
+            "85f1d488-6c26-4aa2-89d7-48954da8d0da",
+            "96f19ab9-d37f-4999-9132-3eabc8b8ecea",
+            "9d5a9b3a-fc91-46e3-9717-840e0f952720",
+            "a009b33c-9fc7-4bd4-99fe-a2ff7c20b463",
+            "a5127c4e-af58-40c7-981e-40b0ce02e288",
+            "b0e25553-44d0-4c92-8eb2-29f4a8e6d7e8",
+            "bbf34b6f-36a6-479c-b7df-3da5257180a7",
+            "bc45ae1d-7c11-4bbb-a1de-6d60edb22b43",
+            "bcbf0c2e-412f-459c-a264-4b8d413800ed",
+            "beca6630-63e8-4f08-8646-18ca12342b1e",
+            "bf1fae94-73bf-4e22-9bb3-195b768cc2cb",
+            "d4fc88cd-cd30-4310-a05c-d0d4c42e1305",
+            "d65f441e-9193-4d3b-b91e-301553777641",
+            "da1b5545-c606-436b-925b-e473500f1466",
+            "db267e05-bac1-4a0e-802a-582d673255e3",
+            "dc365347-f092-4c24-8a9d-8061ca8f02a3",
+            "e5b0ef41-c9a9-4f60-b1fb-72cf75f84466",
+            "f4b9f425-ad06-46fc-bde3-4f4ed2bdd966",
+            "faa65e5f-a8dc-4f72-a371-6c577f2445ae",
+            "fd951b23-61ca-4137-aa26-c61fee3691de"
+          ],
+          "reservation_ids": [
+            "stress_arm_a_initial_job_0001",
+            "stress_arm_a_initial_job_0002",
+            "stress_arm_a_initial_job_0003",
+            "stress_arm_a_initial_job_0004",
+            "stress_arm_a_initial_job_0005",
+            "stress_arm_a_initial_job_0006",
+            "stress_arm_a_initial_job_0007",
+            "stress_arm_a_initial_job_0008",
+            "stress_arm_a_initial_job_0009",
+            "stress_arm_a_initial_job_0010",
+            "stress_arm_a_initial_job_0011",
+            "stress_arm_a_initial_job_0012",
+            "stress_arm_a_initial_job_0013",
+            "stress_arm_a_initial_job_0014",
+            "stress_arm_a_initial_job_0015",
+            "stress_arm_a_initial_job_0016",
+            "stress_arm_a_initial_job_0017",
+            "stress_arm_a_initial_job_0018",
+            "stress_arm_a_initial_job_0019",
+            "stress_arm_a_initial_job_0020",
+            "stress_arm_a_initial_job_0021",
+            "stress_arm_a_initial_job_0022",
+            "stress_arm_a_initial_job_0023",
+            "stress_arm_a_initial_job_0024",
+            "stress_arm_a_initial_job_0025",
+            "stress_arm_a_initial_job_0026",
+            "stress_arm_a_initial_job_0027",
+            "stress_arm_a_initial_job_0028",
+            "stress_arm_a_initial_job_0029",
+            "stress_arm_a_initial_job_0030",
+            "stress_arm_a_initial_job_0031",
+            "stress_arm_a_initial_job_0032",
+            "stress_arm_a_initial_job_0033",
+            "stress_arm_a_initial_job_0034",
+            "stress_arm_a_initial_job_0035",
+            "stress_arm_a_initial_job_0036",
+            "stress_arm_a_initial_job_0037",
+            "stress_arm_a_initial_job_0038",
+            "stress_arm_a_initial_job_0039",
+            "stress_arm_a_initial_job_0040",
+            "stress_arm_a_initial_job_0041",
+            "stress_arm_a_initial_job_0042",
+            "stress_arm_a_initial_job_0043",
+            "stress_arm_a_initial_job_0044",
+            "stress_arm_a_initial_job_0045",
+            "stress_arm_a_initial_job_0046"
+          ],
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_b_incremental": {
+          "dbt_job_ids": [
+            "010aa19a-1e74-4cfd-a3d6-3e6d9b2fbbe7",
+            "02098671-d4a4-4a1e-9def-ac0c21a244d6",
+            "05db2f98-34f8-4fca-bfdc-f890736a6f7d",
+            "07cfaed3-f009-4100-b29c-708a03cba5b3",
+            "0b3cbc3d-916e-4f48-a02c-3ddb0ea86e79",
+            "0b87a099-0975-4d66-bd61-d009a4d092bf",
+            "0d6f6d65-33ff-408c-abb1-2f334dbfe0e7",
+            "14675170-d6b6-4bde-94bf-7112b1de9840",
+            "26f742d6-2cb8-4739-99a2-350e47609761",
+            "2ab8970d-f28a-45f2-8fa7-bd241c38348a",
+            "35d67125-d96d-4843-ab2c-82cfd07fc9c8",
+            "3f769750-47d6-4e6a-8525-e6e0b0d8a609",
+            "41c74072-1954-4e58-bcc4-daf87449bc14",
+            "4b157835-4822-4080-80c0-d18a31c3d48e",
+            "4d628746-690e-4100-b35c-8af86bd9f0ed",
+            "4f57d2fb-7686-410e-b6f3-8c7644378045",
+            "537be690-386b-40de-ade0-6c7bc2599bce",
+            "57804e2c-e0d1-429a-9a69-43fec7dea863",
+            "5804f45b-5b88-4992-9c00-e6e4aa8fea61",
+            "674fb403-6742-4e69-8c06-3283d5040eb0",
+            "69aef27a-e95a-4c29-8e88-a292c19db200",
+            "6a5e4311-95c4-440e-ba77-c08ea9c620e7",
+            "6b509313-73e5-452c-bcd7-3d7224d72181",
+            "6f8743c8-47ee-4734-8003-00c5774d956a",
+            "74121400-0dac-4bf8-9632-bfb74a65a341",
+            "83aefcac-df77-4363-9b58-98a8b927deaf",
+            "84e86a3e-3dd9-4354-88d5-251d2915a4b1",
+            "979ee199-8d81-4a7d-bfee-4772e87973fb",
+            "9f4241b2-9944-459e-acff-ef9778800f16",
+            "a1ab1d11-d580-49f4-9ec5-ef5a643a1c58",
+            "a3bc8b9b-f3cf-47ed-927e-948faa3754b5",
+            "b0253aaa-056e-4a1d-aebb-284369634409",
+            "b8414bf5-aa87-49a8-864d-cb8b371c2960",
+            "b8e2076e-12a7-45c6-ac4b-21f5674dbe35",
+            "ba986440-0708-4648-87b7-022fbf4b13ac",
+            "bda17ea8-318d-4a99-b808-40a210a2dca3",
+            "cca75c10-66f6-4fd1-b136-df524d2458e5",
+            "d2963278-b793-4fa1-8b8f-9ef92bbd234b",
+            "d3a3deec-a4d4-4f56-8aca-b5935bcdb4a0",
+            "dace1c6e-7671-4fc3-8307-5c6eabd360b5",
+            "dd6801c0-c811-4c75-b53f-88f5b8753291",
+            "e8f671a6-0ab7-4b83-b547-9da8502526da",
+            "f1b9e35a-5093-4556-aad7-817691bab34a",
+            "f2f5636f-b79f-469d-9ae5-739e35234d8b",
+            "f3e902bd-b03b-49ea-8c9d-02e14b7312af"
+          ],
+          "elapsed_seconds": 141.5179419517517,
+          "execution_outcome": "passed",
+          "models_passed": 15,
+          "node_job_bindings": [
+            {
+              "job_id": "f1b9e35a-5093-4556-aad7-817691bab34a",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.dim_account"
+            },
+            {
+              "job_id": "dd6801c0-c811-4c75-b53f-88f5b8753291",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.dim_date"
+            },
+            {
+              "job_id": "07cfaed3-f009-4100-b29c-708a03cba5b3",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_booking_events"
+            },
+            {
+              "job_id": "a3bc8b9b-f3cf-47ed-927e-948faa3754b5",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_invoice_lines"
+            },
+            {
+              "job_id": "dace1c6e-7671-4fc3-8307-5c6eabd360b5",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_payment_allocations"
+            },
+            {
+              "job_id": "4d628746-690e-4100-b35c-8af86bd9f0ed",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.stg_subscriptions"
+            },
+            {
+              "job_id": "d3a3deec-a4d4-4f56-8aca-b5935bcdb4a0",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.stg_opportunities"
+            },
+            {
+              "job_id": "84e86a3e-3dd9-4354-88d5-251d2915a4b1",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_flows"
+            },
+            {
+              "job_id": "4f57d2fb-7686-410e-b6f3-8c7644378045",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_subscription_period"
+            },
+            {
+              "job_id": "cca75c10-66f6-4fd1-b136-df524d2458e5",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_opportunity_daily"
+            },
+            {
+              "job_id": "74121400-0dac-4bf8-9632-bfb74a65a341",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_cohorts"
+            },
+            {
+              "job_id": "d2963278-b793-4fa1-8b8f-9ef92bbd234b",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_discrepancy_bridge"
+            },
+            {
+              "job_id": "9f4241b2-9944-459e-acff-ef9778800f16",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_arr"
+            },
+            {
+              "job_id": "ba986440-0708-4648-87b7-022fbf4b13ac",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_pipeline"
+            },
+            {
+              "job_id": "0b3cbc3d-916e-4f48-a02c-3ddb0ea86e79",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_metric_values"
+            },
+            {
+              "job_id": "b8e2076e-12a7-45c6-ac4b-21f5674dbe35",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_raw_revision_unique"
+            },
+            {
+              "job_id": "4b157835-4822-4080-80c0-d18a31c3d48e",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_source_coverage"
+            },
+            {
+              "job_id": "6f8743c8-47ee-4734-8003-00c5774d956a",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_scd_intervals"
+            },
+            {
+              "job_id": "979ee199-8d81-4a7d-bfee-4772e87973fb",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_dim_account_account_version_id.956f97e023"
+            },
+            {
+              "job_id": "e8f671a6-0ab7-4b83-b547-9da8502526da",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_dim_account_account_version_id.081635f4f9"
+            },
+            {
+              "job_id": "41c74072-1954-4e58-bcc4-daf87449bc14",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_dim_date_date_day.e3f312efb2"
+            },
+            {
+              "job_id": "02098671-d4a4-4a1e-9def-ac0c21a244d6",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_dim_date_date_day.d56fd19199"
+            },
+            {
+              "job_id": "010aa19a-1e74-4cfd-a3d6-3e6d9b2fbbe7",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_booking_events_booking_event_id.bb5998017c"
+            },
+            {
+              "job_id": "674fb403-6742-4e69-8c06-3283d5040eb0",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_booking_events_booking_event_id.33c401e9c1"
+            },
+            {
+              "job_id": "f2f5636f-b79f-469d-9ae5-739e35234d8b",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_invoice_lines_line_id.6f58cdee9b"
+            },
+            {
+              "job_id": "0b87a099-0975-4d66-bd61-d009a4d092bf",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_invoice_lines_line_id.56e7ba6f2a"
+            },
+            {
+              "job_id": "57804e2c-e0d1-429a-9a69-43fec7dea863",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_invoice_settlement"
+            },
+            {
+              "job_id": "f3e902bd-b03b-49ea-8c9d-02e14b7312af",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_payment_invoice_reference"
+            },
+            {
+              "job_id": "b0253aaa-056e-4a1d-aebb-284369634409",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_payment_allocations_allocation_id.d3a9f1f778"
+            },
+            {
+              "job_id": "5804f45b-5b88-4992-9c00-e6e4aa8fea61",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_payment_allocations_allocation_id.902a1988a7"
+            },
+            {
+              "job_id": "14675170-d6b6-4bde-94bf-7112b1de9840",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_contract_references"
+            },
+            {
+              "job_id": "35d67125-d96d-4843-ab2c-82cfd07fc9c8",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_contract_validity"
+            },
+            {
+              "job_id": "2ab8970d-f28a-45f2-8fa7-bd241c38348a",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_stg_subscriptions_contract_id.2c9d4c503f"
+            },
+            {
+              "job_id": "6a5e4311-95c4-440e-ba77-c08ea9c620e7",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_stg_subscriptions_contract_id.5e620e2c61"
+            },
+            {
+              "job_id": "26f742d6-2cb8-4739-99a2-350e47609761",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_opportunity_contract"
+            },
+            {
+              "job_id": "b8414bf5-aa87-49a8-864d-cb8b371c2960",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_required_fact_fields"
+            },
+            {
+              "job_id": "6b509313-73e5-452c-bcd7-3d7224d72181",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_stg_opportunities_event_id.a1ef70569b"
+            },
+            {
+              "job_id": "0d6f6d65-33ff-408c-abb1-2f334dbfe0e7",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_stg_opportunities_event_id.2e2c7d09fe"
+            },
+            {
+              "job_id": "bda17ea8-318d-4a99-b808-40a210a2dca3",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_flow_conservation"
+            },
+            {
+              "job_id": "83aefcac-df77-4363-9b58-98a8b927deaf",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_subscription_period_contract_period_key.0c9046cc23"
+            },
+            {
+              "job_id": "3f769750-47d6-4e6a-8525-e6e0b0d8a609",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_subscription_period_contract_period_key.aa9e8aefeb"
+            },
+            {
+              "job_id": "537be690-386b-40de-ade0-6c7bc2599bce",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_account_references"
+            },
+            {
+              "job_id": "69aef27a-e95a-4c29-8e88-a292c19db200",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_opportunity_daily_opportunity_day_key.d488988ebf"
+            },
+            {
+              "job_id": "05db2f98-34f8-4fca-bfdc-f890736a6f7d",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_opportunity_daily_opportunity_day_key.fba23a1aed"
+            },
+            {
+              "job_id": "a1ab1d11-d580-49f4-9ec5-ef5a643a1c58",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_metric_shape"
+            }
+          ],
+          "phase": "stress_arm_b_incremental",
+          "provider_bytes_billed": 13218349056,
+          "provider_job_ids": [
+            "010aa19a-1e74-4cfd-a3d6-3e6d9b2fbbe7",
+            "02098671-d4a4-4a1e-9def-ac0c21a244d6",
+            "05db2f98-34f8-4fca-bfdc-f890736a6f7d",
+            "07cfaed3-f009-4100-b29c-708a03cba5b3",
+            "0b3cbc3d-916e-4f48-a02c-3ddb0ea86e79",
+            "0b87a099-0975-4d66-bd61-d009a4d092bf",
+            "0d6f6d65-33ff-408c-abb1-2f334dbfe0e7",
+            "14675170-d6b6-4bde-94bf-7112b1de9840",
+            "22c9bbdd-65e1-4a46-a195-42f81447c3d0",
+            "26f742d6-2cb8-4739-99a2-350e47609761",
+            "2ab8970d-f28a-45f2-8fa7-bd241c38348a",
+            "35d67125-d96d-4843-ab2c-82cfd07fc9c8",
+            "3f769750-47d6-4e6a-8525-e6e0b0d8a609",
+            "41c74072-1954-4e58-bcc4-daf87449bc14",
+            "4a3137de-12b1-4926-839a-fb8dc25c8efc",
+            "4b157835-4822-4080-80c0-d18a31c3d48e",
+            "4d628746-690e-4100-b35c-8af86bd9f0ed",
+            "4f57d2fb-7686-410e-b6f3-8c7644378045",
+            "537be690-386b-40de-ade0-6c7bc2599bce",
+            "57804e2c-e0d1-429a-9a69-43fec7dea863",
+            "5804f45b-5b88-4992-9c00-e6e4aa8fea61",
+            "674fb403-6742-4e69-8c06-3283d5040eb0",
+            "69aef27a-e95a-4c29-8e88-a292c19db200",
+            "6a5e4311-95c4-440e-ba77-c08ea9c620e7",
+            "6b509313-73e5-452c-bcd7-3d7224d72181",
+            "6f8743c8-47ee-4734-8003-00c5774d956a",
+            "74121400-0dac-4bf8-9632-bfb74a65a341",
+            "83aefcac-df77-4363-9b58-98a8b927deaf",
+            "84e86a3e-3dd9-4354-88d5-251d2915a4b1",
+            "979ee199-8d81-4a7d-bfee-4772e87973fb",
+            "9f4241b2-9944-459e-acff-ef9778800f16",
+            "a1ab1d11-d580-49f4-9ec5-ef5a643a1c58",
+            "a3bc8b9b-f3cf-47ed-927e-948faa3754b5",
+            "b0253aaa-056e-4a1d-aebb-284369634409",
+            "b8414bf5-aa87-49a8-864d-cb8b371c2960",
+            "b8e2076e-12a7-45c6-ac4b-21f5674dbe35",
+            "ba986440-0708-4648-87b7-022fbf4b13ac",
+            "bda17ea8-318d-4a99-b808-40a210a2dca3",
+            "c32a7d1b-b557-43c4-883a-c83ac8930015",
+            "cca75c10-66f6-4fd1-b136-df524d2458e5",
+            "d2963278-b793-4fa1-8b8f-9ef92bbd234b",
+            "d3a3deec-a4d4-4f56-8aca-b5935bcdb4a0",
+            "dace1c6e-7671-4fc3-8307-5c6eabd360b5",
+            "dd6801c0-c811-4c75-b53f-88f5b8753291",
+            "e8f671a6-0ab7-4b83-b547-9da8502526da",
+            "f1b9e35a-5093-4556-aad7-817691bab34a",
+            "f2f5636f-b79f-469d-9ae5-739e35234d8b",
+            "f3e902bd-b03b-49ea-8c9d-02e14b7312af",
+            "f7bf5142-6fd0-4051-a983-a64b397de1d8"
+          ],
+          "reservation_ids": [
+            "stress_arm_b_incremental_job_0001",
+            "stress_arm_b_incremental_job_0002",
+            "stress_arm_b_incremental_job_0003",
+            "stress_arm_b_incremental_job_0004",
+            "stress_arm_b_incremental_job_0005",
+            "stress_arm_b_incremental_job_0006",
+            "stress_arm_b_incremental_job_0007",
+            "stress_arm_b_incremental_job_0008",
+            "stress_arm_b_incremental_job_0009",
+            "stress_arm_b_incremental_job_0010",
+            "stress_arm_b_incremental_job_0011",
+            "stress_arm_b_incremental_job_0012",
+            "stress_arm_b_incremental_job_0013",
+            "stress_arm_b_incremental_job_0014",
+            "stress_arm_b_incremental_job_0015",
+            "stress_arm_b_incremental_job_0016",
+            "stress_arm_b_incremental_job_0017",
+            "stress_arm_b_incremental_job_0018",
+            "stress_arm_b_incremental_job_0019",
+            "stress_arm_b_incremental_job_0020",
+            "stress_arm_b_incremental_job_0021",
+            "stress_arm_b_incremental_job_0022",
+            "stress_arm_b_incremental_job_0023",
+            "stress_arm_b_incremental_job_0024",
+            "stress_arm_b_incremental_job_0025",
+            "stress_arm_b_incremental_job_0026",
+            "stress_arm_b_incremental_job_0027",
+            "stress_arm_b_incremental_job_0028",
+            "stress_arm_b_incremental_job_0029",
+            "stress_arm_b_incremental_job_0030",
+            "stress_arm_b_incremental_job_0031",
+            "stress_arm_b_incremental_job_0032",
+            "stress_arm_b_incremental_job_0033",
+            "stress_arm_b_incremental_job_0034",
+            "stress_arm_b_incremental_job_0035",
+            "stress_arm_b_incremental_job_0036",
+            "stress_arm_b_incremental_job_0037",
+            "stress_arm_b_incremental_job_0038",
+            "stress_arm_b_incremental_job_0039",
+            "stress_arm_b_incremental_job_0040",
+            "stress_arm_b_incremental_job_0041",
+            "stress_arm_b_incremental_job_0042",
+            "stress_arm_b_incremental_job_0043",
+            "stress_arm_b_incremental_job_0044",
+            "stress_arm_b_incremental_job_0045",
+            "stress_arm_b_incremental_job_0046",
+            "stress_arm_b_incremental_job_0047",
+            "stress_arm_b_incremental_job_0048",
+            "stress_arm_b_incremental_job_0049"
+          ],
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_b_initial": {
+          "dbt_job_ids": [
+            "038289a9-ecd4-4cd1-9ffb-6d5fec6e3ccf",
+            "0991c60a-f7a2-4a31-9ea9-ab80623ff62d",
+            "19e8a95a-9666-40c1-8fa9-a716a8a73509",
+            "1ad056d1-e12d-42c4-8139-0849db905713",
+            "1c0f6515-1906-4ea1-a014-51d2e5c5c47b",
+            "1c26d201-5db6-4263-97e6-ffca07b3a818",
+            "1e4b8ba9-d049-458a-9874-f51f53020819",
+            "20825435-db0c-439a-a9de-3cb4a50a74ce",
+            "36ee4e5b-365c-4256-b874-2e10a7d17c90",
+            "38a023cc-a88a-4e55-867a-d2a02990255f",
+            "39e06a3d-be30-4f19-8674-f1d847d80ba7",
+            "3b52f4f2-3aff-4c3a-af61-5c4b34e4e5a5",
+            "3c13e739-1ab3-42ac-8fc8-619a3d0267d3",
+            "3e0037fa-eca1-4fd2-ad4f-80482f4f7f8f",
+            "3eb6d3ef-219b-4ae2-8336-7615cc62ee9a",
+            "4c133dff-e0a4-41b8-9592-b5f10db720a9",
+            "56bda96c-9ad6-4a22-ae97-516d01b808fd",
+            "59afa032-9075-4bfb-a915-68d711efd0aa",
+            "5a4cbe50-b63a-4deb-af30-7899d537b636",
+            "6c30d6aa-5271-4906-8cad-f19528a5bf62",
+            "6fe7de91-d50f-43b0-981d-53c71fbde5ea",
+            "7204811b-ddd9-4059-b5e6-2187d41bd9d9",
+            "7b184ba8-ffe9-447a-87fc-1724925a97db",
+            "7bb368b9-5a15-4a88-82c2-472b5aee70b3",
+            "7e999ef4-fa66-44b7-bb26-be2c78345e55",
+            "7ea1ec81-186f-4cd6-b925-145cd3a99b1e",
+            "856a41d1-7aca-4a4d-a525-d01e52f2a912",
+            "8b0fbde9-b7df-4899-88a5-701fa769e733",
+            "8e738395-1613-4987-8171-e40a0cd43ed4",
+            "90e535b2-e381-4d45-8dce-9ccf925630d3",
+            "a2670078-a1e5-45b1-9588-509f09e2823e",
+            "a882515c-9cf1-4739-8b96-dcd4847b38b0",
+            "ad17c2b0-1d32-4e1e-a05a-e3516746ebe3",
+            "ad96bc1d-cf58-470c-9328-56bd698c70fb",
+            "b842ed28-eede-4b2f-bb9c-5c04c78548d3",
+            "ba2f45d7-ae27-48c6-af0c-20781a024de5",
+            "bd4425db-c35a-4b19-a37e-9550f1a0f2ae",
+            "c98ad645-fb53-4868-9a8b-3162f159067e",
+            "d46b7743-16fd-4a79-b855-f3625c2e117a",
+            "d900570e-099d-4536-95e5-b1d13c2470c8",
+            "db73c196-a1f7-4942-8d22-6eaa3eaa6946",
+            "df68beac-75c2-457e-8bdf-2e261fa7e726",
+            "e2f9b65b-1797-4941-b60c-1c21b078f775",
+            "eedeb112-f82b-4784-a6ed-4897deb49b0c",
+            "fff95eb7-95ca-4ab2-acf2-3e6f59fdad80"
+          ],
+          "elapsed_seconds": 114.15309596061707,
+          "execution_outcome": "passed",
+          "models_passed": 15,
+          "node_job_bindings": [
+            {
+              "job_id": "8b0fbde9-b7df-4899-88a5-701fa769e733",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.dim_account"
+            },
+            {
+              "job_id": "fff95eb7-95ca-4ab2-acf2-3e6f59fdad80",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.dim_date"
+            },
+            {
+              "job_id": "39e06a3d-be30-4f19-8674-f1d847d80ba7",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_booking_events"
+            },
+            {
+              "job_id": "e2f9b65b-1797-4941-b60c-1c21b078f775",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_invoice_lines"
+            },
+            {
+              "job_id": "7b184ba8-ffe9-447a-87fc-1724925a97db",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_payment_allocations"
+            },
+            {
+              "job_id": "19e8a95a-9666-40c1-8fa9-a716a8a73509",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.stg_subscriptions"
+            },
+            {
+              "job_id": "d900570e-099d-4536-95e5-b1d13c2470c8",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.stg_opportunities"
+            },
+            {
+              "job_id": "1c0f6515-1906-4ea1-a014-51d2e5c5c47b",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_flows"
+            },
+            {
+              "job_id": "3b52f4f2-3aff-4c3a-af61-5c4b34e4e5a5",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_subscription_period"
+            },
+            {
+              "job_id": "90e535b2-e381-4d45-8dce-9ccf925630d3",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_opportunity_daily"
+            },
+            {
+              "job_id": "36ee4e5b-365c-4256-b874-2e10a7d17c90",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_cohorts"
+            },
+            {
+              "job_id": "59afa032-9075-4bfb-a915-68d711efd0aa",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_discrepancy_bridge"
+            },
+            {
+              "job_id": "d46b7743-16fd-4a79-b855-f3625c2e117a",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_arr"
+            },
+            {
+              "job_id": "db73c196-a1f7-4942-8d22-6eaa3eaa6946",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_pipeline"
+            },
+            {
+              "job_id": "ad96bc1d-cf58-470c-9328-56bd698c70fb",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_metric_values"
+            },
+            {
+              "job_id": "7bb368b9-5a15-4a88-82c2-472b5aee70b3",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_raw_revision_unique"
+            },
+            {
+              "job_id": "1c26d201-5db6-4263-97e6-ffca07b3a818",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_source_coverage"
+            },
+            {
+              "job_id": "7ea1ec81-186f-4cd6-b925-145cd3a99b1e",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_scd_intervals"
+            },
+            {
+              "job_id": "ad17c2b0-1d32-4e1e-a05a-e3516746ebe3",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_dim_account_account_version_id.956f97e023"
+            },
+            {
+              "job_id": "3c13e739-1ab3-42ac-8fc8-619a3d0267d3",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_dim_account_account_version_id.081635f4f9"
+            },
+            {
+              "job_id": "1ad056d1-e12d-42c4-8139-0849db905713",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_dim_date_date_day.e3f312efb2"
+            },
+            {
+              "job_id": "ba2f45d7-ae27-48c6-af0c-20781a024de5",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_dim_date_date_day.d56fd19199"
+            },
+            {
+              "job_id": "4c133dff-e0a4-41b8-9592-b5f10db720a9",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_booking_events_booking_event_id.bb5998017c"
+            },
+            {
+              "job_id": "038289a9-ecd4-4cd1-9ffb-6d5fec6e3ccf",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_booking_events_booking_event_id.33c401e9c1"
+            },
+            {
+              "job_id": "5a4cbe50-b63a-4deb-af30-7899d537b636",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_invoice_lines_line_id.6f58cdee9b"
+            },
+            {
+              "job_id": "856a41d1-7aca-4a4d-a525-d01e52f2a912",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_invoice_lines_line_id.56e7ba6f2a"
+            },
+            {
+              "job_id": "df68beac-75c2-457e-8bdf-2e261fa7e726",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_invoice_settlement"
+            },
+            {
+              "job_id": "3e0037fa-eca1-4fd2-ad4f-80482f4f7f8f",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_payment_invoice_reference"
+            },
+            {
+              "job_id": "a882515c-9cf1-4739-8b96-dcd4847b38b0",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_payment_allocations_allocation_id.d3a9f1f778"
+            },
+            {
+              "job_id": "8e738395-1613-4987-8171-e40a0cd43ed4",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_payment_allocations_allocation_id.902a1988a7"
+            },
+            {
+              "job_id": "7e999ef4-fa66-44b7-bb26-be2c78345e55",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_contract_references"
+            },
+            {
+              "job_id": "b842ed28-eede-4b2f-bb9c-5c04c78548d3",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_contract_validity"
+            },
+            {
+              "job_id": "38a023cc-a88a-4e55-867a-d2a02990255f",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_stg_subscriptions_contract_id.2c9d4c503f"
+            },
+            {
+              "job_id": "56bda96c-9ad6-4a22-ae97-516d01b808fd",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_stg_subscriptions_contract_id.5e620e2c61"
+            },
+            {
+              "job_id": "20825435-db0c-439a-a9de-3cb4a50a74ce",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_opportunity_contract"
+            },
+            {
+              "job_id": "bd4425db-c35a-4b19-a37e-9550f1a0f2ae",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_required_fact_fields"
+            },
+            {
+              "job_id": "eedeb112-f82b-4784-a6ed-4897deb49b0c",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_stg_opportunities_event_id.a1ef70569b"
+            },
+            {
+              "job_id": "6fe7de91-d50f-43b0-981d-53c71fbde5ea",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_stg_opportunities_event_id.2e2c7d09fe"
+            },
+            {
+              "job_id": "a2670078-a1e5-45b1-9588-509f09e2823e",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_flow_conservation"
+            },
+            {
+              "job_id": "c98ad645-fb53-4868-9a8b-3162f159067e",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_subscription_period_contract_period_key.0c9046cc23"
+            },
+            {
+              "job_id": "0991c60a-f7a2-4a31-9ea9-ab80623ff62d",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_subscription_period_contract_period_key.aa9e8aefeb"
+            },
+            {
+              "job_id": "1e4b8ba9-d049-458a-9874-f51f53020819",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_account_references"
+            },
+            {
+              "job_id": "6c30d6aa-5271-4906-8cad-f19528a5bf62",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_opportunity_daily_opportunity_day_key.d488988ebf"
+            },
+            {
+              "job_id": "7204811b-ddd9-4059-b5e6-2187d41bd9d9",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_opportunity_daily_opportunity_day_key.fba23a1aed"
+            },
+            {
+              "job_id": "3eb6d3ef-219b-4ae2-8336-7615cc62ee9a",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_metric_shape"
+            }
+          ],
+          "phase": "stress_arm_b_initial",
+          "provider_bytes_billed": 4706009088,
+          "provider_job_ids": [
+            "038289a9-ecd4-4cd1-9ffb-6d5fec6e3ccf",
+            "099003f3-7acd-49a6-b8c0-6ccadc7e9938",
+            "0991c60a-f7a2-4a31-9ea9-ab80623ff62d",
+            "19e8a95a-9666-40c1-8fa9-a716a8a73509",
+            "1ad056d1-e12d-42c4-8139-0849db905713",
+            "1c0f6515-1906-4ea1-a014-51d2e5c5c47b",
+            "1c26d201-5db6-4263-97e6-ffca07b3a818",
+            "1e4b8ba9-d049-458a-9874-f51f53020819",
+            "20825435-db0c-439a-a9de-3cb4a50a74ce",
+            "36ee4e5b-365c-4256-b874-2e10a7d17c90",
+            "38a023cc-a88a-4e55-867a-d2a02990255f",
+            "39e06a3d-be30-4f19-8674-f1d847d80ba7",
+            "3b52f4f2-3aff-4c3a-af61-5c4b34e4e5a5",
+            "3c13e739-1ab3-42ac-8fc8-619a3d0267d3",
+            "3e0037fa-eca1-4fd2-ad4f-80482f4f7f8f",
+            "3eb6d3ef-219b-4ae2-8336-7615cc62ee9a",
+            "4c133dff-e0a4-41b8-9592-b5f10db720a9",
+            "56bda96c-9ad6-4a22-ae97-516d01b808fd",
+            "59afa032-9075-4bfb-a915-68d711efd0aa",
+            "5a4cbe50-b63a-4deb-af30-7899d537b636",
+            "6c30d6aa-5271-4906-8cad-f19528a5bf62",
+            "6fe7de91-d50f-43b0-981d-53c71fbde5ea",
+            "7204811b-ddd9-4059-b5e6-2187d41bd9d9",
+            "7b184ba8-ffe9-447a-87fc-1724925a97db",
+            "7bb368b9-5a15-4a88-82c2-472b5aee70b3",
+            "7e999ef4-fa66-44b7-bb26-be2c78345e55",
+            "7ea1ec81-186f-4cd6-b925-145cd3a99b1e",
+            "856a41d1-7aca-4a4d-a525-d01e52f2a912",
+            "8b0fbde9-b7df-4899-88a5-701fa769e733",
+            "8e738395-1613-4987-8171-e40a0cd43ed4",
+            "90e535b2-e381-4d45-8dce-9ccf925630d3",
+            "a2670078-a1e5-45b1-9588-509f09e2823e",
+            "a882515c-9cf1-4739-8b96-dcd4847b38b0",
+            "ad17c2b0-1d32-4e1e-a05a-e3516746ebe3",
+            "ad96bc1d-cf58-470c-9328-56bd698c70fb",
+            "b842ed28-eede-4b2f-bb9c-5c04c78548d3",
+            "ba2f45d7-ae27-48c6-af0c-20781a024de5",
+            "bd4425db-c35a-4b19-a37e-9550f1a0f2ae",
+            "c98ad645-fb53-4868-9a8b-3162f159067e",
+            "d46b7743-16fd-4a79-b855-f3625c2e117a",
+            "d900570e-099d-4536-95e5-b1d13c2470c8",
+            "db73c196-a1f7-4942-8d22-6eaa3eaa6946",
+            "df68beac-75c2-457e-8bdf-2e261fa7e726",
+            "e2f9b65b-1797-4941-b60c-1c21b078f775",
+            "e9a14072-7507-49bf-8636-20e73296cf95",
+            "eedeb112-f82b-4784-a6ed-4897deb49b0c",
+            "fff95eb7-95ca-4ab2-acf2-3e6f59fdad80"
+          ],
+          "reservation_ids": [
+            "stress_arm_b_initial_job_0001",
+            "stress_arm_b_initial_job_0002",
+            "stress_arm_b_initial_job_0003",
+            "stress_arm_b_initial_job_0004",
+            "stress_arm_b_initial_job_0005",
+            "stress_arm_b_initial_job_0006",
+            "stress_arm_b_initial_job_0007",
+            "stress_arm_b_initial_job_0008",
+            "stress_arm_b_initial_job_0009",
+            "stress_arm_b_initial_job_0010",
+            "stress_arm_b_initial_job_0011",
+            "stress_arm_b_initial_job_0012",
+            "stress_arm_b_initial_job_0013",
+            "stress_arm_b_initial_job_0014",
+            "stress_arm_b_initial_job_0015",
+            "stress_arm_b_initial_job_0016",
+            "stress_arm_b_initial_job_0017",
+            "stress_arm_b_initial_job_0018",
+            "stress_arm_b_initial_job_0019",
+            "stress_arm_b_initial_job_0020",
+            "stress_arm_b_initial_job_0021",
+            "stress_arm_b_initial_job_0022",
+            "stress_arm_b_initial_job_0023",
+            "stress_arm_b_initial_job_0024",
+            "stress_arm_b_initial_job_0025",
+            "stress_arm_b_initial_job_0026",
+            "stress_arm_b_initial_job_0027",
+            "stress_arm_b_initial_job_0028",
+            "stress_arm_b_initial_job_0029",
+            "stress_arm_b_initial_job_0030",
+            "stress_arm_b_initial_job_0031",
+            "stress_arm_b_initial_job_0032",
+            "stress_arm_b_initial_job_0033",
+            "stress_arm_b_initial_job_0034",
+            "stress_arm_b_initial_job_0035",
+            "stress_arm_b_initial_job_0036",
+            "stress_arm_b_initial_job_0037",
+            "stress_arm_b_initial_job_0038",
+            "stress_arm_b_initial_job_0039",
+            "stress_arm_b_initial_job_0040",
+            "stress_arm_b_initial_job_0041",
+            "stress_arm_b_initial_job_0042",
+            "stress_arm_b_initial_job_0043",
+            "stress_arm_b_initial_job_0044",
+            "stress_arm_b_initial_job_0045",
+            "stress_arm_b_initial_job_0046",
+            "stress_arm_b_initial_job_0047"
+          ],
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "arm_b_replay": {
+          "dbt_job_ids": [
+            "02cd624d-04d4-43d7-b037-b5f166ad0af3",
+            "05095522-8127-4d2c-9776-526a7d57ecd5",
+            "05cfaa98-0d2d-438a-8eef-b1cf28c88a37",
+            "07077690-ae8b-4ad8-a79f-87d5388c7d94",
+            "0a61af62-f4e7-4f67-b584-02f4a3e00263",
+            "0b8364c1-14ac-4f13-a3ef-b68fa2db857b",
+            "0dc4f99f-363a-46a1-b3f0-2f0114e42fe5",
+            "15f1fc1b-c576-4228-9a79-2241a589f5ea",
+            "1fdd1ef0-c850-42a8-b7c8-dda4a28161c2",
+            "22599625-e0ba-4ca3-b0dc-efb423b47c25",
+            "2272c687-b46d-4ee0-82ef-a6cf4f654c1b",
+            "28e9adbb-a5b5-4f68-ab20-32d9667d1abb",
+            "37c12761-de5b-4303-b00f-f099e8cb88b8",
+            "3c3d35ad-ac6b-491a-9abe-2b52eb47096d",
+            "5194fb6d-3daa-408b-b775-38f11fb80450",
+            "51a05d3b-4618-4698-a622-6818b37d47f3",
+            "52774ca0-c16a-4e95-8198-86868185210d",
+            "5427cc72-6fa1-4c8e-a99c-488e70308330",
+            "5a2fee38-4c29-4c0d-8507-9bc394426e4f",
+            "61ac9851-a47d-4dad-9ac7-0f643b97a57a",
+            "6298d80e-6981-4536-8911-14cba5c99761",
+            "65397039-6c1c-4de8-b7e5-23afcfbc7f43",
+            "6ae085dc-06e0-4318-87d3-aec5f64b4fea",
+            "6f2d0495-4033-44f7-8fa8-9c15c194e3b0",
+            "6f2df937-6fd1-4ec3-a41b-035a9a67b4f9",
+            "704c4d4b-b8f0-420e-8ac7-55c2c7406861",
+            "8b6e0f3c-de78-42b0-ae52-6e2dd37bf5f7",
+            "98250f51-a129-4560-b102-753b5a64dc95",
+            "a875da5d-c16e-4fa5-994e-dce10ae767e9",
+            "af79bd77-0974-4f71-b386-9791f8b1d118",
+            "b46e8a0f-2ce8-4085-a411-d830d23ad457",
+            "b985def8-1894-4c70-823f-8e74135eaf10",
+            "bacf6081-682d-4f9b-a743-fc7b2db5ba48",
+            "c3e08241-9927-4055-86dc-c37152698ac7",
+            "c53e1df7-28a9-4624-b70c-cc76b89b6851",
+            "c77deab2-5762-44ee-830f-bafe32cd7335",
+            "d2410b72-1ba1-40f6-904f-bf3671928ad6",
+            "e4878bd7-596b-4358-8fb0-6e5a034a8f16",
+            "e4c05727-9128-4450-866b-9183698f6577",
+            "e67ee1c3-9ae8-440b-92e3-67293f853c2b",
+            "ebe23c04-a69d-419f-8b12-7cdfe23aa28e",
+            "f168b9fd-71ed-4c69-b7e4-048ce92112ed",
+            "f4431d31-49d6-44f6-a472-ee84c9e04f5b",
+            "f8c84d25-da9a-450c-807b-6f650c87ea91",
+            "fc6026be-b0fd-42c5-b32f-a930619956be"
+          ],
+          "elapsed_seconds": 127.8169493675232,
+          "execution_outcome": "passed",
+          "models_passed": 15,
+          "node_job_bindings": [
+            {
+              "job_id": "ebe23c04-a69d-419f-8b12-7cdfe23aa28e",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.dim_account"
+            },
+            {
+              "job_id": "a875da5d-c16e-4fa5-994e-dce10ae767e9",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.dim_date"
+            },
+            {
+              "job_id": "1fdd1ef0-c850-42a8-b7c8-dda4a28161c2",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_booking_events"
+            },
+            {
+              "job_id": "52774ca0-c16a-4e95-8198-86868185210d",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_invoice_lines"
+            },
+            {
+              "job_id": "5194fb6d-3daa-408b-b775-38f11fb80450",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_payment_allocations"
+            },
+            {
+              "job_id": "bacf6081-682d-4f9b-a743-fc7b2db5ba48",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.stg_subscriptions"
+            },
+            {
+              "job_id": "98250f51-a129-4560-b102-753b5a64dc95",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.stg_opportunities"
+            },
+            {
+              "job_id": "65397039-6c1c-4de8-b7e5-23afcfbc7f43",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_flows"
+            },
+            {
+              "job_id": "6ae085dc-06e0-4318-87d3-aec5f64b4fea",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_subscription_period"
+            },
+            {
+              "job_id": "37c12761-de5b-4303-b00f-f099e8cb88b8",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_opportunity_daily"
+            },
+            {
+              "job_id": "c3e08241-9927-4055-86dc-c37152698ac7",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_cohorts"
+            },
+            {
+              "job_id": "f4431d31-49d6-44f6-a472-ee84c9e04f5b",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_discrepancy_bridge"
+            },
+            {
+              "job_id": "c77deab2-5762-44ee-830f-bafe32cd7335",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_arr"
+            },
+            {
+              "job_id": "fc6026be-b0fd-42c5-b32f-a930619956be",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_pipeline"
+            },
+            {
+              "job_id": "3c3d35ad-ac6b-491a-9abe-2b52eb47096d",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_metric_values"
+            },
+            {
+              "job_id": "d2410b72-1ba1-40f6-904f-bf3671928ad6",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_raw_revision_unique"
+            },
+            {
+              "job_id": "02cd624d-04d4-43d7-b037-b5f166ad0af3",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_source_coverage"
+            },
+            {
+              "job_id": "15f1fc1b-c576-4228-9a79-2241a589f5ea",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_scd_intervals"
+            },
+            {
+              "job_id": "6298d80e-6981-4536-8911-14cba5c99761",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_dim_account_account_version_id.956f97e023"
+            },
+            {
+              "job_id": "f8c84d25-da9a-450c-807b-6f650c87ea91",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_dim_account_account_version_id.081635f4f9"
+            },
+            {
+              "job_id": "5a2fee38-4c29-4c0d-8507-9bc394426e4f",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_dim_date_date_day.e3f312efb2"
+            },
+            {
+              "job_id": "51a05d3b-4618-4698-a622-6818b37d47f3",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_dim_date_date_day.d56fd19199"
+            },
+            {
+              "job_id": "6f2df937-6fd1-4ec3-a41b-035a9a67b4f9",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_booking_events_booking_event_id.bb5998017c"
+            },
+            {
+              "job_id": "0dc4f99f-363a-46a1-b3f0-2f0114e42fe5",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_booking_events_booking_event_id.33c401e9c1"
+            },
+            {
+              "job_id": "0b8364c1-14ac-4f13-a3ef-b68fa2db857b",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_invoice_lines_line_id.6f58cdee9b"
+            },
+            {
+              "job_id": "61ac9851-a47d-4dad-9ac7-0f643b97a57a",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_invoice_lines_line_id.56e7ba6f2a"
+            },
+            {
+              "job_id": "05095522-8127-4d2c-9776-526a7d57ecd5",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_invoice_settlement"
+            },
+            {
+              "job_id": "2272c687-b46d-4ee0-82ef-a6cf4f654c1b",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_payment_invoice_reference"
+            },
+            {
+              "job_id": "6f2d0495-4033-44f7-8fa8-9c15c194e3b0",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_payment_allocations_allocation_id.d3a9f1f778"
+            },
+            {
+              "job_id": "af79bd77-0974-4f71-b386-9791f8b1d118",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_payment_allocations_allocation_id.902a1988a7"
+            },
+            {
+              "job_id": "e4878bd7-596b-4358-8fb0-6e5a034a8f16",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_contract_references"
+            },
+            {
+              "job_id": "07077690-ae8b-4ad8-a79f-87d5388c7d94",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_contract_validity"
+            },
+            {
+              "job_id": "f168b9fd-71ed-4c69-b7e4-048ce92112ed",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_stg_subscriptions_contract_id.2c9d4c503f"
+            },
+            {
+              "job_id": "b985def8-1894-4c70-823f-8e74135eaf10",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_stg_subscriptions_contract_id.5e620e2c61"
+            },
+            {
+              "job_id": "b46e8a0f-2ce8-4085-a411-d830d23ad457",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_opportunity_contract"
+            },
+            {
+              "job_id": "704c4d4b-b8f0-420e-8ac7-55c2c7406861",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_required_fact_fields"
+            },
+            {
+              "job_id": "5427cc72-6fa1-4c8e-a99c-488e70308330",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_stg_opportunities_event_id.a1ef70569b"
+            },
+            {
+              "job_id": "05cfaa98-0d2d-438a-8eef-b1cf28c88a37",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_stg_opportunities_event_id.2e2c7d09fe"
+            },
+            {
+              "job_id": "28e9adbb-a5b5-4f68-ab20-32d9667d1abb",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_flow_conservation"
+            },
+            {
+              "job_id": "e4c05727-9128-4450-866b-9183698f6577",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_subscription_period_contract_period_key.0c9046cc23"
+            },
+            {
+              "job_id": "8b6e0f3c-de78-42b0-ae52-6e2dd37bf5f7",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_subscription_period_contract_period_key.aa9e8aefeb"
+            },
+            {
+              "job_id": "22599625-e0ba-4ca3-b0dc-efb423b47c25",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_account_references"
+            },
+            {
+              "job_id": "c53e1df7-28a9-4624-b70c-cc76b89b6851",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_opportunity_daily_opportunity_day_key.d488988ebf"
+            },
+            {
+              "job_id": "0a61af62-f4e7-4f67-b584-02f4a3e00263",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_opportunity_daily_opportunity_day_key.fba23a1aed"
+            },
+            {
+              "job_id": "e67ee1c3-9ae8-440b-92e3-67293f853c2b",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_metric_shape"
+            }
+          ],
+          "phase": "stress_arm_b_replay",
+          "provider_bytes_billed": 10323230720,
+          "provider_job_ids": [
+            "02cd624d-04d4-43d7-b037-b5f166ad0af3",
+            "05095522-8127-4d2c-9776-526a7d57ecd5",
+            "05cfaa98-0d2d-438a-8eef-b1cf28c88a37",
+            "07077690-ae8b-4ad8-a79f-87d5388c7d94",
+            "0a61af62-f4e7-4f67-b584-02f4a3e00263",
+            "0b8364c1-14ac-4f13-a3ef-b68fa2db857b",
+            "0dc4f99f-363a-46a1-b3f0-2f0114e42fe5",
+            "15f1fc1b-c576-4228-9a79-2241a589f5ea",
+            "1fdd1ef0-c850-42a8-b7c8-dda4a28161c2",
+            "22599625-e0ba-4ca3-b0dc-efb423b47c25",
+            "2272c687-b46d-4ee0-82ef-a6cf4f654c1b",
+            "28e9adbb-a5b5-4f68-ab20-32d9667d1abb",
+            "37c12761-de5b-4303-b00f-f099e8cb88b8",
+            "3c3d35ad-ac6b-491a-9abe-2b52eb47096d",
+            "5194fb6d-3daa-408b-b775-38f11fb80450",
+            "51a05d3b-4618-4698-a622-6818b37d47f3",
+            "52774ca0-c16a-4e95-8198-86868185210d",
+            "534c37af-84fe-42b8-9150-a381a7d77255",
+            "5427cc72-6fa1-4c8e-a99c-488e70308330",
+            "5a2fee38-4c29-4c0d-8507-9bc394426e4f",
+            "5b084683-04b0-42ee-8f3a-970504ec9216",
+            "61ac9851-a47d-4dad-9ac7-0f643b97a57a",
+            "6298d80e-6981-4536-8911-14cba5c99761",
+            "65397039-6c1c-4de8-b7e5-23afcfbc7f43",
+            "6ae085dc-06e0-4318-87d3-aec5f64b4fea",
+            "6f2d0495-4033-44f7-8fa8-9c15c194e3b0",
+            "6f2df937-6fd1-4ec3-a41b-035a9a67b4f9",
+            "704c4d4b-b8f0-420e-8ac7-55c2c7406861",
+            "840e0dcf-8183-4319-8d9f-461611a149ff",
+            "8b6e0f3c-de78-42b0-ae52-6e2dd37bf5f7",
+            "98250f51-a129-4560-b102-753b5a64dc95",
+            "a875da5d-c16e-4fa5-994e-dce10ae767e9",
+            "af79bd77-0974-4f71-b386-9791f8b1d118",
+            "b46e8a0f-2ce8-4085-a411-d830d23ad457",
+            "b985def8-1894-4c70-823f-8e74135eaf10",
+            "bacf6081-682d-4f9b-a743-fc7b2db5ba48",
+            "c3e08241-9927-4055-86dc-c37152698ac7",
+            "c53e1df7-28a9-4624-b70c-cc76b89b6851",
+            "c77deab2-5762-44ee-830f-bafe32cd7335",
+            "d2410b72-1ba1-40f6-904f-bf3671928ad6",
+            "e4878bd7-596b-4358-8fb0-6e5a034a8f16",
+            "e4c05727-9128-4450-866b-9183698f6577",
+            "e67ee1c3-9ae8-440b-92e3-67293f853c2b",
+            "ebe23c04-a69d-419f-8b12-7cdfe23aa28e",
+            "f168b9fd-71ed-4c69-b7e4-048ce92112ed",
+            "f4431d31-49d6-44f6-a472-ee84c9e04f5b",
+            "f8c84d25-da9a-450c-807b-6f650c87ea91",
+            "fc6026be-b0fd-42c5-b32f-a930619956be",
+            "ffd40f2d-3f6a-4ebc-a489-7b4801d31310"
+          ],
+          "reservation_ids": [
+            "stress_arm_b_replay_job_0001",
+            "stress_arm_b_replay_job_0002",
+            "stress_arm_b_replay_job_0003",
+            "stress_arm_b_replay_job_0004",
+            "stress_arm_b_replay_job_0005",
+            "stress_arm_b_replay_job_0006",
+            "stress_arm_b_replay_job_0007",
+            "stress_arm_b_replay_job_0008",
+            "stress_arm_b_replay_job_0009",
+            "stress_arm_b_replay_job_0010",
+            "stress_arm_b_replay_job_0011",
+            "stress_arm_b_replay_job_0012",
+            "stress_arm_b_replay_job_0013",
+            "stress_arm_b_replay_job_0014",
+            "stress_arm_b_replay_job_0015",
+            "stress_arm_b_replay_job_0016",
+            "stress_arm_b_replay_job_0017",
+            "stress_arm_b_replay_job_0018",
+            "stress_arm_b_replay_job_0019",
+            "stress_arm_b_replay_job_0020",
+            "stress_arm_b_replay_job_0021",
+            "stress_arm_b_replay_job_0022",
+            "stress_arm_b_replay_job_0023",
+            "stress_arm_b_replay_job_0024",
+            "stress_arm_b_replay_job_0025",
+            "stress_arm_b_replay_job_0026",
+            "stress_arm_b_replay_job_0027",
+            "stress_arm_b_replay_job_0028",
+            "stress_arm_b_replay_job_0029",
+            "stress_arm_b_replay_job_0030",
+            "stress_arm_b_replay_job_0031",
+            "stress_arm_b_replay_job_0032",
+            "stress_arm_b_replay_job_0033",
+            "stress_arm_b_replay_job_0034",
+            "stress_arm_b_replay_job_0035",
+            "stress_arm_b_replay_job_0036",
+            "stress_arm_b_replay_job_0037",
+            "stress_arm_b_replay_job_0038",
+            "stress_arm_b_replay_job_0039",
+            "stress_arm_b_replay_job_0040",
+            "stress_arm_b_replay_job_0041",
+            "stress_arm_b_replay_job_0042",
+            "stress_arm_b_replay_job_0043",
+            "stress_arm_b_replay_job_0044",
+            "stress_arm_b_replay_job_0045",
+            "stress_arm_b_replay_job_0046",
+            "stress_arm_b_replay_job_0047",
+            "stress_arm_b_replay_job_0048",
+            "stress_arm_b_replay_job_0049"
+          ],
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        },
+        "independent_full": {
+          "dbt_job_ids": [
+            "013de8d8-4cd2-4ce6-b198-a027557fe974",
+            "02210b2d-31e2-48f0-84ed-9e2c017eba10",
+            "02b516ed-c1f5-4533-a9ee-844b93b92c30",
+            "05a9d990-cf95-4ad3-924d-59f66a552a2e",
+            "0db382f9-ab14-4125-af34-37f3cd6e33f6",
+            "0e5c67ff-1b2f-4b1c-8ffd-d8bdaf5ca12c",
+            "173f1c16-5c04-4288-800f-3d811f769b1f",
+            "22e93ab9-ed57-444a-b915-633579c5db6f",
+            "347c42ca-424b-4aef-b909-e40e23fb2b35",
+            "34ca0d33-44b5-4f6e-bb9f-ff8c353886ce",
+            "37951fda-47dc-4a1a-b02c-dc0ed91b6a92",
+            "3da6c3ea-a01d-4325-8735-9e0bb462eaa2",
+            "458f47f1-7b41-42f7-8da3-78e8cb11233f",
+            "50e04858-5087-4d86-a9d4-f28f01d23034",
+            "58ada52d-cedc-4236-8cb3-287d30958eff",
+            "621bfb5d-7393-4cc1-bcd2-639df5eb3af0",
+            "716f0827-6e49-4c43-bc0b-2a16bdbd5caf",
+            "7bc00f19-c2db-48c1-9ac6-ceda719104af",
+            "7eb4bccb-80be-402e-97a0-598e63cc3625",
+            "84d06773-ae65-48da-84ed-354d24417c4f",
+            "8711d78d-b64d-4f4b-9f12-55cda2f39e34",
+            "8a9c594a-a62a-46af-90e0-b0d62467293e",
+            "92d7886f-cf5c-4087-ae62-a91a11dd957c",
+            "957f2698-2118-4faf-b122-4893dbfebc28",
+            "9ac65305-a30d-49c9-8ff1-53d678f2b8e1",
+            "9d7e14f3-9388-4fdf-8ef4-2072c9ac1fed",
+            "a030e063-f16f-4579-8445-0d973e5cc8d9",
+            "a09b2951-2a29-4652-9341-7500cda936f5",
+            "a1c8d474-594d-4770-a437-3d44bd3b989e",
+            "a1f6a720-cc2a-4113-bc2b-8998890e70c6",
+            "a44fed32-d758-4e32-b2ad-a46df5ab3b83",
+            "af93e46e-d857-4d3b-b25c-0344d82f199f",
+            "b9864723-fe7d-4f34-99b5-63e48ad04511",
+            "c33cf5a2-49a5-4f07-bfde-0d5ccf02a806",
+            "c914fbf5-de9a-4af3-89c4-41e71967772f",
+            "c99e70e1-32bd-484a-98ba-d29ca69d6101",
+            "ce855775-96e3-451f-9369-a3c937967671",
+            "d0cfab79-b710-43bc-85b4-c0bc4cb32b9d",
+            "d2c0f1b4-d214-4622-be05-6797bc174ced",
+            "e1d82071-d1d8-4e04-89c7-cb86e723ba66",
+            "e956f806-288d-40d0-a123-241b57e2adb7",
+            "ecfe8197-8f4d-4582-b177-aa65f1c04cb4",
+            "f317622f-3673-494b-97e2-6f40b3c19693",
+            "f4387ae9-ca00-4367-a4fe-68f738078f26",
+            "fbeacd27-9f35-48e9-8268-ebddfcb57b8d"
+          ],
+          "elapsed_seconds": 109.8710503578186,
+          "execution_outcome": "passed",
+          "models_passed": 15,
+          "node_job_bindings": [
+            {
+              "job_id": "c99e70e1-32bd-484a-98ba-d29ca69d6101",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.dim_account"
+            },
+            {
+              "job_id": "a1c8d474-594d-4770-a437-3d44bd3b989e",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.dim_date"
+            },
+            {
+              "job_id": "05a9d990-cf95-4ad3-924d-59f66a552a2e",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_booking_events"
+            },
+            {
+              "job_id": "7bc00f19-c2db-48c1-9ac6-ceda719104af",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_invoice_lines"
+            },
+            {
+              "job_id": "b9864723-fe7d-4f34-99b5-63e48ad04511",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_payment_allocations"
+            },
+            {
+              "job_id": "173f1c16-5c04-4288-800f-3d811f769b1f",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.stg_subscriptions"
+            },
+            {
+              "job_id": "fbeacd27-9f35-48e9-8268-ebddfcb57b8d",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.stg_opportunities"
+            },
+            {
+              "job_id": "e1d82071-d1d8-4e04-89c7-cb86e723ba66",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_flows"
+            },
+            {
+              "job_id": "347c42ca-424b-4aef-b909-e40e23fb2b35",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_subscription_period"
+            },
+            {
+              "job_id": "34ca0d33-44b5-4f6e-bb9f-ff8c353886ce",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.fct_opportunity_daily"
+            },
+            {
+              "job_id": "ecfe8197-8f4d-4582-b177-aa65f1c04cb4",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_cohorts"
+            },
+            {
+              "job_id": "37951fda-47dc-4a1a-b02c-dc0ed91b6a92",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_discrepancy_bridge"
+            },
+            {
+              "job_id": "f4387ae9-ca00-4367-a4fe-68f738078f26",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_arr"
+            },
+            {
+              "job_id": "92d7886f-cf5c-4087-ae62-a91a11dd957c",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_pipeline"
+            },
+            {
+              "job_id": "8711d78d-b64d-4f4b-9f12-55cda2f39e34",
+              "resource_type": "model",
+              "status": "success",
+              "unique_id": "model.revenue_metrics_bigquery.mart_metric_values"
+            },
+            {
+              "job_id": "8a9c594a-a62a-46af-90e0-b0d62467293e",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_raw_revision_unique"
+            },
+            {
+              "job_id": "c33cf5a2-49a5-4f07-bfde-0d5ccf02a806",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_source_coverage"
+            },
+            {
+              "job_id": "9ac65305-a30d-49c9-8ff1-53d678f2b8e1",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_scd_intervals"
+            },
+            {
+              "job_id": "013de8d8-4cd2-4ce6-b198-a027557fe974",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_dim_account_account_version_id.956f97e023"
+            },
+            {
+              "job_id": "a09b2951-2a29-4652-9341-7500cda936f5",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_dim_account_account_version_id.081635f4f9"
+            },
+            {
+              "job_id": "02b516ed-c1f5-4533-a9ee-844b93b92c30",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_dim_date_date_day.e3f312efb2"
+            },
+            {
+              "job_id": "c914fbf5-de9a-4af3-89c4-41e71967772f",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_dim_date_date_day.d56fd19199"
+            },
+            {
+              "job_id": "af93e46e-d857-4d3b-b25c-0344d82f199f",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_booking_events_booking_event_id.bb5998017c"
+            },
+            {
+              "job_id": "458f47f1-7b41-42f7-8da3-78e8cb11233f",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_booking_events_booking_event_id.33c401e9c1"
+            },
+            {
+              "job_id": "22e93ab9-ed57-444a-b915-633579c5db6f",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_invoice_lines_line_id.6f58cdee9b"
+            },
+            {
+              "job_id": "e956f806-288d-40d0-a123-241b57e2adb7",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_invoice_lines_line_id.56e7ba6f2a"
+            },
+            {
+              "job_id": "7eb4bccb-80be-402e-97a0-598e63cc3625",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_invoice_settlement"
+            },
+            {
+              "job_id": "621bfb5d-7393-4cc1-bcd2-639df5eb3af0",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_payment_invoice_reference"
+            },
+            {
+              "job_id": "0db382f9-ab14-4125-af34-37f3cd6e33f6",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_payment_allocations_allocation_id.d3a9f1f778"
+            },
+            {
+              "job_id": "a1f6a720-cc2a-4113-bc2b-8998890e70c6",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_payment_allocations_allocation_id.902a1988a7"
+            },
+            {
+              "job_id": "58ada52d-cedc-4236-8cb3-287d30958eff",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_contract_references"
+            },
+            {
+              "job_id": "a030e063-f16f-4579-8445-0d973e5cc8d9",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_contract_validity"
+            },
+            {
+              "job_id": "50e04858-5087-4d86-a9d4-f28f01d23034",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_stg_subscriptions_contract_id.2c9d4c503f"
+            },
+            {
+              "job_id": "02210b2d-31e2-48f0-84ed-9e2c017eba10",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_stg_subscriptions_contract_id.5e620e2c61"
+            },
+            {
+              "job_id": "0e5c67ff-1b2f-4b1c-8ffd-d8bdaf5ca12c",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_opportunity_contract"
+            },
+            {
+              "job_id": "d0cfab79-b710-43bc-85b4-c0bc4cb32b9d",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_required_fact_fields"
+            },
+            {
+              "job_id": "f317622f-3673-494b-97e2-6f40b3c19693",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_stg_opportunities_event_id.a1ef70569b"
+            },
+            {
+              "job_id": "9d7e14f3-9388-4fdf-8ef4-2072c9ac1fed",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_stg_opportunities_event_id.2e2c7d09fe"
+            },
+            {
+              "job_id": "957f2698-2118-4faf-b122-4893dbfebc28",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_flow_conservation"
+            },
+            {
+              "job_id": "3da6c3ea-a01d-4325-8735-9e0bb462eaa2",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_subscription_period_contract_period_key.0c9046cc23"
+            },
+            {
+              "job_id": "716f0827-6e49-4c43-bc0b-2a16bdbd5caf",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_subscription_period_contract_period_key.aa9e8aefeb"
+            },
+            {
+              "job_id": "a44fed32-d758-4e32-b2ad-a46df5ab3b83",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_account_references"
+            },
+            {
+              "job_id": "ce855775-96e3-451f-9369-a3c937967671",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.not_null_fct_opportunity_daily_opportunity_day_key.d488988ebf"
+            },
+            {
+              "job_id": "84d06773-ae65-48da-84ed-354d24417c4f",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.unique_fct_opportunity_daily_opportunity_day_key.fba23a1aed"
+            },
+            {
+              "job_id": "d2c0f1b4-d214-4622-be05-6797bc174ced",
+              "resource_type": "test",
+              "status": "pass",
+              "unique_id": "test.revenue_metrics_bigquery.assert_metric_shape"
+            }
+          ],
+          "phase": "stress_independent_full",
+          "provider_bytes_billed": 5895094272,
+          "provider_job_ids": [
+            "013de8d8-4cd2-4ce6-b198-a027557fe974",
+            "02210b2d-31e2-48f0-84ed-9e2c017eba10",
+            "02b516ed-c1f5-4533-a9ee-844b93b92c30",
+            "05a9d990-cf95-4ad3-924d-59f66a552a2e",
+            "0db382f9-ab14-4125-af34-37f3cd6e33f6",
+            "0e5c67ff-1b2f-4b1c-8ffd-d8bdaf5ca12c",
+            "173f1c16-5c04-4288-800f-3d811f769b1f",
+            "22e93ab9-ed57-444a-b915-633579c5db6f",
+            "347c42ca-424b-4aef-b909-e40e23fb2b35",
+            "34ca0d33-44b5-4f6e-bb9f-ff8c353886ce",
+            "37951fda-47dc-4a1a-b02c-dc0ed91b6a92",
+            "3da6c3ea-a01d-4325-8735-9e0bb462eaa2",
+            "3ed09da3-72e8-4834-a509-7ee04845c88b",
+            "458f47f1-7b41-42f7-8da3-78e8cb11233f",
+            "50e04858-5087-4d86-a9d4-f28f01d23034",
+            "58ada52d-cedc-4236-8cb3-287d30958eff",
+            "621bfb5d-7393-4cc1-bcd2-639df5eb3af0",
+            "716f0827-6e49-4c43-bc0b-2a16bdbd5caf",
+            "7bc00f19-c2db-48c1-9ac6-ceda719104af",
+            "7eb4bccb-80be-402e-97a0-598e63cc3625",
+            "84d06773-ae65-48da-84ed-354d24417c4f",
+            "8711d78d-b64d-4f4b-9f12-55cda2f39e34",
+            "8a9c594a-a62a-46af-90e0-b0d62467293e",
+            "92d7886f-cf5c-4087-ae62-a91a11dd957c",
+            "957f2698-2118-4faf-b122-4893dbfebc28",
+            "9ac65305-a30d-49c9-8ff1-53d678f2b8e1",
+            "9d7e14f3-9388-4fdf-8ef4-2072c9ac1fed",
+            "a030e063-f16f-4579-8445-0d973e5cc8d9",
+            "a09b2951-2a29-4652-9341-7500cda936f5",
+            "a1c8d474-594d-4770-a437-3d44bd3b989e",
+            "a1f6a720-cc2a-4113-bc2b-8998890e70c6",
+            "a44fed32-d758-4e32-b2ad-a46df5ab3b83",
+            "af93e46e-d857-4d3b-b25c-0344d82f199f",
+            "b9864723-fe7d-4f34-99b5-63e48ad04511",
+            "c33cf5a2-49a5-4f07-bfde-0d5ccf02a806",
+            "c914fbf5-de9a-4af3-89c4-41e71967772f",
+            "c99e70e1-32bd-484a-98ba-d29ca69d6101",
+            "ce855775-96e3-451f-9369-a3c937967671",
+            "d0cfab79-b710-43bc-85b4-c0bc4cb32b9d",
+            "d2c0f1b4-d214-4622-be05-6797bc174ced",
+            "e1d82071-d1d8-4e04-89c7-cb86e723ba66",
+            "e956f806-288d-40d0-a123-241b57e2adb7",
+            "ecfe8197-8f4d-4582-b177-aa65f1c04cb4",
+            "f317622f-3673-494b-97e2-6f40b3c19693",
+            "f4387ae9-ca00-4367-a4fe-68f738078f26",
+            "fbeacd27-9f35-48e9-8268-ebddfcb57b8d"
+          ],
+          "reservation_ids": [
+            "stress_independent_full_job_0001",
+            "stress_independent_full_job_0002",
+            "stress_independent_full_job_0003",
+            "stress_independent_full_job_0004",
+            "stress_independent_full_job_0005",
+            "stress_independent_full_job_0006",
+            "stress_independent_full_job_0007",
+            "stress_independent_full_job_0008",
+            "stress_independent_full_job_0009",
+            "stress_independent_full_job_0010",
+            "stress_independent_full_job_0011",
+            "stress_independent_full_job_0012",
+            "stress_independent_full_job_0013",
+            "stress_independent_full_job_0014",
+            "stress_independent_full_job_0015",
+            "stress_independent_full_job_0016",
+            "stress_independent_full_job_0017",
+            "stress_independent_full_job_0018",
+            "stress_independent_full_job_0019",
+            "stress_independent_full_job_0020",
+            "stress_independent_full_job_0021",
+            "stress_independent_full_job_0022",
+            "stress_independent_full_job_0023",
+            "stress_independent_full_job_0024",
+            "stress_independent_full_job_0025",
+            "stress_independent_full_job_0026",
+            "stress_independent_full_job_0027",
+            "stress_independent_full_job_0028",
+            "stress_independent_full_job_0029",
+            "stress_independent_full_job_0030",
+            "stress_independent_full_job_0031",
+            "stress_independent_full_job_0032",
+            "stress_independent_full_job_0033",
+            "stress_independent_full_job_0034",
+            "stress_independent_full_job_0035",
+            "stress_independent_full_job_0036",
+            "stress_independent_full_job_0037",
+            "stress_independent_full_job_0038",
+            "stress_independent_full_job_0039",
+            "stress_independent_full_job_0040",
+            "stress_independent_full_job_0041",
+            "stress_independent_full_job_0042",
+            "stress_independent_full_job_0043",
+            "stress_independent_full_job_0044",
+            "stress_independent_full_job_0045",
+            "stress_independent_full_job_0046"
+          ],
+          "telemetry_poll_attempts": 1,
+          "tests_passed": 30
+        }
+      },
+      "exec_metrics": [
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "cash_received",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "ALL",
+          "unit": "USD",
+          "value": "526680697.79"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "cash_received",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "APAC",
+          "unit": "USD",
+          "value": "107936054.42"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "cash_received",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "EMEA",
+          "unit": "USD",
+          "value": "108187135.71"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "cash_received",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "East",
+          "unit": "USD",
+          "value": "102241355.75"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "cash_received",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "North",
+          "unit": "USD",
+          "value": "102673491.69"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "cash_received",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "West",
+          "unit": "USD",
+          "value": "105642660.22"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": "252369",
+          "excluded": 108542,
+          "metric_id": "cohort_win_rate",
+          "numerator": "46892",
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "ALL",
+          "unit": "ratio",
+          "value": "0.18580729"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": "50492",
+          "excluded": 21686,
+          "metric_id": "cohort_win_rate",
+          "numerator": "9361",
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "APAC",
+          "unit": "ratio",
+          "value": "0.18539571"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": "50440",
+          "excluded": 21744,
+          "metric_id": "cohort_win_rate",
+          "numerator": "9377",
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "EMEA",
+          "unit": "ratio",
+          "value": "0.18590404"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": "50442",
+          "excluded": 21669,
+          "metric_id": "cohort_win_rate",
+          "numerator": "9533",
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "East",
+          "unit": "ratio",
+          "value": "0.18898933"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": "50381",
+          "excluded": 21817,
+          "metric_id": "cohort_win_rate",
+          "numerator": "9313",
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "North",
+          "unit": "ratio",
+          "value": "0.18485143"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": "50614",
+          "excluded": 21626,
+          "metric_id": "cohort_win_rate",
+          "numerator": "9308",
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "West",
+          "unit": "ratio",
+          "value": "0.18390169"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "net_bookings",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "ALL",
+          "unit": "USD",
+          "value": "587172001.7"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "net_bookings",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "APAC",
+          "unit": "USD",
+          "value": "119448758.78"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "net_bookings",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "EMEA",
+          "unit": "USD",
+          "value": "116025975.97"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "net_bookings",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "East",
+          "unit": "USD",
+          "value": "118710024.95"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "net_bookings",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "North",
+          "unit": "USD",
+          "value": "113529526"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "net_bookings",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "West",
+          "unit": "USD",
+          "value": "119457716"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "net_invoiced",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "ALL",
+          "unit": "USD",
+          "value": "568221198.58"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "net_invoiced",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "APAC",
+          "unit": "USD",
+          "value": "115878571.2"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "net_invoiced",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "EMEA",
+          "unit": "USD",
+          "value": "114773886.42"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "net_invoiced",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "East",
+          "unit": "USD",
+          "value": "111826129.62"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "net_invoiced",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "North",
+          "unit": "USD",
+          "value": "108483613.3"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "net_invoiced",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "West",
+          "unit": "USD",
+          "value": "117258998.04"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "open_pipeline",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "ALL",
+          "unit": "USD",
+          "value": "664671352.97"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "open_pipeline",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "APAC",
+          "unit": "USD",
+          "value": "132692617.2"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "open_pipeline",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "EMEA",
+          "unit": "USD",
+          "value": "133050319.29"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "open_pipeline",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "East",
+          "unit": "USD",
+          "value": "132444724.48"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "open_pipeline",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "North",
+          "unit": "USD",
+          "value": "133992432.19"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "open_pipeline",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "West",
+          "unit": "USD",
+          "value": "132491259.81"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "period_end_arr",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "ALL",
+          "unit": "USD",
+          "value": "2262648315.6"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "period_end_arr",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "APAC",
+          "unit": "USD",
+          "value": "452227958.4"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "period_end_arr",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "EMEA",
+          "unit": "USD",
+          "value": "453316065.6"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "period_end_arr",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "East",
+          "unit": "USD",
+          "value": "452122519.8"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "period_end_arr",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "North",
+          "unit": "USD",
+          "value": "452733642"
+        },
+        {
+          "definition_version": "1.0",
+          "denominator": null,
+          "excluded": 0,
+          "metric_id": "period_end_arr",
+          "numerator": null,
+          "period_end": "2026-03-31",
+          "period_start": "2026-01-01",
+          "region": "West",
+          "unit": "USD",
+          "value": "452248129.8"
+        }
+      ],
+      "non_query_operations": [
+        {
+          "blob": "stress/account_history.csv",
+          "bytes": 18144051,
+          "operation_kind": "gcs_upload",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader"
+        },
+        {
+          "job_id": "14283414-a23d-472e-82d2-ae57ebc124b7",
+          "operation_kind": "bq_load_job",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader",
+          "table": "account_history"
+        },
+        {
+          "blob": "stress/opportunity_events.csv",
+          "bytes": 81626804,
+          "operation_kind": "gcs_upload",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader"
+        },
+        {
+          "job_id": "f84f3f3d-7da0-4289-ac80-fe46262586ab",
+          "operation_kind": "bq_load_job",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader",
+          "table": "opportunity_events"
+        },
+        {
+          "blob": "stress/booking_events.csv",
+          "bytes": 62003561,
+          "operation_kind": "gcs_upload",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader"
+        },
+        {
+          "job_id": "7c58cfd9-e716-4066-b83e-29adb6b10391",
+          "operation_kind": "bq_load_job",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader",
+          "table": "booking_events"
+        },
+        {
+          "blob": "stress/invoice_lines.csv",
+          "bytes": 191429669,
+          "operation_kind": "gcs_upload",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader"
+        },
+        {
+          "job_id": "c718e805-1c7c-43dd-abde-caa1b602cf2e",
+          "operation_kind": "bq_load_job",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader",
+          "table": "invoice_lines"
+        },
+        {
+          "blob": "stress/payment_allocations.csv",
+          "bytes": 87944058,
+          "operation_kind": "gcs_upload",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader"
+        },
+        {
+          "job_id": "fc697d34-698a-4a95-9a7e-e611a8ee7c6c",
+          "operation_kind": "bq_load_job",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader",
+          "table": "payment_allocations"
+        },
+        {
+          "blob": "stress/subscription_contracts.csv",
+          "bytes": 13814788,
+          "operation_kind": "gcs_upload",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader"
+        },
+        {
+          "job_id": "437e7245-76c5-4251-83a0-e1fcfb213a03",
+          "operation_kind": "bq_load_job",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader",
+          "table": "subscription_contracts"
+        },
+        {
+          "blob": "stress/calendar.csv",
+          "bytes": 2194,
+          "operation_kind": "gcs_upload",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader"
+        },
+        {
+          "job_id": "7a123647-eaa0-446d-bc5e-b15a3b4d7c9f",
+          "operation_kind": "bq_load_job",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader",
+          "table": "calendar"
+        },
+        {
+          "blob": "stress/coverage.csv",
+          "bytes": 282,
+          "operation_kind": "gcs_upload",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader"
+        },
+        {
+          "job_id": "8d074c71-3356-460a-bbe4-d5240629949b",
+          "operation_kind": "bq_load_job",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader",
+          "table": "coverage"
+        },
+        {
+          "blob": "stress/account_attributes.csv",
+          "bytes": 4104030,
+          "operation_kind": "gcs_upload",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader"
+        },
+        {
+          "job_id": "3f40eb44-0c58-4904-959d-1b0cddf5f02d",
+          "operation_kind": "bq_load_job",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader",
+          "table": "account_attributes"
+        },
+        {
+          "blob": "stress/contract_attributes.csv",
+          "bytes": 12737728,
+          "operation_kind": "gcs_upload",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader"
+        },
+        {
+          "job_id": "b574ad28-4b0e-4c2d-8ce8-2a615540fc20",
+          "operation_kind": "bq_load_job",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader",
+          "table": "contract_attributes"
+        },
+        {
+          "blob": "stress/commercial_events.csv",
+          "bytes": 7885380,
+          "operation_kind": "gcs_upload",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader"
+        },
+        {
+          "job_id": "3c326877-553f-4a8b-82b8-ddbac20ec486",
+          "operation_kind": "bq_load_job",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader",
+          "table": "commercial_events"
+        },
+        {
+          "blob": "stress/booking_attributes.csv",
+          "bytes": 30897817,
+          "operation_kind": "gcs_upload",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader"
+        },
+        {
+          "job_id": "e9443a0a-70bd-4b1d-985c-6caf4e964363",
+          "operation_kind": "bq_load_job",
+          "outcome": "succeeded",
+          "phase": "stress_load",
+          "principal": "loader",
+          "table": "booking_attributes"
+        },
+        {
+          "blob": "stress/late_opportunity_events.csv",
+          "bytes": 213715,
+          "operation_kind": "gcs_upload",
+          "outcome": "succeeded",
+          "phase": "stress_late_load",
+          "principal": "loader"
+        },
+        {
+          "job_id": "f323efb8-28da-4f78-b322-64d2b6d3671d",
+          "operation_kind": "bq_load_job",
+          "outcome": "succeeded",
+          "phase": "stress_late_load",
+          "principal": "loader",
+          "table": "opportunity_events"
+        },
+        {
+          "ddl_operation_performed": "CREATE",
+          "ddl_target_policy_id": "rls_exec_all",
+          "job_id": "77942363-2605-4a10-b7cc-828932753ee8",
+          "operation_kind": "bq_rls_policy_ddl",
+          "outcome": "succeeded",
+          "phase": "stress_checks",
+          "principal": "builder",
+          "statement_type": "CREATE_ROW_ACCESS_POLICY"
+        },
+        {
+          "error_type": "Forbidden",
+          "job_id": "42a2c42e-a0c5-44a7-a7f3-2f86e5bf3484",
+          "operation_kind": "bq_denied_probe_job",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "regional_reader",
+          "probe": "regional_reader_publish_direct_read"
+        },
+        {
+          "error_type": "Forbidden",
+          "job_id": "41b2fbb8-6f18-4e72-9097-54236307cd7a",
+          "operation_kind": "bq_denied_probe_job",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "exec_reader",
+          "probe": "exec_reader_publish_direct_read"
+        },
+        {
+          "error_type": "Forbidden",
+          "job_id": "f9f66ea1-81b2-410a-bbff-5befdb0cc476",
+          "operation_kind": "bq_denied_probe_job",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "regional_reader",
+          "probe": "regional_reader_raw_read"
+        },
+        {
+          "error_type": "Forbidden",
+          "job_id": "d9b8bad3-e8ab-4f5f-87df-b1a694999e84",
+          "operation_kind": "bq_denied_probe_job",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "regional_reader",
+          "probe": "regional_reader_build_read"
+        },
+        {
+          "error_type": "Forbidden",
+          "job_id": "58f0e764-68ee-4ba2-b746-e27ac0327811",
+          "operation_kind": "bq_denied_probe_job",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "regional_reader",
+          "probe": "regional_reader_publish_delete"
+        },
+        {
+          "error_type": "Forbidden",
+          "job_id": "1e2a0708-3717-4e47-a4e1-76ba9707e807",
+          "operation_kind": "bq_denied_probe_job",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "exec_reader",
+          "probe": "exec_reader_raw_read"
+        },
+        {
+          "error_type": "Forbidden",
+          "job_id": "a70e0a90-68a5-4de6-a318-b47e5960594f",
+          "operation_kind": "bq_denied_probe_job",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "exec_reader",
+          "probe": "exec_reader_build_read"
+        },
+        {
+          "error_type": "Forbidden",
+          "job_id": "00927fdb-6f1b-4e43-87d6-89d9d8756024",
+          "operation_kind": "bq_denied_probe_job",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "exec_reader",
+          "probe": "exec_reader_publish_delete"
+        },
+        {
+          "error_type": "Forbidden",
+          "job_id": "d1a65e63-b7a0-45ad-bc24-121f58afc3f7",
+          "operation_kind": "bq_denied_probe_job",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "builder",
+          "probe": "builder_raw_delete"
+        },
+        {
+          "error_type": "Forbidden",
+          "job_id": "e6cfe71b-4d49-4928-a5e1-6c491dfe2377",
+          "operation_kind": "bq_denied_probe_job",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "loader",
+          "probe": "loader_build_read"
+        },
+        {
+          "error_type": "Forbidden",
+          "job_id": "6d11f790-a1e4-454b-855b-a2d313e1e8ac",
+          "operation_kind": "bq_denied_probe_job",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "loader",
+          "probe": "loader_publish_read"
+        },
+        {
+          "error_type": "Forbidden",
+          "operation_kind": "gcs_denied_probe",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "builder",
+          "probe": "builder_gcs_staging_read"
+        },
+        {
+          "error_type": "Forbidden",
+          "operation_kind": "gcs_denied_probe",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "regional_reader",
+          "probe": "regional_reader_gcs_staging_read"
+        },
+        {
+          "error_type": "Forbidden",
+          "operation_kind": "gcs_denied_probe",
+          "outcome": "denied",
+          "phase": "stress_neg_auth",
+          "principal": "exec_reader",
+          "probe": "exec_reader_gcs_staging_read"
+        }
+      ],
+      "pruning_comparison": {
+        "optimized": {
+          "period_end_pipeline_snapshot": {
+            "job_id": "d8f16608-e219-4ccb-8ccc-5907512750fb",
+            "rows": 5,
+            "total_bytes_billed": 10485760,
+            "total_bytes_processed": 3996001,
+            "total_slot_ms": 28
+          },
+          "seven_day_window_pipeline": {
+            "job_id": "60bb6c1c-e154-41ce-8431-6714cbe38ec7",
+            "rows": 35,
+            "total_bytes_billed": 28311552,
+            "total_bytes_processed": 27972007,
+            "total_slot_ms": 148
+          },
+          "single_account_opportunity_history": {
+            "job_id": "7cec9400-dd80-400a-bed4-6fad5ca0bdfb",
+            "rows": 111,
+            "total_bytes_billed": 538968064,
+            "total_bytes_processed": 538570000,
+            "total_slot_ms": 2975
+          }
+        },
+        "unoptimized": {
+          "period_end_pipeline_snapshot": {
+            "job_id": "9ef02bb1-51a6-458c-ab6c-4c815ec62c55",
+            "rows": 5,
+            "total_bytes_billed": 359661568,
+            "total_bytes_processed": 359385711,
+            "total_slot_ms": 472
+          },
+          "seven_day_window_pipeline": {
+            "job_id": "a29c6d8a-12cb-4678-b274-12878698a281",
+            "rows": 35,
+            "total_bytes_billed": 359661568,
+            "total_bytes_processed": 359385711,
+            "total_slot_ms": 477
+          },
+          "single_account_opportunity_history": {
+            "job_id": "631d0eef-9bef-41a9-be49-cd01ca4cfa22",
+            "rows": 111,
+            "total_bytes_billed": 1137704960,
+            "total_bytes_processed": 1137575652,
+            "total_slot_ms": 5485
+          }
+        }
+      },
+      "rbac_and_rls": {
+        "authorized_view_boundary_verified": true,
+        "exec_rows_observed": 36,
+        "negative_denials_verified": 14,
+        "negative_probes": [
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "regional_reader",
+            "probe": "regional_reader_publish_direct_read"
+          },
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "exec_reader",
+            "probe": "exec_reader_publish_direct_read"
+          },
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "regional_reader",
+            "probe": "regional_reader_raw_read"
+          },
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "regional_reader",
+            "probe": "regional_reader_build_read"
+          },
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "regional_reader",
+            "probe": "regional_reader_publish_delete"
+          },
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "exec_reader",
+            "probe": "exec_reader_raw_read"
+          },
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "exec_reader",
+            "probe": "exec_reader_build_read"
+          },
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "exec_reader",
+            "probe": "exec_reader_publish_delete"
+          },
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "builder",
+            "probe": "builder_raw_delete"
+          },
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "loader",
+            "probe": "loader_build_read"
+          },
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "loader",
+            "probe": "loader_publish_read"
+          },
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "builder",
+            "probe": "builder_gcs_staging_read"
+          },
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "regional_reader",
+            "probe": "regional_reader_gcs_staging_read"
+          },
+          {
+            "denied": true,
+            "error_type": "Forbidden",
+            "principal": "exec_reader",
+            "probe": "exec_reader_gcs_staging_read"
+          }
+        ],
+        "oracle_engine": "duckdb_untouched_dbt",
+        "positive_probes": [
+          {
+            "allowed": true,
+            "principal": "loader",
+            "probe": "loader_gcs_upload_and_raw_load"
+          },
+          {
+            "allowed": true,
+            "principal": "builder",
+            "probe": "builder_raw_read_and_target_write"
+          },
+          {
+            "allowed": true,
+            "principal": "regional_reader",
+            "probe": "regional_reader_authorized_view_north_only"
+          },
+          {
+            "allowed": true,
+            "principal": "exec_reader",
+            "probe": "exec_reader_authorized_view_all_regions"
+          }
+        ],
+        "positive_probes_verified": 4,
+        "rbac_and_rls_passed": true,
+        "regional_filter_value": "North",
+        "regional_rows_observed": 6
+      },
+      "scenario_checks": {
+        "account_attributes_keys": 0,
+        "booked_fee_matches_contract": 0,
+        "booking_attributes_keys": 0,
+        "booking_event_totals": 0,
+        "booking_lineage": 0,
+        "commercial_events_keys": 0,
+        "commitment_economics": 0,
+        "contract_attributes_keys": 0,
+        "descriptor_references": 0,
+        "fee_segments_do_not_overlap": 0,
+        "installed_wins_outside_current_cohort": 0,
+        "invoice_fee_and_service_dates": 0,
+        "quarterly_event_dates": 0,
+        "won_commercial_authority": 0
+      }
+    }
+  },
+  "profiles_executed": [
+    "stress"
+  ],
+  "recorded_job_ids": [
+    "008aca11-8ba5-4692-8d38-d4e6a3f7f238",
+    "00927fdb-6f1b-4e43-87d6-89d9d8756024",
+    "010aa19a-1e74-4cfd-a3d6-3e6d9b2fbbe7",
+    "013de8d8-4cd2-4ce6-b198-a027557fe974",
+    "01d17b63-5180-4f8f-9961-6d159b8a074c",
+    "02098671-d4a4-4a1e-9def-ac0c21a244d6",
+    "02210b2d-31e2-48f0-84ed-9e2c017eba10",
+    "02acb048-e89e-4a4a-9660-395e8891b5a0",
+    "02b516ed-c1f5-4533-a9ee-844b93b92c30",
+    "02cd624d-04d4-43d7-b037-b5f166ad0af3",
+    "02ec0937-13d6-4d5e-81fb-1853b0715a43",
+    "038289a9-ecd4-4cd1-9ffb-6d5fec6e3ccf",
+    "05095522-8127-4d2c-9776-526a7d57ecd5",
+    "05a9d990-cf95-4ad3-924d-59f66a552a2e",
+    "05cfaa98-0d2d-438a-8eef-b1cf28c88a37",
+    "05da86fd-4272-4585-ad87-d577ecb8a8fb",
+    "05db2f98-34f8-4fca-bfdc-f890736a6f7d",
+    "06f9a78e-cd7a-4d8a-9282-c751aed52ae9",
+    "07077690-ae8b-4ad8-a79f-87d5388c7d94",
+    "07cfaed3-f009-4100-b29c-708a03cba5b3",
+    "0981cefb-a41c-4188-849f-c3f0ff7b71d6",
+    "099003f3-7acd-49a6-b8c0-6ccadc7e9938",
+    "0991c60a-f7a2-4a31-9ea9-ab80623ff62d",
+    "0a61af62-f4e7-4f67-b584-02f4a3e00263",
+    "0ab4be7b-21ce-4f0e-b317-e76005056c2f",
+    "0b3cbc3d-916e-4f48-a02c-3ddb0ea86e79",
+    "0b4fa0a2-e9fd-4a3d-a0be-f6dcd8dc7870",
+    "0b59279e-8c39-48bc-b78d-e9db96b7db93",
+    "0b8364c1-14ac-4f13-a3ef-b68fa2db857b",
+    "0b87a099-0975-4d66-bd61-d009a4d092bf",
+    "0bfddb78-acfb-4bf2-a0d1-ff5696425606",
+    "0d6f6d65-33ff-408c-abb1-2f334dbfe0e7",
+    "0db382f9-ab14-4125-af34-37f3cd6e33f6",
+    "0dbfd262-a73b-42c0-828c-d7bada223cf0",
+    "0dc4f99f-363a-46a1-b3f0-2f0114e42fe5",
+    "0e483da7-31a8-4294-b20b-88793fc8a82b",
+    "0e5c67ff-1b2f-4b1c-8ffd-d8bdaf5ca12c",
+    "0fe84753-3f01-4921-8f57-877285f57d84",
+    "109659f9-fc70-4918-bb21-b78566c6e2bc",
+    "1197fe18-cd32-49fe-b88b-925c06784d9b",
+    "11ba2872-8a2c-46eb-8af2-b369660493d1",
+    "12c47a2f-78de-4366-8862-25c90dff0d08",
+    "133ae31e-07e1-4b73-a416-5ea27f8ad797",
+    "13954b08-17c1-45bf-9ab7-238b99874233",
+    "13a47120-44f4-43cf-af53-b73ac017b980",
+    "13b5b7df-e92c-4b27-8ada-781f0b4cdec9",
+    "13e1ae4e-4405-40c6-a927-98e940402521",
+    "14283414-a23d-472e-82d2-ae57ebc124b7",
+    "14675170-d6b6-4bde-94bf-7112b1de9840",
+    "15f1fc1b-c576-4228-9a79-2241a589f5ea",
+    "160e7929-e0e1-4b19-acfe-bcdab3bc8a1a",
+    "16a244cb-7144-4c2c-8014-97a05e377341",
+    "173f1c16-5c04-4288-800f-3d811f769b1f",
+    "17e6489d-48b7-4436-a7c0-409c2413194e",
+    "19cff068-29e5-48e5-a10c-83dec9ca3be9",
+    "19e8a95a-9666-40c1-8fa9-a716a8a73509",
+    "1ad056d1-e12d-42c4-8139-0849db905713",
+    "1b1c3924-4fcc-482a-aa4c-6ac5ea9c7d9c",
+    "1b67a07e-a577-4c8e-97e8-7b50e3862b3e",
+    "1c0f6515-1906-4ea1-a014-51d2e5c5c47b",
+    "1c26d201-5db6-4263-97e6-ffca07b3a818",
+    "1d8c0dd8-822e-413b-9eba-f15835023433",
+    "1e2a0708-3717-4e47-a4e1-76ba9707e807",
+    "1e4b8ba9-d049-458a-9874-f51f53020819",
+    "1e4d0d01-b256-440f-a899-bad442c02f0b",
+    "1e9d5e59-ff06-4969-838c-372130f29f37",
+    "1f64f030-bdc5-48f5-9226-71bd235b1369",
+    "1f8629b1-d414-4192-bb05-e3298a6a549f",
+    "1fc28d6f-c84f-43ae-ab9f-1e058d99505f",
+    "1fc6fd1b-45c2-4d6b-bcb5-4bba14c311f2",
+    "1fdd1ef0-c850-42a8-b7c8-dda4a28161c2",
+    "2056b652-ece3-4669-83de-ff4a5b4624fc",
+    "20825435-db0c-439a-a9de-3cb4a50a74ce",
+    "217cc895-fd0a-4b1d-86eb-d53f1e8c22f5",
+    "2217167a-baf1-42db-81a3-84f5dfdbae85",
+    "22599625-e0ba-4ca3-b0dc-efb423b47c25",
+    "2272c687-b46d-4ee0-82ef-a6cf4f654c1b",
+    "22c9bbdd-65e1-4a46-a195-42f81447c3d0",
+    "22e93ab9-ed57-444a-b915-633579c5db6f",
+    "22f8a9bb-bd30-4a4e-a269-ba81d5e3b622",
+    "2341ce40-8a9b-4cdc-a9e7-ff8b6b914197",
+    "2372d036-edf7-40e3-bc81-a1aa1934640f",
+    "24a9e7f4-d447-466b-a0dd-ef075ebe0936",
+    "24d5237b-31c8-4d5e-a326-cc8ec94d0cc0",
+    "2587652b-0b2e-41d0-9a28-8d02fca76d09",
+    "26f742d6-2cb8-4739-99a2-350e47609761",
+    "271264fa-bd8f-4a9f-ab35-dc1f34c9b5ec",
+    "283a8dc9-0924-4037-9ce5-edbebef3d117",
+    "2844bbc0-1481-4cd6-9360-1fd61474ab26",
+    "28e9adbb-a5b5-4f68-ab20-32d9667d1abb",
+    "2912ce48-b565-44ab-8fda-03bf87dbffe4",
+    "293cabc5-44e2-4f4f-875f-eb47e4406d34",
+    "2a0fe7bd-d578-4113-ac5f-0a86b40c56f2",
+    "2a7afb03-133c-409e-a5dc-9a741a58eacc",
+    "2ab8970d-f28a-45f2-8fa7-bd241c38348a",
+    "2d4877db-7f9c-4ce4-8d67-7a3f098408fe",
+    "2e5e03c8-5826-470e-968c-cb4092e6c7cb",
+    "2eed9b22-7a52-40c4-8a18-eb704830f365",
+    "2f41ed3e-9a77-4d86-93af-6a1afd57443e",
+    "302d4018-aded-4fce-9e4f-1d65519fe806",
+    "3202cffa-767b-4153-b0ac-c2b1e1a3f321",
+    "320821da-067e-4607-9153-62bdf9149803",
+    "32765430-a9fd-45c8-b055-a94a794866e5",
+    "33e7cee7-c784-43eb-b1ea-adecec4d24df",
+    "347c42ca-424b-4aef-b909-e40e23fb2b35",
+    "34ca0d33-44b5-4f6e-bb9f-ff8c353886ce",
+    "34fae47c-1a37-434b-8ad4-edcdc2652d2a",
+    "35d67125-d96d-4843-ab2c-82cfd07fc9c8",
+    "36e3373c-5d36-4449-9297-03efe9152c5d",
+    "36ee4e5b-365c-4256-b874-2e10a7d17c90",
+    "37358dec-936e-43fe-b510-b86d180badb0",
+    "37951fda-47dc-4a1a-b02c-dc0ed91b6a92",
+    "37c12761-de5b-4303-b00f-f099e8cb88b8",
+    "38a023cc-a88a-4e55-867a-d2a02990255f",
+    "3911c4f1-49eb-45e8-87b3-f08f5241ea36",
+    "39e06a3d-be30-4f19-8674-f1d847d80ba7",
+    "39f394f4-2726-4b65-87b3-e3c500fdedcb",
+    "3a67f3c8-ec66-42e8-941b-a6543cd1d992",
+    "3a6d53eb-415f-4dc9-89cb-3e46ae7b0307",
+    "3b091b00-5fe6-4e02-a4de-ff64548d930a",
+    "3b2479eb-227f-4e2a-a1f1-8f9001203112",
+    "3b48d5c9-7559-4d7d-a39e-952a96266c0b",
+    "3b52f4f2-3aff-4c3a-af61-5c4b34e4e5a5",
+    "3baa0009-3be9-4522-b0e0-ad8d341ad8d6",
+    "3c13e739-1ab3-42ac-8fc8-619a3d0267d3",
+    "3c326877-553f-4a8b-82b8-ddbac20ec486",
+    "3c3d35ad-ac6b-491a-9abe-2b52eb47096d",
+    "3ca6527c-d0fd-48d4-a34f-0ea50f5b881d",
+    "3da6c3ea-a01d-4325-8735-9e0bb462eaa2",
+    "3df4d00e-a318-4317-b014-f81d974e88ae",
+    "3e0037fa-eca1-4fd2-ad4f-80482f4f7f8f",
+    "3eb6d3ef-219b-4ae2-8336-7615cc62ee9a",
+    "3ed09da3-72e8-4834-a509-7ee04845c88b",
+    "3f40eb44-0c58-4904-959d-1b0cddf5f02d",
+    "3f769750-47d6-4e6a-8525-e6e0b0d8a609",
+    "3f9f51e0-0aae-4f06-aac7-64397f23a3ef",
+    "405e19fd-d82f-4acd-8574-52950e1e2891",
+    "406e5b2b-c9f1-44c5-bcb0-1431b730517b",
+    "410fe38a-af16-426b-964a-0356413a3a35",
+    "41b2fbb8-6f18-4e72-9097-54236307cd7a",
+    "41c74072-1954-4e58-bcc4-daf87449bc14",
+    "42351757-ae9b-42af-9261-0b80a0b6c95f",
+    "427ac5da-1200-4a0b-90ab-6620fccaea25",
+    "42a2c42e-a0c5-44a7-a7f3-2f86e5bf3484",
+    "42d7af14-a245-482f-b795-0c072096a661",
+    "437e7245-76c5-4251-83a0-e1fcfb213a03",
+    "43e8f006-fa04-4bca-9733-798fbcb6b17d",
+    "441e28d2-965d-4825-afa0-e96926d75d9f",
+    "458f47f1-7b41-42f7-8da3-78e8cb11233f",
+    "462429b3-bd68-4fb3-84c4-5c1f08206002",
+    "46d23d2b-f6c4-488c-99db-2e61ce367bd0",
+    "473436b5-06d2-45a4-9058-f287c9d0442d",
+    "47d62914-20b2-4c3c-a65c-57d682e5d418",
+    "498114f5-6e86-436f-b6b3-e56000ac31b0",
+    "4a3137de-12b1-4926-839a-fb8dc25c8efc",
+    "4b157835-4822-4080-80c0-d18a31c3d48e",
+    "4b31a353-83eb-40c3-8b86-f7ec4b7203f3",
+    "4c133dff-e0a4-41b8-9592-b5f10db720a9",
+    "4c45ee2a-689f-4c08-8390-55c79afd9c6d",
+    "4c4d58b8-232f-4669-acc6-bda2d441acf3",
+    "4d628746-690e-4100-b35c-8af86bd9f0ed",
+    "4d848c82-3a47-48f6-89bb-47e2b3d16c58",
+    "4dd4154e-9a06-4001-9073-68619eb4fa1d",
+    "4ddb41db-7b77-4be8-8e74-3098412283b6",
+    "4edd6c6e-d5e1-4e8a-a35c-f1d80154b069",
+    "4f3e0c1c-afb7-4de2-981c-158da3587fc2",
+    "4f57d2fb-7686-410e-b6f3-8c7644378045",
+    "4f73317d-79d2-445a-b4ed-7a60175b0137",
+    "503977c3-5705-4099-8eb5-88f527bde931",
+    "50e04858-5087-4d86-a9d4-f28f01d23034",
+    "5194fb6d-3daa-408b-b775-38f11fb80450",
+    "51a05d3b-4618-4698-a622-6818b37d47f3",
+    "51ddb007-2ab5-4737-b0fa-14b3e826c4f8",
+    "51fe10da-9de9-41fe-8d2d-87d9394943cc",
+    "52774ca0-c16a-4e95-8198-86868185210d",
+    "534c37af-84fe-42b8-9150-a381a7d77255",
+    "537be690-386b-40de-ade0-6c7bc2599bce",
+    "5399450b-3c03-45ff-8692-32638764c581",
+    "53a5ed44-856e-4988-8ffd-1d1c47ce29d3",
+    "5427cc72-6fa1-4c8e-a99c-488e70308330",
+    "54e3b33e-1325-453a-a9ab-1e9ea002e028",
+    "54f50417-3879-4b88-b560-2a42771abdb9",
+    "55af31e9-d5d5-4f6a-a763-6335fb206f77",
+    "5612e73b-fc5d-4cef-af7c-6ce15f318a12",
+    "56bda96c-9ad6-4a22-ae97-516d01b808fd",
+    "57804e2c-e0d1-429a-9a69-43fec7dea863",
+    "57e0bf75-d184-46e8-97f2-04474d89a166",
+    "5804f45b-5b88-4992-9c00-e6e4aa8fea61",
+    "58ada52d-cedc-4236-8cb3-287d30958eff",
+    "58f0e764-68ee-4ba2-b746-e27ac0327811",
+    "59afa032-9075-4bfb-a915-68d711efd0aa",
+    "5a2fee38-4c29-4c0d-8507-9bc394426e4f",
+    "5a4cbe50-b63a-4deb-af30-7899d537b636",
+    "5a840eca-da9d-4985-92f2-2d963a12fc7f",
+    "5b084683-04b0-42ee-8f3a-970504ec9216",
+    "5b13ac2d-48d8-4784-93b9-c8d876b43109",
+    "5b154e6c-4ede-4edd-8ead-37d4b30e2ed5",
+    "5d02ea4c-e389-4ec0-a849-f9906eb6b5a6",
+    "5dfe448c-aa39-4165-bfe2-945eff6d397b",
+    "5e63aec6-36c8-455e-99df-77c4e1571b43",
+    "5e6aad13-0803-4a0a-8752-fd8044176687",
+    "5f02a1e5-d362-4ae4-aabb-139d6c1df77e",
+    "5f381773-2190-42dc-b9e1-45844512fb4a",
+    "5fa46dfc-9abf-43cd-b805-b8785d309427",
+    "5fd7ff42-2dc7-40bf-a968-4ad6d42e14da",
+    "60bb6c1c-e154-41ce-8431-6714cbe38ec7",
+    "61ac9851-a47d-4dad-9ac7-0f643b97a57a",
+    "621bfb5d-7393-4cc1-bcd2-639df5eb3af0",
+    "6298d80e-6981-4536-8911-14cba5c99761",
+    "63086c35-0107-4830-9910-9624390f4b90",
+    "631d0eef-9bef-41a9-be49-cd01ca4cfa22",
+    "65397039-6c1c-4de8-b7e5-23afcfbc7f43",
+    "6712a6c6-9757-4aaf-bf9c-02f0361acd73",
+    "674fb403-6742-4e69-8c06-3283d5040eb0",
+    "6764289d-14f7-4827-90e6-a294d68689e4",
+    "677732c9-2867-4da2-8063-b4bb592473ac",
+    "69879466-e2d4-45e0-b53c-d6a6c9cda6a0",
+    "69aef27a-e95a-4c29-8e88-a292c19db200",
+    "69de78f6-869e-4da3-a24c-233b6fe4974a",
+    "6a5e4311-95c4-440e-ba77-c08ea9c620e7",
+    "6ae085dc-06e0-4318-87d3-aec5f64b4fea",
+    "6b134c41-6521-4e3a-a6b8-9b76fd70ac42",
+    "6b509313-73e5-452c-bcd7-3d7224d72181",
+    "6c22e37d-6941-470d-81fd-c50e1afdc31a",
+    "6c30d6aa-5271-4906-8cad-f19528a5bf62",
+    "6c5dff4e-f703-4d92-bbf9-5e4873f3d599",
+    "6d11f790-a1e4-454b-855b-a2d313e1e8ac",
+    "6d568438-a483-4785-8887-17cc0dc3f4b0",
+    "6d78e417-a0a5-4f9d-bc3a-968e12f1afd8",
+    "6db7945d-bf6b-49a6-9ce5-6de69242b965",
+    "6db7fbc4-dd4f-493d-b716-f61808726c30",
+    "6dce2689-b687-467b-9adb-3fab9508cca3",
+    "6f08c97c-cf90-409d-9e2c-f6cd22e236ea",
+    "6f2d0495-4033-44f7-8fa8-9c15c194e3b0",
+    "6f2df937-6fd1-4ec3-a41b-035a9a67b4f9",
+    "6f8743c8-47ee-4734-8003-00c5774d956a",
+    "6fe7de91-d50f-43b0-981d-53c71fbde5ea",
+    "70262e2e-851d-4b07-804d-cfe58899c4a1",
+    "704c4d4b-b8f0-420e-8ac7-55c2c7406861",
+    "70caca2c-400a-4f7b-b0c3-f24da99786af",
+    "715b17ce-8005-4da2-98d3-6ada56ef2803",
+    "716f0827-6e49-4c43-bc0b-2a16bdbd5caf",
+    "7204811b-ddd9-4059-b5e6-2187d41bd9d9",
+    "7312fbe7-09b9-4d70-812e-5f8da9c0de39",
+    "73757a15-088e-4192-91a1-ff08e9f101f0",
+    "73bac096-4903-4387-97de-2da16f6ce9d2",
+    "73c36eca-9b9b-44b3-ae80-c06dc39319f0",
+    "74052fab-3a0f-46fc-8909-24aeff3629b2",
+    "74121400-0dac-4bf8-9632-bfb74a65a341",
+    "74c1b5da-1cd7-4c91-ac81-ee7ca93f938a",
+    "74fe83fe-0799-4d0a-a329-629377e7363d",
+    "7531869f-8830-4e34-a95d-5f384f22db09",
+    "756cf167-362a-4a70-b590-7b96983e8a94",
+    "7578001b-fbc2-4076-bb1a-e76c93cca84e",
+    "757b0af7-e806-4647-b474-9bb03dba42a3",
+    "757cf547-4b5d-4470-b6f2-666aaeb6b47f",
+    "775effea-4b27-4a76-9c50-09a40ea80d3f",
+    "77942363-2605-4a10-b7cc-828932753ee8",
+    "792cb5ca-43cf-4c19-9840-c24e2fcc5b18",
+    "7a123647-eaa0-446d-bc5e-b15a3b4d7c9f",
+    "7a731668-263e-4455-9b48-58ce25de80ce",
+    "7b0e0447-a2cf-494d-9f43-f816cb4f62cd",
+    "7b184ba8-ffe9-447a-87fc-1724925a97db",
+    "7bb368b9-5a15-4a88-82c2-472b5aee70b3",
+    "7bc00f19-c2db-48c1-9ac6-ceda719104af",
+    "7c58cfd9-e716-4066-b83e-29adb6b10391",
+    "7cb28fcc-57f3-4852-aea2-1540466bab0f",
+    "7cec9400-dd80-400a-bed4-6fad5ca0bdfb",
+    "7de56ad1-848e-4560-aa84-02b5c3d85ccb",
+    "7e1a6f4b-db52-4b04-981d-d9412e778d4b",
+    "7e23f6ac-3e62-404e-871f-6965a927be2d",
+    "7e999ef4-fa66-44b7-bb26-be2c78345e55",
+    "7ea1ec81-186f-4cd6-b925-145cd3a99b1e",
+    "7eb4bccb-80be-402e-97a0-598e63cc3625",
+    "7f1b3387-f026-4bdd-9ae5-40fbc69a13dc",
+    "7fd9b31f-80e3-4c5a-a83d-26ddd391bdf0",
+    "7fe61dca-89fa-4dbe-94f7-83496b3dcbad",
+    "80598326-003f-4e99-a15e-c12e16e60caf",
+    "81956d47-52db-4085-9162-4acfcdfeff72",
+    "81bfbad6-f0a7-4254-ad11-aa0a91968e4c",
+    "8218bc9f-5916-4ec2-b352-a0043d6988a7",
+    "8238cb46-2382-498d-8cb1-bbca1e902608",
+    "83aefcac-df77-4363-9b58-98a8b927deaf",
+    "840e0dcf-8183-4319-8d9f-461611a149ff",
+    "84d06773-ae65-48da-84ed-354d24417c4f",
+    "84e86a3e-3dd9-4354-88d5-251d2915a4b1",
+    "8541e553-1267-4740-b8c7-c4d0d7576095",
+    "856a41d1-7aca-4a4d-a525-d01e52f2a912",
+    "857a6494-70f6-4ff3-a8e4-611ee1e989f2",
+    "85f1d488-6c26-4aa2-89d7-48954da8d0da",
+    "8711d78d-b64d-4f4b-9f12-55cda2f39e34",
+    "87bc7294-e6f8-40de-a4e5-9e1b98a4dab6",
+    "88ec358c-1fa2-431b-84e3-f3b70959d336",
+    "8a9c594a-a62a-46af-90e0-b0d62467293e",
+    "8abd5b46-fccd-4246-8608-0802dfc4669d",
+    "8b0fbde9-b7df-4899-88a5-701fa769e733",
+    "8b6e0f3c-de78-42b0-ae52-6e2dd37bf5f7",
+    "8bb1db73-9665-44ca-bd87-0f071cc4ccf5",
+    "8c2ff690-0c46-4be7-b2e3-c0d50342fe8c",
+    "8d074c71-3356-460a-bbe4-d5240629949b",
+    "8d742f8c-6184-47d0-a5c0-e315af9d246d",
+    "8d930420-b77d-4356-9d1d-12235898e19f",
+    "8d9ca0b0-7c9a-450d-957f-3577eb6817bf",
+    "8e738395-1613-4987-8171-e40a0cd43ed4",
+    "90e535b2-e381-4d45-8dce-9ccf925630d3",
+    "911fe87d-2296-49f2-b637-0edc084d3691",
+    "914c18d9-69cd-4eff-b6b3-8f499ddd9e8d",
+    "92268104-9590-493e-b6bb-38db6842fd7e",
+    "92654e6d-0ac9-498e-8009-e25968a5d17b",
+    "92aa53d6-7779-47db-acf4-578b196c33e7",
+    "92d7886f-cf5c-4087-ae62-a91a11dd957c",
+    "9304457b-f12e-46dd-9930-77e5396150f8",
+    "94964489-0b43-463c-8c16-887cb520e06f",
+    "957f2698-2118-4faf-b122-4893dbfebc28",
+    "95a2b379-a139-488a-9999-f178ab25e1db",
+    "95cb4e30-d1a9-4340-9412-a67996e7ba8e",
+    "96f19ab9-d37f-4999-9132-3eabc8b8ecea",
+    "979ee199-8d81-4a7d-bfee-4772e87973fb",
+    "97aebc2d-66dd-4b21-be56-fef7ad603302",
+    "98250f51-a129-4560-b102-753b5a64dc95",
+    "983e892e-d0fe-4dba-b039-f051c18b6dae",
+    "98b6334f-4436-4556-a6ad-f3940f186bd3",
+    "9928b93b-c54c-40f5-9c38-011ecd4b66a5",
+    "9ac65305-a30d-49c9-8ff1-53d678f2b8e1",
+    "9b8f6a20-1fc2-49f7-9821-045dfd798cd6",
+    "9c3f5a6d-6610-4485-bd0b-185779e60e18",
+    "9d5a9b3a-fc91-46e3-9717-840e0f952720",
+    "9d7e14f3-9388-4fdf-8ef4-2072c9ac1fed",
+    "9da28586-25c4-45a5-a66a-78371b7619b5",
+    "9e4bed27-fa85-4949-ae0b-452a3c831c0b",
+    "9e9eb95e-c19d-436f-ae87-38955c65c9e7",
+    "9ef02bb1-51a6-458c-ab6c-4c815ec62c55",
+    "9f4241b2-9944-459e-acff-ef9778800f16",
+    "9fd579c0-798f-4472-9140-a8159bfecc29",
+    "a009b33c-9fc7-4bd4-99fe-a2ff7c20b463",
+    "a030e063-f16f-4579-8445-0d973e5cc8d9",
+    "a09b2951-2a29-4652-9341-7500cda936f5",
+    "a1ab1d11-d580-49f4-9ec5-ef5a643a1c58",
+    "a1c8d474-594d-4770-a437-3d44bd3b989e",
+    "a1f6a720-cc2a-4113-bc2b-8998890e70c6",
+    "a2655185-fb20-45bb-afe3-54c544785be2",
+    "a2670078-a1e5-45b1-9588-509f09e2823e",
+    "a29c6d8a-12cb-4678-b274-12878698a281",
+    "a2d19082-775c-485e-ad95-045672c4a601",
+    "a3779ea8-2ecd-4474-a279-27e81b6ceb9e",
+    "a3bc8b9b-f3cf-47ed-927e-948faa3754b5",
+    "a44fed32-d758-4e32-b2ad-a46df5ab3b83",
+    "a5127c4e-af58-40c7-981e-40b0ce02e288",
+    "a70e0a90-68a5-4de6-a318-b47e5960594f",
+    "a875da5d-c16e-4fa5-994e-dce10ae767e9",
+    "a882515c-9cf1-4739-8b96-dcd4847b38b0",
+    "a8902be3-71ee-4235-aa9c-b9266b53d446",
+    "a8c444fe-f143-4177-bae9-d8c566d1a213",
+    "aa3c78d8-6204-4a47-9c25-d6b9f0987cb2",
+    "ab209cfd-3dcb-4f92-8c52-bbe0134a308d",
+    "ab4576bd-cb8f-43b2-98b8-cbfcfc7d03c4",
+    "ac3a1fe9-c91a-48b8-b21f-a3f67a2624cd",
+    "ad17c2b0-1d32-4e1e-a05a-e3516746ebe3",
+    "ad6cf2aa-990b-4e42-91db-e24bfe6fcaa1",
+    "ad96bc1d-cf58-470c-9328-56bd698c70fb",
+    "af0c236b-0a15-496b-b229-775496095eca",
+    "af79bd77-0974-4f71-b386-9791f8b1d118",
+    "af93e46e-d857-4d3b-b25c-0344d82f199f",
+    "afa536d6-e52a-49c1-8063-0d592b65231a",
+    "b0253aaa-056e-4a1d-aebb-284369634409",
+    "b0e25553-44d0-4c92-8eb2-29f4a8e6d7e8",
+    "b1801d1c-2651-4f17-8b1f-f5112d57af85",
+    "b22415f7-c506-4f86-8adb-76907967e22a",
+    "b2d64c7a-411e-4adb-9245-c5d206e4d7b6",
+    "b3ef0b3f-8be6-4041-b402-04dfd8b8e6cf",
+    "b46e8a0f-2ce8-4085-a411-d830d23ad457",
+    "b5194a54-efe4-4d58-ab10-64c3ad5478ec",
+    "b574ad28-4b0e-4c2d-8ce8-2a615540fc20",
+    "b72e52e8-a56e-4181-8d1b-8f9a1ebcc475",
+    "b8414bf5-aa87-49a8-864d-cb8b371c2960",
+    "b842ed28-eede-4b2f-bb9c-5c04c78548d3",
+    "b85309e4-72bf-48f9-aab0-0ff134da499f",
+    "b8e2076e-12a7-45c6-ac4b-21f5674dbe35",
+    "b91dd651-d1ae-4608-8263-ee6a44c13334",
+    "b93198c6-3fcb-4e6e-ab6a-07144920b8ea",
+    "b985def8-1894-4c70-823f-8e74135eaf10",
+    "b9864723-fe7d-4f34-99b5-63e48ad04511",
+    "ba2f45d7-ae27-48c6-af0c-20781a024de5",
+    "ba986440-0708-4648-87b7-022fbf4b13ac",
+    "bacf6081-682d-4f9b-a743-fc7b2db5ba48",
+    "bb22ee0d-3e6f-42ce-93fb-6da109bcd88d",
+    "bb57aaab-2fae-4d2d-8298-fac0522ee0be",
+    "bbf34b6f-36a6-479c-b7df-3da5257180a7",
+    "bc45ae1d-7c11-4bbb-a1de-6d60edb22b43",
+    "bcbd1270-b972-49ec-ac52-0aa8b02f5745",
+    "bcbf0c2e-412f-459c-a264-4b8d413800ed",
+    "bd4425db-c35a-4b19-a37e-9550f1a0f2ae",
+    "bda17ea8-318d-4a99-b808-40a210a2dca3",
+    "be2f55b3-ccf9-4df2-bc52-d745f5422af2",
+    "beca6630-63e8-4f08-8646-18ca12342b1e",
+    "bf1fae94-73bf-4e22-9bb3-195b768cc2cb",
+    "c1b16b88-528d-43e2-8d46-0330cd6d59d9",
+    "c1b40e81-bc6a-4d5e-a80e-d5621e2a3bee",
+    "c32a7d1b-b557-43c4-883a-c83ac8930015",
+    "c33cf5a2-49a5-4f07-bfde-0d5ccf02a806",
+    "c36cc92f-6231-4595-968b-d8055010797b",
+    "c3809348-b4f9-48d4-9cf4-47abe2f3b922",
+    "c3e08241-9927-4055-86dc-c37152698ac7",
+    "c41ecd39-ec02-4d9f-b276-ab4cb7be3885",
+    "c465a341-713a-40b1-89f8-762aa1c410ed",
+    "c46b17b1-ae29-4075-8881-3d55bced5157",
+    "c53e1df7-28a9-4624-b70c-cc76b89b6851",
+    "c56f5e9c-12e9-428e-9aa1-513bec3d7398",
+    "c66f0a0c-f37b-4e6e-81e7-c9222d454945",
+    "c6c429cf-2aee-472a-84a0-bfd5379029ac",
+    "c718e805-1c7c-43dd-abde-caa1b602cf2e",
+    "c77deab2-5762-44ee-830f-bafe32cd7335",
+    "c7f7ff5d-8db2-4e18-9f8e-79c15f37b059",
+    "c8935e08-59b4-4712-bf00-a2e4c89fe9f1",
+    "c914fbf5-de9a-4af3-89c4-41e71967772f",
+    "c98ad645-fb53-4868-9a8b-3162f159067e",
+    "c99e70e1-32bd-484a-98ba-d29ca69d6101",
+    "c9b7fec8-5765-434d-96c8-fb35b68c660c",
+    "ca088c5b-60ca-4d5f-b14a-c6a8db7cb707",
+    "cb3d352c-4654-4e1b-8209-d553ee7a3bf0",
+    "cb74e01d-66a6-435e-a0eb-b8b2bb391adc",
+    "cc8f6df2-3601-41a2-bd95-cabe9056100e",
+    "cca75c10-66f6-4fd1-b136-df524d2458e5",
+    "ccc1106b-c9a7-4ab0-8b3e-a33d267b0f03",
+    "cd372b11-785c-40cb-ad55-7c8cf5f983a5",
+    "cdc596ab-b1b5-44fd-b05e-c68ad0251b2c",
+    "ce766b41-c245-4e07-affb-c4371d8aef11",
+    "ce855775-96e3-451f-9369-a3c937967671",
+    "cf5a7f20-b9e2-488a-8dc8-5489290e4531",
+    "d07d4f24-c7af-401b-958b-4dd9caef80c1",
+    "d0cfab79-b710-43bc-85b4-c0bc4cb32b9d",
+    "d1228c63-79c9-4c5a-94c2-ef19ee636cef",
+    "d1a65e63-b7a0-45ad-bc24-121f58afc3f7",
+    "d21b028b-1706-4902-bff1-1be6ce814915",
+    "d2410b72-1ba1-40f6-904f-bf3671928ad6",
+    "d2963278-b793-4fa1-8b8f-9ef92bbd234b",
+    "d2c0f1b4-d214-4622-be05-6797bc174ced",
+    "d3a3deec-a4d4-4f56-8aca-b5935bcdb4a0",
+    "d46b7743-16fd-4a79-b855-f3625c2e117a",
+    "d48aee07-e59d-48bc-bc57-d8838f9c4062",
+    "d4fc88cd-cd30-4310-a05c-d0d4c42e1305",
+    "d608eef6-3733-4254-b9a4-2dd6ac62c0ba",
+    "d6349fd3-625a-4f0a-bdce-5e6cca4a771c",
+    "d65f441e-9193-4d3b-b91e-301553777641",
+    "d83cfef9-d804-4d58-82fe-ed24846e15a8",
+    "d8f16608-e219-4ccb-8ccc-5907512750fb",
+    "d900570e-099d-4536-95e5-b1d13c2470c8",
+    "d9b8bad3-e8ab-4f5f-87df-b1a694999e84",
+    "da1b5545-c606-436b-925b-e473500f1466",
+    "dabe220f-245f-4a4f-8ff5-3bb730cf8028",
+    "dace1c6e-7671-4fc3-8307-5c6eabd360b5",
+    "db002081-0a1c-4825-97f3-10ec10eea090",
+    "db267e05-bac1-4a0e-802a-582d673255e3",
+    "db73c196-a1f7-4942-8d22-6eaa3eaa6946",
+    "db9e5004-69da-4f1a-8dae-d7bb1da11c27",
+    "dc365347-f092-4c24-8a9d-8061ca8f02a3",
+    "dca71dc0-3dc2-4b6d-8579-5a283d6235f7",
+    "dd6801c0-c811-4c75-b53f-88f5b8753291",
+    "df68beac-75c2-457e-8bdf-2e261fa7e726",
+    "df85bc7a-277d-4ef2-b827-9e17fcf680b9",
+    "dff5292f-86b5-405d-bb2d-e5a1542218c4",
+    "e0b20b89-352c-43fa-8d13-a9592a8caf93",
+    "e0d8c3b2-77b2-42df-81c6-fe9928c18ce6",
+    "e0dd55b8-01a6-4664-8d49-c7f9f10f9157",
+    "e10b3348-7cd4-4b36-bc7a-22682dd1d48a",
+    "e19ce041-75a1-4ad6-bee1-c1c819448e31",
+    "e1d82071-d1d8-4e04-89c7-cb86e723ba66",
+    "e2471b8b-fe8f-4d8b-8877-e2c270da6bab",
+    "e2f9b65b-1797-4941-b60c-1c21b078f775",
+    "e3b80532-2688-4e8f-af87-883186375255",
+    "e4878bd7-596b-4358-8fb0-6e5a034a8f16",
+    "e4c05727-9128-4450-866b-9183698f6577",
+    "e5b0ef41-c9a9-4f60-b1fb-72cf75f84466",
+    "e67ee1c3-9ae8-440b-92e3-67293f853c2b",
+    "e6cfe71b-4d49-4928-a5e1-6c491dfe2377",
+    "e719fc10-7226-4ee4-804c-3bb223f80516",
+    "e71ab1a2-79e8-4ffa-85a0-258b60a37ad0",
+    "e74c507c-8bbe-4612-9008-e67a92990f15",
+    "e8b2a055-842f-46c1-a744-9ec65b050a76",
+    "e8f671a6-0ab7-4b83-b547-9da8502526da",
+    "e9443a0a-70bd-4b1d-985c-6caf4e964363",
+    "e956f806-288d-40d0-a123-241b57e2adb7",
+    "e964311d-5f6c-42f9-bc32-990aad6c06b4",
+    "e9a14072-7507-49bf-8636-20e73296cf95",
+    "ea92b764-e339-4f59-af2e-5100f58ac7d2",
+    "ead050d8-5bc6-48d1-91db-b44ae3023b95",
+    "ebe23c04-a69d-419f-8b12-7cdfe23aa28e",
+    "ebe8bb2f-365c-4e87-98f5-90881acabc3b",
+    "ecfe8197-8f4d-4582-b177-aa65f1c04cb4",
+    "ed4353d7-5595-44e5-8a06-f6db1f1910bd",
+    "ee23730c-b98f-4ef8-b5a8-376eed127690",
+    "ee99b355-fff7-4a61-a866-1dac170c000e",
+    "eedeb112-f82b-4784-a6ed-4897deb49b0c",
+    "ef8038db-31c1-4c52-840a-9bcf5dadc3e6",
+    "f168b9fd-71ed-4c69-b7e4-048ce92112ed",
+    "f1b9e35a-5093-4556-aad7-817691bab34a",
+    "f1f6eab5-594f-4653-bf2f-7efbf07978ee",
+    "f2f5636f-b79f-469d-9ae5-739e35234d8b",
+    "f317622f-3673-494b-97e2-6f40b3c19693",
+    "f323efb8-28da-4f78-b322-64d2b6d3671d",
+    "f35d1a6b-c413-4acd-8813-9309e0a44790",
+    "f37743cd-e2f3-4512-ac3f-1aa47298d8c5",
+    "f3e902bd-b03b-49ea-8c9d-02e14b7312af",
+    "f4387ae9-ca00-4367-a4fe-68f738078f26",
+    "f4431d31-49d6-44f6-a472-ee84c9e04f5b",
+    "f4b9f425-ad06-46fc-bde3-4f4ed2bdd966",
+    "f4f9384e-5069-4655-ba8f-a62e9fb936b1",
+    "f51de526-2226-4392-ba3e-6730ecf32fd4",
+    "f6fe3edf-39c8-4d19-98a3-714dbec819b3",
+    "f72e9bed-b659-4ef8-b730-e6151c00fae3",
+    "f7bf5142-6fd0-4051-a983-a64b397de1d8",
+    "f84f3f3d-7da0-4289-ac80-fe46262586ab",
+    "f8c84d25-da9a-450c-807b-6f650c87ea91",
+    "f8f60f9d-a62c-4910-952e-9a3cf58a2fa3",
+    "f9cea9e9-15ea-4966-ae69-0cb4edc59852",
+    "f9f47bef-1422-4c9c-b368-9cd425546bd7",
+    "f9f66ea1-81b2-410a-bbff-5befdb0cc476",
+    "faa65e5f-a8dc-4f72-a371-6c577f2445ae",
+    "fb7f1e5c-9998-4083-a8ab-dad3f318c105",
+    "fbeacd27-9f35-48e9-8268-ebddfcb57b8d",
+    "fc6026be-b0fd-42c5-b32f-a930619956be",
+    "fc697d34-698a-4a95-9a7e-e611a8ee7c6c",
+    "fd951b23-61ca-4137-aa26-c61fee3691de",
+    "fe34f0c7-c1fb-4c6d-9201-156ee6152a73",
+    "ffd0d873-8b03-4298-8291-b9e0dd74274c",
+    "ffd40f2d-3f6a-4ebc-a489-7b4801d31310",
+    "ffe79296-ed28-4032-808d-262aa3480977",
+    "fff95eb7-95ca-4ab2-acf2-3e6f59fdad80"
+  ],
+  "rls_redacted_reader_jobs": [
+    {
+      "job_id": "b3ef0b3f-8be6-4041-b402-04dfd8b8e6cf",
+      "owner_audit_checked": true,
+      "phase": "stress_rbac",
+      "principal": "regional_reader",
+      "reservation_id": "read_stress_regional_reader_209",
+      "retained_reservation_bytes": 15000000000
+    },
+    {
+      "job_id": "1d8c0dd8-822e-413b-9eba-f15835023433",
+      "owner_audit_checked": true,
+      "phase": "stress_rbac",
+      "principal": "exec_reader",
+      "reservation_id": "read_stress_exec_reader_210",
+      "retained_reservation_bytes": 15000000000
+    }
+  ],
+  "run_id": "g4str02",
+  "source_sha256": {
+    "bigquery_dbt/dbt_project.yml": "4d16ac32088e6bea62e5e404222c7592874d83a31000d0e8f748537da749bc7a",
+    "bigquery_dbt/macros/bigquery_helpers.sql": "652dfd8f70a11654c5f3d452fab2cc7129b309daf87010bcd7355ec02cc50c83",
+    "bigquery_dbt/models/core/dim_account.sql": "8ffc21d074c46109e1d4b50c42606b17ca7e877452e77b8d9e850bd15d994f25",
+    "bigquery_dbt/models/core/dim_date.sql": "2978d206de67a2d43ed5ad4409039a8a2c0583880a9ff1f04b465e04ff2118a4",
+    "bigquery_dbt/models/core/fct_booking_events.sql": "e5db049f737a0f5e6776849a10c4fc26875f1679a2a61eed0f0837132b00c878",
+    "bigquery_dbt/models/core/fct_invoice_lines.sql": "f817e3437a3b37212317424b8961228a9efef2f44462ccb5ae1d4912e921ba27",
+    "bigquery_dbt/models/core/fct_opportunity_daily.sql": "e058d658c1d774fb66d5639edd7d5fe6b502e25e7a3dff30887e4b92af629a74",
+    "bigquery_dbt/models/core/fct_payment_allocations.sql": "83cb9ef07eb1489f6e747b8cf5031d2724656ce9f172bb8a8539ff42cd94acce",
+    "bigquery_dbt/models/core/fct_subscription_period.sql": "216fb01becb336de0163155edbf40a7739cd370f1b619687d751153b5afcfb6b",
+    "bigquery_dbt/models/marts/mart_arr.sql": "5fac193b2c9a3428b19b41d13616793bb15f20375625dc188cc8ac0d0f58432b",
+    "bigquery_dbt/models/marts/mart_cohorts.sql": "330ecbf6f35afba038337de775dc3b693bd9fa2bbf2e2f1627e5aa518e37c3fa",
+    "bigquery_dbt/models/marts/mart_discrepancy_bridge.sql": "100834a993797081e1f2c2092bef075d3e55ab4c5af4b50888f63fbd0c8600c7",
+    "bigquery_dbt/models/marts/mart_flows.sql": "838379e64906f69d898b1a9b17709f443c1c5ff348bb51841764b382c0946da6",
+    "bigquery_dbt/models/marts/mart_metric_values.sql": "11a8ecd4c57f486aec22e8ee0faf555bd480da59630d5afcabf973150d8b630f",
+    "bigquery_dbt/models/marts/mart_pipeline.sql": "30df7c0211dada6303b5f1d8c3537f87a64359fcbcc89833913d5177635d4e6f",
+    "bigquery_dbt/models/schema.yml": "47ac8c054fc2d0053d2a1b5bc4df0636931b7144361938fc90ef64702e32c7c0",
+    "bigquery_dbt/models/sources.yml": "2b7e2fb0ea986672586ff827ac6a4e8e12fc7e815d3fc3593c083eed9a851c3b",
+    "bigquery_dbt/models/staging/stg_opportunities.sql": "cc41a5643193a9f43d7515738bf950729cbd210851cdce9ad6d952e6600dd52e",
+    "bigquery_dbt/models/staging/stg_subscriptions.sql": "960095b05023ab423fe74d7e59fe8b8d613ed4e170c6cb38e2892e1f5516fb54",
+    "bigquery_dbt/profiles.yml": "0d17d59b7a38c1c7bc8a0b8d588f34e626eb4e735dfb7acefea7bab45abc1e7c",
+    "bigquery_dbt/tests/assert_account_references.sql": "a4e4bd0192fb5434f6d9ba5c575aeec6026cbd51a7a733cbed24d0a23d7b335d",
+    "bigquery_dbt/tests/assert_contract_references.sql": "627b2d58cf9992bb90d585f8cf6e16d3f4c1faeedf056c642f9e7f06eb1e3447",
+    "bigquery_dbt/tests/assert_contract_validity.sql": "8342a63287651bef9f1fa36ca8a6df4d7d8e2d255bba8ea94f59698d6ac44c6b",
+    "bigquery_dbt/tests/assert_flow_conservation.sql": "22112a848feed9bdb7a812e9147740c9120c114d77ebacd80e09718ba5ffad0d",
+    "bigquery_dbt/tests/assert_invoice_settlement.sql": "f445ab592385b7e6ecc5fdb540b3c7afa15b202e42d914c03735375bfb8e2068",
+    "bigquery_dbt/tests/assert_metric_shape.sql": "7251eb265bfc1187841b7534f3523a7d770ffd9f3b86551e072fa2cf450ddf41",
+    "bigquery_dbt/tests/assert_opportunity_contract.sql": "bf7bd2db93c63d2e7efd89703ae88ca40df2ff93959b21d0efde39428ce2067d",
+    "bigquery_dbt/tests/assert_payment_invoice_reference.sql": "09db7681194cef976ce3e54aa15f94e3d0756b8d5ede92799a7138988dc5c8d5",
+    "bigquery_dbt/tests/assert_raw_revision_unique.sql": "3bca4faa8998f3208ca452f8d79bca20260e37605d70dd4fa036ae2ae6547222",
+    "bigquery_dbt/tests/assert_required_fact_fields.sql": "70d03cac7aa0a94d2652e964d2a81e874950382f2ad804adb1e050b1e929ec16",
+    "bigquery_dbt/tests/assert_scd_intervals.sql": "ef54c0cff1a91eb72e99e6aa46c8061c5405769c0f0d900ef93ae1ab6ab6cb3b",
+    "bigquery_dbt/tests/assert_source_coverage.sql": "c5d6358016027f601168b82965141e0f3dbf4888ea258198130276bb19a41ad0",
+    "data/account_history.csv": "a4c6fe6a1219f4ee8d96aea4d08f10a067edbdacaf4a10516d87dc865c07fcb7",
+    "data/booking_events.csv": "e5318baee6d728d2587bfa29538e1a440e5ab6c3237b2faa5b8b10967fb39faa",
+    "data/calendar.csv": "c95f5bb25803d26c6177a1116162c05269e03906878d373abaf65e784e9205cc",
+    "data/coverage.csv": "de1abba91968213e743a5e8d7bf50a47fe0c6c4190fc27080545c54a93894df9",
+    "data/expected.json": "de4b753298a98d0502f5e86582c89175504465f582e531fdf2230824a5d6c786",
+    "data/invoice_lines.csv": "bc72cf5cd68614b45b1e7e100058ff616f3138e7c388171d6289dbd8b9e0eac7",
+    "data/late_opportunity_events.csv": "a6e533db3df2f06d5e99745d520849de3745951b6cbdd7677471886bcd6eada7",
+    "data/opportunity_events.csv": "27ad60897c277bee1f9358df433f2184e0a83a8da4d68d1cb7a13e7f349de50a",
+    "data/payment_allocations.csv": "01babf5f039b707afae3089185ebdfafdcb5fa788fddb2cab4012818a1051e7b",
+    "data/subscription_contracts.csv": "310a9fc2b3a50abd523144cb588e322681c91f2a0c7753e74ecc8cfa61d4b6b4",
+    "infra/bigquery-acceptance/.terraform.lock.hcl": "e00c7af4aadb32e63bcddd682b52c686cb6e29985fe4436c10bda90f99c69f52",
+    "infra/bigquery-acceptance/iam.tf": "706e1072b678c2bff34cb650ae6b018f7d8bfbb17c8a118e6f5dedea40b83d71",
+    "infra/bigquery-acceptance/main.tf": "3e5aa69da6f675a0520faa03d4a62a7740773390d4344be75201d14c71c33fc8",
+    "infra/bigquery-acceptance/outputs.tf": "fcb87d0ec09ab617d32e9e63cfc7f48edfe1583862e67a2228666220e64b95d3",
+    "infra/bigquery-acceptance/tests/acceptance.tftest.hcl": "6839ab4ca33b318029d8cfc25d1f99403b14e1177f905b4851a1ee8ff067a99c",
+    "infra/bigquery-acceptance/variables.tf": "f6a6f661ddfd2624449751e2b7e2e630aed3c7a0954ff0b004611e33f8c054c2",
+    "infra/bigquery-acceptance/versions.tf": "e53ea1c1b94e3be88367705a188db77bdeb5e6d08abce55ba4c8920940dc7695",
+    "metrics/catalog.json": "f6186633482342a8711634b16a81a1f5b90548ae9612614b88d2382b96f2887e",
+    "profiles/enterprise.json": "05bf41d3cc31b7d6599578acbadd041d0717b5056c6d8405d83ee01cdcb0e361",
+    "profiles/stress.json": "8d8187027e61bcc02dd5f2b1e742b1046674d8bd19e885bb9b4b92f0e9eaee23",
+    "requirements-bigquery.lock": "f0fa7a45817f98bf1921d86c6a0126139291986adef78608bb1ae21d5a523d24",
+    "scripts/check_bigquery_preservation.py": "cdaf85c3dfb26a0d82b77dd9bbf3aed0d9f87e0099088297a74aac71a16f0a41",
+    "scripts/check_bigquery_teardown.py": "6a335e13e607df6f16395fdcb3afbc532910729136fe8672501a74674557a3a5",
+    "scripts/export_bigquery_evidence.py": "0aacfea8e17fcb54c4d44a61c6d3f900f593e8841bf528da74abd062c13983a1",
+    "scripts/preflight_bigquery.py": "da0ffd4b9bf05deaa90d8a8d3791644e5eda4be9300a75a8d49f5ec12672cb2d",
+    "scripts/teardown_bigquery.py": "41c2bfb23e6cae27876a8345c6824a1bfd839bb47873189ba0e8cb957355dcea",
+    "scripts/verify_bigquery.py": "526613bd3fc8f47006c30fc2e4f5b8bd8525b0ea7a70e5e91d06c472121d33a3",
+    "src/revenue_platform/bigquery_acceptance.py": "7dd7ece0b9cb85d46fc9e47e2abab3a27d463c566fe4e135ea7a5515b00f08cd",
+    "src/revenue_platform/bigquery_controls.py": "d123af96e1dea5eae474b7a13c904bcb01f9413ce18e276027f1d107e1d89112",
+    "src/revenue_platform/bigquery_guard.py": "b4fb997ed3980c5f494c5c576e7a66a7e4949f8ad4025bcdb155c700b2790a6d",
+    "src/revenue_platform/generator.py": "bb63852871fab694a818765e6782985e3a33596104d0332408a1b24807023e57",
+    "src/revenue_platform/runtime.py": "6fabb9312e378a5871e6094a6ceb870ff76d561a4f9e560b3ac11aa4f5a09677",
+    "src/revenue_platform/scenario_checks.py": "1c60911ae62f3c12f80bfab136bc0541e002b2aa6e4d752e88a9d5568be749b0"
+  },
+  "status": "passed",
+  "telemetry_summary": {
+    "all_recorded_jobs_observed": true,
+    "confirmed_bytes_billed": 98106867712,
+    "denied_probe_job_count": 11,
+    "final_telemetry_poll_attempts": 1,
+    "metadata_ddl_job_count": 3,
+    "non_query_load_job_count": 13,
+    "query_job_count": 499,
+    "recorded_job_count": 528,
+    "rls_redacted_reader_job_count": 2,
+    "rls_redacted_reader_job_ids": [
+      "1d8c0dd8-822e-413b-9eba-f15835023433",
+      "b3ef0b3f-8be6-4041-b402-04dfd8b8e6cf"
+    ],
+    "telemetry_job_count": 528,
+    "total_bytes_billed": 98106867712,
+    "total_bytes_processed": 97465091669,
+    "total_shuffle_bytes_spilled": 0,
+    "total_slot_ms": 9661744
+  }
+}

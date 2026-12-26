@@ -1,0 +1,26 @@
+name: revenue_metrics_bigquery
+version: '1.0.0'
+config-version: 2
+profile: revenue_metrics_bigquery
+model-paths: [models]
+test-paths: [tests]
+macro-paths: [macros]
+target-path: target
+clean-targets: [target, logs]
+query-comment:
+  comment: '{"project": "revenue-metrics-platform", "run_id": "{{ env_var("RMP_BQ_RUN_ID", "offline") }}", "phase": "{{ env_var("RMP_BQ_PHASE", "offline") }}", "managed_by": "dbt"}'
+  job-label: true
+vars:
+  period_start: '2026-01-01'
+  period_end: '2026-03-31'
+  arr_policy: '1.0'
+  bq_optimize_layout: false
+  bq_selective_pipeline: false
+  bq_prior_ingest_seq: 0
+  bq_keys_table: ''
+models:
+  revenue_metrics_bigquery:
+    +materialized: table
+    +persist_docs: {relation: true, columns: true}
+    staging:
+      +materialized: view
