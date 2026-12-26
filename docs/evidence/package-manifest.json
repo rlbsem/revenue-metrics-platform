@@ -3,7 +3,7 @@
   "files": {
     ".env.example": "33900a40f8a4828cc422c9e64e894222ba1dc54c280443d13b4de795759dfff2",
     ".gitattributes": "14bf84e419a0080d5bbec4dbc27c7b75dd5f565a0f8b9911701d0a20fee53dae",
-    ".github/workflows/bigquery-readiness.yml": "5da4b8edfaa94a64ad107c7e935fbaf75bbbc61616d715ea0600784ff84ea705",
+    ".github/workflows/bigquery-readiness.yml": "42c47a8dc8d8e23c484bb00555199a6a313c6821e159b698b7b99835034e44b9",
     ".github/workflows/snowflake.yml": "a2811a9a85d929e09481d1bcc3a0bdc20c02392095f6f6ed532a594efa9bd59f",
     ".github/workflows/verify.yml": "710597990566153bb687b15d2ed7578e13815ed6f0e6fca1a4f9f38d7ca4a787",
     ".gitignore": "88dce890ae625ec1190fe84ea7f2b4e5d50bc14c650388ca90ce8808911914c3",
