@@ -1,0 +1,20 @@
+{
+  "repository": "revenue-metrics-platform",
+  "baseline_revision": "80c8405f837323e69649ad9ca94c39ecc3e009ee",
+  "captured_utc": "2026-12-29T23:41:01.105020+00:00",
+  "redesigned_ui_sha256": {
+    "app.py": "a2a0429c785cbd6636445e96f55c60a90363306690564ce948e29cec288b3a61",
+    ".streamlit/config.toml": "dc69299b12f8ba8b4276751034eb0de7f32e99d5aca3bc008856800f08a586fb"
+  },
+  "screenshots_sha256": {
+    "after-east-1440.png": "f78f1cd6e23004b9ed19aa2c81fafdb8c884deededd37734f49d8e05554d4060",
+    "after-mobile-390.png": "bc52051a4243674c5f00d9e3220f30cd0630b70f3fe521c768ba5b80fb7eb8c8",
+    "after-review-1440.png": "360d3c900aacfec9ee5172fb78509c07a1b2ba543358a9bc4d685ac197b111e0",
+    "before-review-1440.png": "ae6b81d1adce92d139c52e2079c7aef974436868a29604c8b42c0e963e6b30e6"
+  },
+  "wcag_21_aa_views": 2,
+  "wcag_21_aa_violations": 3,
+  "wcag_21_aa_incomplete": 0,
+  "responsive_checks": 4,
+  "responsive_overflows": 0
+}

@@ -14,6 +14,10 @@ Local DuckDB/dbt builds and the Streamlit application run on synthetic data. **H
 
 ## See the commercial review
 
+![Modernized Board-Grade Commercial Finance Workspace (Streamlit)](docs/evidence/console-redesign/after-review-1440.png)
+
+*Fresh presentation capture of the modernized light-first commercial finance review app running live against a local validated DuckDB fixture release ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). All historical DuckDB, Snowflake, performance and BigQuery acceptance artifacts remain preserved byte-for-byte.*
+
 Read the [generated review and account-level discrepancy bridge](docs/evidence/commercial-review.md), inspect the [analyst export](docs/evidence/analyst-export.csv), or run the business app below. Both consumers use the same validated rows from `mart_metric_values`; the app contains no separate metric formulas.
 
 [View the regenerated account discrepancy bridge](docs/images/account-discrepancy-bridge.jpg) for 12 high-variance synthetic USD examples from Enterprise, Mid-market and SMB. The published release retains a deterministic 20-account sample and the complete bridge remains available in the local warehouse. These quarterly flow gaps are not accounts-receivable balances.
